@@ -1,4 +1,4 @@
-# Trial MobiHet — phép đo compute
+# Archive MobiHet — phép đo compute
 
 - MobiHet L4 (20/11): DAGSNet/BERT dùng trace lịch sử `dags-mh-l4` / `bert-mh-l4` (cùng harness; BERT đếm 2048, quy về executed của
   time run như FedAvg BERT); TabM/SAE/MLP/mixed case2 đếm local trong `runs/compute-20261120/` (`run_queue.py --only …mobihet_l4`);

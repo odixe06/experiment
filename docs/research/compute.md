@@ -77,7 +77,7 @@ Tổng FL 50 round, đơn vị: **× FedAvg cùng kịch bản** (đơn model); 
 ## MobiHet
 
 - [Compute MobiHet DT và G0/NB/NC](mobihet-ablation.md).
-- [Phép đo MobiHet trước DT](../trial/compute.md).
+- [Phép đo MobiHet trước DT](../archive/mobihet-pre-dt/compute.md).
 
 ## Tái lập
 

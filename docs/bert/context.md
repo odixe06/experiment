@@ -14,7 +14,7 @@ T3 BERT/DAGSNet đủr50 cả3seed41/42/43, audit CM/state có phạm vi PASS_BO
 Kết quả hiện hành: [results](research/results.md), [comparison](research/comparison.md).
 pFedES đủr50/3seed, đã bổ sung bảng/Notion; GitHub và bước tiếp: [continue duy nhất](operations/continue.md).
 
-Owner đang lập [brief xây lại MobiHet](../../../mobihet/task_brief.md): seed42, đơnmodel DAGSNet/BERT,
+Owner đang lập [brief xây lại MobiHet](../../../mobihet/archive/mobihet-pre-dt/task_brief.md): seed42, đơnmodel DAGSNet/BERT,
 sim→pilot→full; performance/communication/compute xếp riêng top5; riêng compute bằng FedAvg là đạt, không cần thấp hơn, Macro-F1 cách bestbaseline≤.015; compute chấp nhận≤1,01×FedAvg (chốt sau cùng17/11).
 Task ưu tiên = [FB Fixed-row-budget](../../../mobihet/docs/research/screening-budget.md): 8 sim DAGSNet → pilot DAGSNet + BERT nếu PASS.
 Lite2 B+U1 FeatureBERT seed42 r20 PASS (Δ−.004746); **owner hoãn push lại Lite2 BERT r50**, không giữ quota riêng; job ở continue;

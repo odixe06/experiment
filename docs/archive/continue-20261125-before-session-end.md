@@ -6,7 +6,7 @@ Snapshot trước compact: [continue-20261124-before-compact](../archive/continu
 
 ## Batch MobiHet (L4 bỏ LA) + ablation A1/A2/A4 — bắt đầu 24/11 07:50
 
-Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](../trial/mobihet.md), [ablation](../trial/mobihet-ablation.md)).
+Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](mobihet-pre-dt/mobihet.md), [ablation](mobihet-pre-dt/mobihet-ablation.md)).
 24 hàng `mobihet` đã ghi từ run A3 cũ (kiểm lại, `runs/mobihet-promote/receipt.json`). L4 + ablation L4 → `../mobihet/archive/l4-la-20261124/`.
 
 - **Lịch:** `runs/ablation-mh/plan.json` (quota `runs/ablation-mh/quota-20261124.json`; `plan.py`, margin 1 phút, run nhỏ ≤ 2 h vào
@@ -20,7 +20,7 @@ Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](../trial/mobihet.md), [ablati
   và khớp SHA nguồn. Phiên partial/audit FAIL ghi `handoff.jsonl`, waiter đánh thức phiên Codex để xử lý.
 - **Sau khi đủ:** `python3 artifacts/communication-budget/scripts/mobihet_update.py`, `python scripts/compute/report_detail.py`,
   `python scripts/compute/report.py`, `python scripts/experiments_status.py`; cập nhật [compute](../research/compute.md) (bảng L4 →
-  MobiHet), [MobiHet](../trial/mobihet.md). Local đếm TabM/SAE/MLP/mixed-case2 (`scripts/compute/run_queue.py --only …-mobihet`, `--ablation`).
+  MobiHet), [MobiHet](mobihet-pre-dt/mobihet.md). Local đếm TabM/SAE/MLP/mixed-case2 (`scripts/compute/run_queue.py --only …-mobihet`, `--ablation`).
 - Theo dõi: `tail -n 200 -F -- runs/ablation-mh/{slot-queue,watch-collect,codex-handoff}.log`.
 - **Tài khoản, 25/11:** quota xác minh 26/34 sau khi thử lại qua endpoint dự phòng. Owner yêu cầu gỡ cấu hình vận hành và
   credential local của 8 account còn `UNVERIFIED`. Đã gỡ khỏi hàng đợi, roster và cache health. Giữ biên nhận audit.

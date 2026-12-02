@@ -1,4 +1,4 @@
-"""Audit one pulled MobiHet or MobiHet-ablation session (docs/trial/mobihet-ablation.md) and record it at r50.
+"""Audit one pulled MobiHet or MobiHet-ablation session (docs/archive/mobihet-pre-dt/mobihet-ablation.md) and record it at r50.
 
     python scripts/audit_ablation.py <pull dir> --notebook <executed .ipynb> --ref <owner/slug/version>
                                      [--compare <L4 run dir>] [--record]
@@ -10,7 +10,7 @@ finite loss, skipped steps < 1 % (per backbone for mixed), every client applied;
 9,347,679 test rows and their ten metrics equal the logged ones; the arm's byte contract (a1: 0 B bootstrap and 0 B per
 round, a4: 1024 B each way). --compare: rounds 1..last and their confusion matrices equal a MobiHet run (control arm `none`).
 Writes ablation-audit.json in the pull dir; --record (r50 only) appends results.csv and cost.csv rows in
-experiments/trial/mobihet-ablation/<scenario>/ (arm `none` as `mobihet`, which also goes to experiments/trial/mobihet/<scenario>/results.csv;
+experiments/archive/mobihet-ablation/<scenario>/ (arm `none` as `mobihet`, which also goes to experiments/archive/mobihet/<scenario>/results.csv;
 FLOPs: scripts/compute/report_ablation.py -> compute.csv).
 """
 import argparse
@@ -155,17 +155,17 @@ def main():
     if a.record:
         if last != 50 or not chk["pass"]:
             ap.error("--record needs a passing r50 audit")
-        folder = ROOT / "experiments/trial/mobihet-ablation" / scen
+        folder = ROOT / "experiments/archive/mobihet-ablation" / scen
         e = receipt["endpoint"]
         src = f"kaggle {a.ref} (scripts/audit_ablation.py: 50 CM -> 10 metrics)"
         name = "mobihet" if arm == "none" else arm
         targets = [folder / "results.csv", folder / "cost.csv"]             # owner 28/11: a passing rerun replaces the cell
         if arm == "none":
-            targets.append(ROOT / "experiments/trial/mobihet" / scen / "results.csv")
+            targets.append(ROOT / "experiments/archive/mobihet" / scen / "results.csv")
         for path in targets:
             drop_other_rows(path, name, seed, a.ref)
         if arm == "none":                                                # MobiHet itself: also the scenario table row
-            append_csv_row(ROOT / "experiments/trial/mobihet" / scen / "results.csv", ["mobihet", str(seed), "client", "50",
+            append_csv_row(ROOT / "experiments/archive/mobihet" / scen / "results.csv", ["mobihet", str(seed), "client", "50",
                                                                        *(f"{e[k]:.6f}" for k in TEN), "audited", src])
         append_csv_row(folder / "results.csv", [name, str(seed), view, "50", *(f"{e[k]:.6f}" for k in TEN),
                                                 f"{e['client_f1_macro_mean']:.6f}", f"{e['client_f1_macro_p10']:.6f}",

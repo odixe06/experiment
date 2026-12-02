@@ -36,7 +36,7 @@ pFedES exact `outlookcheck/flb-pfedes-s41-p4/2`: pull158file/0thiếu; audit r50
    Gitbundle theo [backup](backup.md); receipt xác minh cuối ở `runs/maintenance-20261116/final-publish.json`.
 2. Owner chốt sau cùng17/11: compute chấp nhận≤1,01×FedAvg và top5; riêng compute bằng FedAvg là đạt, không cần thấp hơn; performance top5+gap≤.015, communicationtop5.
    Lite2≤1,37× chỉ là gate cũ, không chứng nhận đạt mục tiêu mới. Brief §13–15 đã bổ sung auditpilot2model, seed42 và thiếu evidence.
-   Task ưu tiên theo [task_brief](../../../../mobihet/task_brief.md) §1 và [FB](../../../../mobihet/docs/research/screening-budget.md):
+   Task ưu tiên theo [task_brief](../../../../mobihet/archive/mobihet-pre-dt/task_brief.md) §1 và [FB](../../../../mobihet/docs/research/screening-budget.md):
    owner duyệt8sim FB DAGSNet; candidate PASS → pilot DAGSNet + BERT. Lite2 BERT r50 hoãn; không giữ quota riêng.
    DAGSNet Lite2 r50 đã auditPASS gate cũ (.905877; .354116MB; estimator1,364×), chưa đạt đíchFB1,01×.
    MobiHet đã xác nhận đủ8simFB DAGSNet version1; watcher duy nhất ở [bàn giao MobiHet](../../../../mobihet/docs/operations/continue.md). Chưa launch pilotFB BERT; chỉ sau simcandidatePASS.

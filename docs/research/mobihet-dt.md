@@ -9,7 +9,7 @@ Bộ sinh chỉ tạo dòng được chọn và dùng phép nhân tam giác đ�
 - [Thiết kế, screening và kết quả DT đã audit](../../../mobihet/docs/research/screening-gen.md).
 - [Ablation G0/NB/NC](mobihet-ablation.md).
 - [Trạng thái run](../../../mobihet/docs/operations/continue.md) và [backup](../../../mobihet/docs/operations/backup.md).
-- [MobiHet và ablation trước DT](../trial/README.md).
+- [MobiHet và ablation trước DT](../archive/mobihet-pre-dt/README.md).
 
 Code đơn backbone ở `methods/mobihet_gen.py`, mixed ở `methods/mobihet_gen_mixed.py`.
 Notebook dùng `--gen DT` với builder đơn backbone, BERT hoặc mixed. Audit theo exact ref bằng `scripts/audit_gen.py`.

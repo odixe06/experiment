@@ -10,8 +10,8 @@ re-checks the pulled session instead of trusting the CSV:
   * bytes per vehicle recomputed from config.json payload_bytes + rounds.jsonl (all 50 rounds; continued sessions carry the
     parent rows) equal the cost row.
 
-Then it writes `mobihet` rows: experiments/trial/mobihet/<scenario>/results.csv (view client, as the other methods) and
-experiments/trial/mobihet-ablation/<scenario>/{results,cost}.csv (control of the MobiHet ablations), plus a receipt.
+Then it writes `mobihet` rows: experiments/archive/mobihet/<scenario>/results.csv (view client, as the other methods) and
+experiments/archive/mobihet-ablation/<scenario>/{results,cost}.csv (control of the MobiHet ablations), plus a receipt.
 
     python scripts/promote_mobihet_rows.py [--write]
 """
@@ -29,7 +29,7 @@ from core.metrics import TEN, summary  # noqa: E402
 from scripts.audit_l4 import append_csv_row  # noqa: E402
 
 OLD = ROOT / "experiments/ablation-l4"
-NEW = ROOT / "experiments/trial/mobihet-ablation"
+NEW = ROOT / "experiments/archive/mobihet-ablation"
 PULLS = ROOT / "runs/ablation-l4/pulls"
 CLIENTS = 5343
 
@@ -95,7 +95,7 @@ def main():
         for c in done:
             r, k, scen = c["row"], c["cost_row"], c["scenario"]
             src = f"kaggle {c['ref']} (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)"
-            append_csv_row(ROOT / "experiments/trial/mobihet" / scen / "results.csv",
+            append_csv_row(ROOT / "experiments/archive/mobihet" / scen / "results.csv",
                            ["mobihet", r["seed"], "client", "50", *(r[t] for t in TEN), "audited", src])
             (NEW / scen).mkdir(parents=True, exist_ok=True)
             for name, header in (("results.csv", list(r)), ("cost.csv", list(k))):

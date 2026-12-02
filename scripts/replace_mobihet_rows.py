@@ -4,7 +4,7 @@ The 27/11 reruns replace MobiHet cells whose sessions lost their checkpoints. Fo
 ablation-audit.json of that ref PASS at round 50 (arm `a3` for the legacy `*-abl-a3-*` slugs, `none` for `*-mh-*`), scenario
 and seed; then recomputes the ten metrics, client mean/p10 and per-class F1 from the round-50 confusion matrices and the bytes
 per vehicle from config.json + rounds.jsonl. Only then it drops every `mobihet` row of that seed in
-experiments/trial/mobihet/<scenario>/results.csv and experiments/trial/mobihet-ablation/<scenario>/{results,cost}.csv and writes the new rows.
+experiments/archive/mobihet/<scenario>/results.csv and experiments/archive/mobihet-ablation/<scenario>/{results,cost}.csv and writes the new rows.
 
     python scripts/replace_mobihet_rows.py OWNER/SLUG/VERSION ... [--write]
 """
@@ -50,11 +50,11 @@ def rows_for(ref):
     src = f"kaggle {ref} (MobiHet rerun 27/11; scripts/audit_ablation.py + scripts/replace_mobihet_rows.py)"
     ten = [f"{s[k]:.6f}" for k in TEN]
     return scen, seed, {
-        ROOT / "experiments/trial/mobihet" / scen / "results.csv": ["mobihet", str(seed), "client", "50", *ten, "audited", src],
-        ROOT / "experiments/trial/mobihet-ablation" / scen / "results.csv":
+        ROOT / "experiments/archive/mobihet" / scen / "results.csv": ["mobihet", str(seed), "client", "50", *ten, "audited", src],
+        ROOT / "experiments/archive/mobihet-ablation" / scen / "results.csv":
             ["mobihet", str(seed), view, "50", *ten, f"{s['client_f1_macro_mean']:.6f}", f"{s['client_f1_macro_p10']:.6f}",
              json.dumps([round(float(v), 6) for v in s["f1_per_class"]]), "audited", src],
-        ROOT / "experiments/trial/mobihet-ablation" / scen / "cost.csv":
+        ROOT / "experiments/archive/mobihet-ablation" / scen / "cost.csv":
             ["mobihet", str(seed), f"{boot['up']:.1f}", f"{boot['down']:.1f}", f"{up:.1f}", f"{down:.1f}", f"{total:.1f}",
              f"{total * CLIENTS:.0f}", "audited", src],
     }

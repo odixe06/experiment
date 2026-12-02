@@ -1,6 +1,6 @@
-# Trial MobiHet — bàn giao rerun 27–29/11
+# Archive MobiHet — bàn giao rerun 27–29/11
 
-Bản ghi lịch sử sau audit R50. Theo dõi công việc hiện hành ở [bàn giao](../operations/continue.md).
+Bản ghi lịch sử sau audit R50. Theo dõi công việc hiện hành ở [bàn giao](../../operations/continue.md).
 
 ## Rerun 27/11 — checkpoint mất
 
@@ -34,8 +34,8 @@ Notebook MobiHet mới build bằng `--ablation none`, slug `<backbone>-mh-s<see
 Điều kiện bắt đầu: `runs/ablation-mh/active.txt` và `runs/ablation-l4/active.txt` đều rỗng, `rerun-pending.txt` và `rerun-continue.txt` cũng rỗng,
 và `rerun_dispatch.py` đã ghi `DONE`. Làm theo thứ tự sau:
 
-1. **results.csv**: với mỗi ô trong bảng rerun ở trên, chỉ giữ dòng `mobihet` của exact ref mới (cả `experiments/trial/mobihet/<kịch bản>/results.csv` và
-   `experiments/trial/mobihet-ablation/<kịch bản>/results.csv`). Xóa dòng cũ, không archive (owner 28/11). Các ô ablation A1/A2/A4 rerun cũng làm như vậy.
+1. **results.csv**: với mỗi ô trong bảng rerun ở trên, chỉ giữ dòng `mobihet` của exact ref mới (cả `experiments/archive/mobihet/<kịch bản>/results.csv` và
+   `experiments/archive/mobihet-ablation/<kịch bản>/results.csv`). Xóa dòng cũ, không archive (owner 28/11). Các ô ablation A1/A2/A4 rerun cũng làm như vậy.
    Cuối cùng chạy `python scripts/experiments_status.py` và `--check`.
 2. **Dời output vào layout kịch bản**: `python3 runs/orico-reorg-20261127/apply.py file-new`. Đặt output của kernel slug cũ
    `*-abl-a3-*` vào `<kịch bản>/mobihet/s<seed>/`, không đặt dưới tên A3/L4.

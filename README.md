@@ -6,7 +6,7 @@ PerFed-SKD, FedProto) + centralized trên nhiều kiến trúc, **cùng một pr
 Trước 20/11/2026 là hai repo `fl_dagsnet_veremi_v2` (DAGSNet, 4 backbone, mixed) và `fl_veremi_bert` (FeatureBERT).
 
 - Kết quả theo kịch bản: [experiments/](experiments/README.md). Tài liệu: [docs/](docs/README.md). Bắt đầu phiên: [CONTEXT.md](CONTEXT.md).
-- Phương pháp chính: [MobiHet DT](docs/research/mobihet-dt.md). Nghiên cứu trước DT: [trial](docs/trial/README.md).
+- Phương pháp chính: [MobiHet DT](docs/research/mobihet-dt.md). Nghiên cứu trước DT: [archive](docs/archive/mobihet-pre-dt/README.md).
 - Dataset: Kaggle [`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/odixe0502/veremi-nextgen-v4-scaled-per-vehicle) — [mô tả](knowledge/dataset.md).
 - Env: conda `nckh` ([environment.yml](environment.yml)).
 

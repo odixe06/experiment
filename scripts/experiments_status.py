@@ -99,7 +99,7 @@ def main():
          "Mỗi kịch bản: `README.md` (sinh tự động), `results.csv` (method, seed, view, round, 10 metric, status, source), "
          "`compute.csv` khi đã đo. Cấu hình kịch bản: [scenarios.json](scenarios.json). Bảng gán xe → model của mixed: "
          "[mixed-model-v1](mixed-model-v1/). Tài liệu: [docs](../docs/README.md).", "",
-         "[MobiHet DT](../docs/research/mobihet-dt.md) · [Trial trước DT](trial/README.md).", "",
+         "[MobiHet DT](../docs/research/mobihet-dt.md) · [Hồ sơ trước DT](archive/README.md).", "",
          "Ô = số seed (41/42/43) đã có kết quả cuối; N/A = không áp dụng.", "",
          "| Kịch bản | " + " | ".join(spec["names"][m] for m in spec["methods"]) + " |", "|---|" + "---:|" * len(spec["methods"])]
     for scen, c in allc.items():

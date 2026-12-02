@@ -1,4 +1,4 @@
-# Trial MobiHet — R50
+# Archive MobiHet — R50
 
 L4 bỏ logit adjustment. Chín kịch bản, ba seed. CSV giữ 10 metric và exact ref.
 
@@ -14,4 +14,4 @@ L4 bỏ logit adjustment. Chín kịch bản, ba seed. CSV giữ 10 metric và e
 | sae | [results](sae/results.csv) | [compute-detail](sae/compute-detail.csv) |
 | tabm | [results](tabm/results.csv) | [compute-detail](tabm/compute-detail.csv) |
 
-[Thiết kế](../../../docs/trial/mobihet.md).
+[Thiết kế](../../../docs/archive/mobihet-pre-dt/mobihet.md).

@@ -1,9 +1,9 @@
-# Trial MobiHet — ablation A1/A2/A4 (owner 24/11/2026)
+# Archive MobiHet — ablation A1/A2/A4 (owner 24/11/2026)
 
 Ba ablation độc lập, mỗi cái xuất phát thẳng từ MobiHet đầy đủ ([MobiHet](mobihet.md) = L4 bỏ logit adjustment, `MOBIHET_HP`).
 Không cộng dồn thay đổi. Protocol, dataset v4, 5.343 xe, 50 round, seed 41/42/43 giữ nguyên. Ablation "bỏ LA" (A3 cũ) không còn,
 vì đó chính là MobiHet. Ablation từ L4 có LA (21/11, A1–A4) đã chuyển sang `../mobihet/archive/l4-la-20261124/`.
-Kết quả: [experiments/trial/mobihet-ablation/](../../experiments/trial/mobihet-ablation/README.md), mỗi kịch bản một thư mục con.
+Kết quả: [experiments/archive/mobihet-ablation/](../../../experiments/archive/mobihet-ablation/README.md), mỗi kịch bản một thư mục con.
 
 ## Component → code
 
@@ -17,9 +17,9 @@ Kết quả: [experiments/trial/mobihet-ablation/](../../experiments/trial/mobih
 
 ## Ba arm
 
-Code: [methods/mobihet_ablation.py](../../methods/mobihet_ablation.py) (mixin; hp `ablation`, bảng `HP`; assert `la_mode=off`),
-mixed [methods/mobihet_ablation_mixed.py](../../methods/mobihet_ablation_mixed.py) + `scripts/run_mixed_ablation.py`.
-`ablation=none` = MobiHet nguyên vẹn (đối chứng của trial).
+Code: [methods/mobihet_ablation.py](../../../methods/mobihet_ablation.py) (mixin; hp `ablation`, bảng `HP`; assert `la_mode=off`),
+mixed [methods/mobihet_ablation_mixed.py](../../../methods/mobihet_ablation_mixed.py) + `scripts/run_mixed_ablation.py`.
+`ablation=none` = MobiHet nguyên vẹn (đối chứng của nghiên cứu cũ).
 
 | arm | bỏ | thay đổi | byte |
 |---|---|---|---|
@@ -43,9 +43,9 @@ Builder: `scripts/build_l4_fl.py --ablation <arm>`, `scripts/build_mixed_l4.py -
 `scripts/build_bert_l4_ablation.py --ablation <arm>`. Thư mục run `<backbone>-mhabl-<arm>-s<seed>`,
 `mixmh-abl-<arm>-<case>-s<seed>`, `bert-mhabl-<arm>-s<seed>`. Batch, quota, hàng đợi push và collector:
 `runs/ablation-mh/` ([bàn giao rerun](operations-20261127.md)). Audit `scripts/audit_ablation.py` (hp = MOBIHET_HP + arm, 50 CM
-→ 10 metric, hợp đồng byte), ghi `experiments/trial/mobihet-ablation/<kịch bản>/{results,cost}.csv`; arm `none` ghi thêm hàng `mobihet`
-vào `experiments/trial/mobihet/<kịch bản>/results.csv`. FLOP: `scripts/compute/run_queue.py --ablation` + `scripts/compute/report_ablation.py`
-→ `experiments/trial/mobihet-ablation/<kịch bản>/compute.csv`.
+→ 10 metric, hợp đồng byte), ghi `experiments/archive/mobihet-ablation/<kịch bản>/{results,cost}.csv`; arm `none` ghi thêm hàng `mobihet`
+vào `experiments/archive/mobihet/<kịch bản>/results.csv`. FLOP: `scripts/compute/run_queue.py --ablation` + `scripts/compute/report_ablation.py`
+→ `experiments/archive/mobihet-ablation/<kịch bản>/compute.csv`.
 
 L4 trên 2×T4 không tái lập bit-exact giữa các phiên (atomics CUDA, ~1e-4 macro ở r2). Mọi chênh lệch ablation − MobiHet đọc cùng
 dải nhiễu này và SD giữa seed.

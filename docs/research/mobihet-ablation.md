@@ -1,7 +1,7 @@
 # Ablation MobiHet DT
 
 Ba ablation độc lập từ [MobiHet DT](mobihet-dt.md), cùng giao thức, chín kịch bản và seed 41/42/43.
-G0, NB và NC giữ huấn luyện cộng tác. A1/A2/A4 thuộc [trial MobiHet](../trial/mobihet-ablation.md).
+G0, NB và NC giữ huấn luyện cộng tác. A1/A2/A4 thuộc [archive MobiHet](../archive/mobihet-pre-dt/mobihet-ablation.md).
 
 | arm | bỏ | thay đổi | byte |
 |---|---|---|---|

@@ -30,7 +30,7 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
 
 - Ma trận baseline 5k và centralized đủ seed. [Bảng kịch bản](experiments/README.md).
 - MobiHet DT và ablation G0/NB/NC đang thu kết quả. [Job và bước tiếp](../mobihet/docs/operations/continue.md).
-- MobiHet L4 bỏ LA và A1/A2/A4 ở [trial](docs/trial/README.md).
+- MobiHet L4 bỏ LA và A1/A2/A4 ở [archive](docs/archive/mobihet-pre-dt/README.md).
 - FeatureBERT chạy từ `bert/`. [Checkpoint và backup](docs/operations/backup.md).
 
 ## Cần biết → mở

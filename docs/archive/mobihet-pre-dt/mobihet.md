@@ -1,8 +1,8 @@
-# Trial MobiHet — L4 bỏ logit adjustment
+# Archive MobiHet — L4 bỏ logit adjustment
 
-MobiHet = cấu hình **L4** của FB-L ([../mobihet FB-L](../../../mobihet/docs/research/screening-fbl.md)) **không có logit adjustment**
+MobiHet = cấu hình **L4** của FB-L ([../mobihet FB-L](../../../../mobihet/docs/research/screening-fbl.md)) **không có logit adjustment**
 (`la_mode=off`, trước đây là ablation A3). Owner 24/11: nhận A3 làm phương pháp chính, giữ tên `mobihet`. Lý do: bỏ LA dương ở
-24/24 cặp seed R50 trên 9 kịch bản, và [screening LA](../../../mobihet/docs/research/screening-la.md) không tìm được biến thể LA
+24/24 cặp seed R50 trên 9 kịch bản, và [screening LA](../../../../mobihet/docs/research/screening-la.md) không tìm được biến thể LA
 nào tốt hơn. L4 có LA cùng mọi số liệu của nó đã chuyển sang `../mobihet/archive/l4-la-20261124/`.
 
 Mỗi xe giữ model riêng, chỉ trao thống kê bootstrap (copula/KM) một lần và gói Q lớp mỗi round, không trao tham số. Giữ nguyên
@@ -23,7 +23,7 @@ engine `compact=true`. Loss dòng thật là CE thường `CE(z, y)`.
 
 ## Kết quả R50
 
-Nguồn chính của trial: `experiments/trial/mobihet/<kịch bản>/results.csv` (27 ô, gồm các rerun đã audit).
+Nguồn chính của nghiên cứu cũ: `experiments/archive/mobihet/<kịch bản>/results.csv` (27 ô, gồm các rerun đã audit).
 Bảng dưới giữ số liệu tổng hợp tại mốc 24/11.
 
 24 hàng là run A3 R50 đã audit. `scripts/promote_mobihet_rows.py` kiểm lại từng run trước khi ghi: receipt audit PASS r50,
@@ -42,7 +42,7 @@ Bảng dưới giữ số liệu tổng hợp tại mốc 24/11.
 | mixed-case2 | 3/3 | 0.85807 ± 0.00070 | +0.00420 (3/3) | 361.4 | 3/6 |
 | mixed-case3 | 3/3 | 0.87617 ± 0.00012 | +0.00173 (3/3) | 360.0 | 3/6 |
 
-SD là sample SD. [MobiHet DT hiện hành](../research/mobihet-dt.md).
+SD là sample SD. [MobiHet DT hiện hành](../../research/mobihet-dt.md).
 
 ## Chi phí
 
@@ -51,4 +51,4 @@ SD là sample SD. [MobiHet DT hiện hành](../research/mobihet-dt.md).
   do `artifacts/communication-budget/scripts/mobihet_update.py` sinh lại từ chính các run MobiHet.
 - **Compute:** đếm op cùng harness với baseline (panel 200, group_rows 4.096, r1 + 49 × r2). Bỏ LA không đổi shape tensor nào,
   vì phép cộng shift vẫn chạy với shift 0. Trace `<prefix>-mobihet` chạy lại cho cả 9 kịch bản bằng `scripts/compute/run_queue.py`.
-  Số ở [compute](../research/compute.md).
+  Số ở [compute](../../research/compute.md).

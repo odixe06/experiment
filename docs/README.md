@@ -38,8 +38,8 @@ Mọi tài liệu của repo nằm dưới `docs/` (trừ hub `CONTEXT.md`, `LES
 | [operations/notion-results.md](operations/notion-results.md) | báo cáo Notion |
 | [bert/operations/](bert/operations/README.md) | vận hành riêng phần FeatureBERT (trước khi gộp repo) |
 
-## Trial và lưu trữ
+## Archive
 
-[Trial](trial/README.md) giữ MobiHet và ablation trước DT.
+[archive](archive/mobihet-pre-dt/README.md) giữ MobiHet và ablation trước DT.
 
 [archive/](archive/) giữ các mốc bàn giao, CONTEXT cũ và lịch sử FeatureBERT.

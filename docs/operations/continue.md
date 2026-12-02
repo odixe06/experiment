@@ -1,6 +1,6 @@
 # Bàn giao — experiment, 02/12/2026 (+07)
 
-[CONTEXT](../../CONTEXT.md) · [MobiHet DT](../research/mobihet-dt.md) · [Trial](../trial/README.md)
+[CONTEXT](../../CONTEXT.md) · [MobiHet DT](../research/mobihet-dt.md) · [archive](../archive/mobihet-pre-dt/README.md)
 
 ## Đang chạy
 
@@ -13,10 +13,10 @@
 - Baseline đủ seed theo [experiments](../../experiments/README.md). BERT centralized P7 audit PASS E50 đủ ba seed.
   [Biên nhận](../../runs/recovery-20261120/after-boot/central-bert-p7-full.log).
 - Kiểm checkpoint bằng [phủ theo ô](checkpoint-coverage.csv), [exact ref](checkpoint-runs.csv) và
-  [từng shard](checkpoint-files.csv). Hồ sơ bao gồm baseline và các run trial đã kiểm ở các mốc trước.
+  [từng shard](checkpoint-files.csv). Hồ sơ bao gồm baseline và các run lịch sử đã kiểm ở các mốc trước.
 - Output ORICO sắp theo kịch bản, phương pháp và seed. [Layout và backup](backup.md#dữ-liệu-local-theo-kịch-bản--27112026).
 - Index `runs/round-metrics/index.json` là ảnh chụp của ma trận cũ. Khóa `mobihet_l4` còn trỏ tới checkpoint
-  đã dời. Tra MobiHet cũ theo exact ref trong [trial](../trial/README.md) khi cần phục hồi.
+  đã dời. Tra MobiHet cũ theo exact ref trong [archive](../archive/mobihet-pre-dt/README.md) khi cần phục hồi.
 
 ## Việc tay
 

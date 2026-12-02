@@ -1,12 +1,12 @@
-# Trial MobiHet — A1/A2/A4
+# Archive MobiHet — A1/A2/A4
 
 Ba ablation độc lập từ MobiHet đầy đủ (= L4 bỏ logit adjustment, owner 24/11/2026). Thiết kế, code và kiểm chứng:
-[mobihet-ablation](../../../docs/trial/mobihet-ablation.md). Ablation cũ từ L4 có LA (A1–A4, 21/11) nằm ở
+[mobihet-ablation](../../../docs/archive/mobihet-pre-dt/mobihet-ablation.md). Ablation cũ từ L4 có LA (A1–A4, 21/11) nằm ở
 `../mobihet/archive/l4-la-20261124/experiment/ablation-l4/`.
 
 | arm | bỏ |
 |---|---|
-| `mobihet` | không bỏ gì (đối chứng = hàng `mobihet` của `experiments/trial/mobihet/<kịch bản>/results.csv`) |
+| `mobihet` | không bỏ gì (đối chứng = hàng `mobihet` của `experiments/archive/mobihet/<kịch bản>/results.csv`) |
 | a1 | synthetic data + tier budget (kéo theo copula/KM, class-Q, chọn dòng theo CE); không gửi gì |
 | a2 | chọn dòng thật theo CE (`real_select=random`) |
 | a4 | nén Q (raw fp32 dense, 1.024 B mỗi chiều) |
