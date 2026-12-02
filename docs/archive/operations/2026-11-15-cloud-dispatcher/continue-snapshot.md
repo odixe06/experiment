@@ -377,7 +377,7 @@ Lần kiểm tiếp: xem worker log và epoch đã commit; nếu dừng budget t
 
 | kernel | account | SHA | việc | ghi chú |
 |---|---|---|---|---|
-| `fl2-nilm-r2` | accanniez | 903ac42 | NILM-FL 50 round | ~1.017 s/round ⇒ budget 11,5 h dừng ~r38 (state theo rank) |
+| `fl2-nilm-r2` | retired-account-redacted | 903ac42 | NILM-FL 50 round | ~1.017 s/round ⇒ budget 11,5 h dừng ~r38 (state theo rank) |
 | `fl2-tinyproto-r3` | anhtruong1909 | 55d13cc | TinyProto chạy lại (view prototype theo Eq. 12) | push 30/10 ~10:50, ~4,5 h |
 
 Kiểm: `python .claude/skills/kaggle-training-notebook/scripts/kaggle_as.py <acct> -- kaggle kernels status <acct>/<slug>`
@@ -584,7 +584,7 @@ Bước tiếp: xác nhận 2 T4, test/resume filter và smoke PASS; khi COMPLET
 1. Theo dõi `hoangdang1711/mobihet-v4-stats-final-r50/1`; xác nhận `STATS FINAL SMOKE PASS`, rồi chờ r50, pull/audit
    source/hash + 50 CM + 10 metric + class13 + finite/skipped/zero-byte. Không chọn best test round, không tune theo test.
 2. `fl2-nilm-r2` dừng budget (~r38) ⇒ session 2, cùng `--run`:
-   `python scripts/gen_notebook.py --owner accanniez --slug fl2-nilm-r2s2 --method nilm --run fl2-nilm-r2 --resume-kernel accanniez/fl2-nilm-r2 --max-hours 11.5`
+   `python scripts/gen_notebook.py --owner retired-account-redacted --slug fl2-nilm-r2s2 --method nilm --run fl2-nilm-r2 --resume-kernel retired-account-redacted/fl2-nilm-r2 --max-hours 11.5`
    rồi `embed_wandb_key.py` + `chmod 600` + `ast.parse` mọi cell + push `-t 43200`.
 3. `fl2-tinyproto-r3` xong ⇒ pull (`pull_kernel_output.py ... --pattern '^(?!.*state(_rank\d+)?\.pt$)'`), audit, thêm vào results
    (headline `client_proto`); kiểm view prototype ≈ view head (smoke 100 xe r2: 0,819 vs 0,825).

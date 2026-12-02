@@ -96,5 +96,6 @@ Trước khi làm, gọi skill khớp với việc; nhiều việc khớp nhiề
 | sắp xếp CONTEXT/docs/knowledge, quyết định đặt thông tin ở đâu | `context-hub` |
 | nắm toàn bộ context đầu phiên / sau compact, ghi bàn giao sống, snapshot mốc, dời tài liệu + kiểm link | `project-context` |
 | backup Git, restore, dọn ổ (chỉ khi owner yêu cầu) | `repo-backup` |
+| chuyển backup lớn lên GitHub Releases, tối ưu tốc độ hoặc nối lại upload | [`github-release-backup`](.agents/skills/github-release-backup/SKILL.md) |
 
 - **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.

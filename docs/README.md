@@ -22,7 +22,7 @@ Mọi tài liệu của repo nằm dưới `docs/` (trừ hub `CONTEXT.md`, `LES
 | FeatureBERT | [bert/](bert/README.md): [results](bert/research/results.md), [comparison](bert/research/comparison.md), [protocol](bert/research/protocol.md), [cost](bert/research/cost.md), [v2-parity](bert/research/v2-parity.md) |
 | TabM / SAE / MLP / CNN-BiGRU | [research/backbones/](research/backbones/): [bảng 4 backbone](research/backbones/four-backbone-seed-results-live.md), [audit code](research/backbones/four-backbone-code-alignment-audit-20261116.md), [centralized](research/backbones/central-backbones.md), [TabM](research/backbones/tabm-single-model-baselines.md), [SAE](research/backbones/sae-single-model-baselines.md), [CNN-BiGRU FL](research/backbones/dense-recurrent-fl.md) |
 | Mixed case 1–3 | [research/mixed/](research/mixed/): [thiết kế](research/mixed/mixed-model-cases.md), [kết quả](research/mixed/mixed128-all-results.md) |
-| MobiHet trên 9 kịch bản | [Phương pháp và kết quả R50](research/mobihet.md), [thiết kế ablation](research/mobihet-ablation.md), [kết quả ablation](../experiments/ablation/README.md) |
+| MobiHet DT trên 9 kịch bản | [Phương pháp và kết quả](research/mobihet-dt.md), [G0/NB/NC](research/mobihet-ablation.md) |
 
 ## Vận hành
 
@@ -38,6 +38,8 @@ Mọi tài liệu của repo nằm dưới `docs/` (trừ hub `CONTEXT.md`, `LES
 | [operations/notion-results.md](operations/notion-results.md) | báo cáo Notion |
 | [bert/operations/](bert/operations/README.md) | vận hành riêng phần FeatureBERT (trước khi gộp repo) |
 
-## Lưu trữ
+## Trial và lưu trữ
+
+[Trial](trial/README.md) giữ MobiHet và ablation trước DT.
 
 [archive/](archive/) giữ các mốc bàn giao, CONTEXT cũ và lịch sử FeatureBERT.

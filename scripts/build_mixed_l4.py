@@ -7,6 +7,11 @@ continues it from checkpoint r2 with --parent. A session > 1 copies the parent's
 --ablation <arm> (owner 24/11/2026, docs/research/mobihet-ablation.md): scripts/run_mixed_ablation.py (run_mixed_l4.py with
 methods/mobihet_ablation_mixed.py and the arm's hp), run directory mixmh-abl-<arm>-<case>-s<seed>; MobiHet itself mixmh-<case>-s<seed>. --npy-cache also serves a
 fresh session (the receipt pins the cache manifest and every array's SHA-256).
+--gen <arm> (owner 02/12/2026: MobiHet DT = main method, ../mobihet docs/research/screening-gen.md): scripts/run_mixed_gen.py
+(methods/mobihet_gen_mixed.py and the arm's hp from methods/mobihet_gen.HP), run directory mixmh-gen-<arm>-<case>-s<seed>;
+--slug names the kernel (distinct per kernel, skill kaggle-push).
+--dtabl <arm> (owner 02/12/2026): MobiHet DT ablation, scripts/run_mixed_dtabl.py (methods/mobihet_dtabl_mixed.py, hp
+methods/mobihet_dtabl.HP), run directory mixmh-dt-<arm>-<case>-s<seed>.
 """
 import argparse
 import ast
@@ -19,6 +24,7 @@ import nbformat
 from kaggle_npy_cache import cache_input
 
 ROOT = Path(__file__).resolve().parents[1]
+GEN_ARMS = ("C0", "D", "DT")                                             # methods/mobihet_gen.HP arms built for mixed cases
 DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
@@ -42,15 +48,22 @@ def main():
     ap.add_argument("--stop-after", type=int, default=50)
     ap.add_argument("--max-hours", type=float, default=11.5)
     ap.add_argument("--ablation", choices=("none", "a1", "a2", "a4"), help="MobiHet ablation arm (methods/mobihet_ablation.py)")
+    ap.add_argument("--gen", choices=GEN_ARMS, help="generator arm (methods/mobihet_gen.py; DT = MobiHet DT)")
+    ap.add_argument("--dtabl", choices=("none", "g0", "nb", "nc"), help="MobiHet DT ablation arm (methods/mobihet_dtabl.py)")
+    ap.add_argument("--slug", help="kernel slug (default: the run directory, -h<session> after session 1)")
     args = ap.parse_args()
+    if sum(map(bool, (args.gen, args.ablation, args.dtabl))) > 1:
+        ap.error("--gen, --ablation and --dtabl are separate studies")
     if (args.session > 1) != bool(args.parent):
         ap.error("--parent is required exactly when --session > 1")
-    run = (f"mixmh-abl-{args.ablation}-{args.case}-s{args.seed}" if args.ablation not in (None, "none") else
+    run = (f"mixmh-gen-{args.gen}-{args.case}-s{args.seed}" if args.gen else
+           f"mixmh-dt-{args.dtabl}-{args.case}-s{args.seed}" if args.dtabl else
+           f"mixmh-abl-{args.ablation}-{args.case}-s{args.seed}" if args.ablation not in (None, "none") else
            f"mixmh-{args.case}-s{args.seed}")                           # arm none = MobiHet (scripts/audit_ablation.py)                       # run directory: the same in every session
-    slug = run if args.session == 1 else f"{run}-h{args.session}"
+    slug = args.slug or (run if args.session == 1 else f"{run}-h{args.session}")
     paths = sorted([*ROOT.glob("core/*.py"), *ROOT.glob("methods/*.py"), *ROOT.glob("knowledge/*.json"),
                     *ROOT.glob("experiments/mixed-model-v1/*"), ROOT/"tests/test_mixed_l4.py",
-                    ROOT/"scripts/run_mixed_l4.py", ROOT/"scripts/run_mixed_ablation.py", ROOT/"scripts/build_l4_fl.py", ROOT/"scripts/run_fl.py",
+                    ROOT/"scripts/run_mixed_l4.py", ROOT/"scripts/run_mixed_ablation.py", ROOT/"scripts/run_mixed_gen.py", ROOT/"scripts/run_mixed_dtabl.py", ROOT/"scripts/build_l4_fl.py", ROOT/"scripts/run_fl.py",
                     ROOT/"scripts/run_p21_recovery.py"])
     source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
     parent_receipt = None
@@ -77,9 +90,12 @@ def main():
     frozen = args.parent_artifacts or args.source_artifacts
     if frozen and hashes != json.loads((frozen / "source_manifest.json").read_text()):
         ap.error("frozen parent source and manifest disagree")
-    experiment = f"mixed-{args.case}-mobihet" + (f"-ablation-{args.ablation}" if args.ablation else "")
-    manifest = {"experiment": experiment, "method": "mobihet_ablation_mixed" if args.ablation else "mobihet_l4",
-                "ablation": args.ablation, "case": args.case, "seed": args.seed,
+    experiment = (f"mixed-{args.case}-mobihet" + (f"-ablation-{args.ablation}" if args.ablation else "")
+                  + (f"-gen-{args.gen}" if args.gen else "") + (f"-dtabl-{args.dtabl}" if args.dtabl else ""))
+    manifest = {"experiment": experiment, "method": ("mobihet_ablation_mixed" if args.ablation else
+                                                     "mobihet_gen_mixed" if args.gen else
+                                                     "mobihet_dtabl_mixed" if args.dtabl else "mobihet_l4"),
+                "ablation": args.ablation, "gen": args.gen, "dtabl": args.dtabl, "case": args.case, "seed": args.seed,
                 "rounds": 50, "stop_after": args.stop_after, "session": args.session, "parent": args.parent or None,
                 "run": run, "dataset": DATASET, "client_partition": "fixed-all-5343",
                 "assignment": "experiments/mixed-model-v1", "model": "core.mixed_backbones.config(backbone) (MixedAdapter)"}
@@ -147,7 +163,9 @@ if parent:
 else:
     assert not run.exists()
 '''
-    runner = ["scripts/run_mixed_ablation.py", "--ablation", args.ablation] if args.ablation else ["scripts/run_mixed_l4.py"]
+    runner = (["scripts/run_mixed_ablation.py", "--ablation", args.ablation] if args.ablation else
+              ["scripts/run_mixed_gen.py", "--gen", args.gen] if args.gen else
+              ["scripts/run_mixed_dtabl.py", "--dtabl", args.dtabl] if args.dtabl else ["scripts/run_mixed_l4.py"])
     base = ["torchrun", "--standalone", "--nproc_per_node=2", *runner, "--case", args.case,
             "--seed", str(args.seed), "--out", run_dir, "--compile", "--stop-after", str(args.stop_after)]
     train = f'''cmd = {base!r} + ["--max-hours", f"{{{args.max_hours}-(time.monotonic()-T0)/3600-0.4:.3f}}"]
@@ -156,13 +174,13 @@ subprocess.run(cmd, cwd="/kaggle/temp/src", check=True)
 status = json.loads((run / "RUN_STATUS.json").read_text())
 rows = [json.loads(x) for x in (run / "rounds.jsonl").read_text().splitlines()]
 assert [x["round"] for x in rows] == list(range(1, rows[-1]["round"] + 1)) and rows[-1]["round"] == status["last_round"]
-status.update(session={args.session}, stop_after={args.stop_after}, ablation={args.ablation!r})
+status.update(session={args.session}, stop_after={args.stop_after}, ablation={args.ablation!r}, gen={args.gen!r}, dtabl={args.dtabl!r})
 Path("/kaggle/working/RUN_STATUS.json").write_text(json.dumps(status, indent=2))
 print(json.dumps(status), flush=True)
 '''
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_markdown_cell(
-        f"# {slug}\n\nMixed {args.case} · MobiHet{' ablation ' + args.ablation if args.ablation else ''} · seed {args.seed} · session {args.session} · stop after round "
+        f"# {slug}\n\nMixed {args.case} · MobiHet{' ablation ' + args.ablation if args.ablation else ''}{' gen ' + args.gen if args.gen else ''}{' DT ablation ' + args.dtabl if args.dtabl else ''} · seed {args.seed} · session {args.session} · stop after round "
         f"{args.stop_after} · all 5,343 clients."), code(setup), code(embed), code(resume), code(cache), code(train)]
     nb.metadata.update({"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},
                         "language_info": {"name": "python", "version": "3.12"},

@@ -1,5 +1,13 @@
 # Bài học vận hành MobiHet
 
+- 29/11 GitHub Releases: asset đang upload có thể hiện `starter` với kích thước đích. Chỉ ghi biên nhận khi API trả
+  `uploaded` và SHA-256 khớp bản đóng gói. Kiểm thêm đường khôi phục bằng tải lại mẫu từ release.
+- 30/11 GitHub Releases: notebook lịch sử `fl2-tinyproto-r3.ipynb` trong DVC chứa credential W&B nhúng.
+  Bản công khai đã che khóa cần MD5 mới và ánh xạ trong manifest, để khôi phục đúng đường dẫn notebook.
+  Sau reboot, đối chiếu biên nhận với GitHub trước khi nối. Job local có thể giữ trạng thái `running` cũ dù tiến trình đã dừng.
+- 30/11 OneDrive tải xa có thể nghẽn trên một TCP connection dù Wi-Fi link nhanh. Benchmark cùng byte và
+  SHA-256 giữa các mức range song song trước khi tăng worker. [Số đo](backup.md#github-releases-5k--29112026).
+
 - 27/11: khi Kaggle hủy giữa phiên, mốc metric đã audit có thể mới hơn mốc checkpoint. CNN-BiGRU A4 s42 audit R23 nhưng cả hai shard full state ở R20. Đọc round và đối chiếu config trong từng shard, rồi dựng prefix lịch sử tới round checkpoint trước khi nối.
 
 - 27/11 mất account Kaggle kéo theo mất checkpoint. Collector ablation cố ý bỏ `state*.pt` và `models/` khi pull, còn backup DVC chạy theo đợt. Vì vậy 25 ô MobiHet/ablation đã audit PASS mất checkpoint, nằm trên 15 account không còn truy cập. Trong đó 11 account bị gỡ ngày 25/11, `bestyorn` và `sampanh` không có credential, `nocknnock` và `shippertocdo` mất quyền ngày 27/11. Kết quả vẫn còn vì CM và metrics đã pull. Sau mỗi audit PASS, pull checkpoint và đẩy DVC ngay, đừng đợi đợt backup sau. Dùng `checkpoint-backup-20261125/inventory.py` rồi `direct-backup.py`.

@@ -3,6 +3,10 @@
 MobiHet = L4 without logit adjustment (owner 24/11/2026): hp MOBIHET_HP (la_mode=off). The frozen L4 snapshot has no la_mode, so
 its methods/mobihet_budget.py is replaced by ../mobihet's (the frozen file plus the la_mode block only, pinned by SHA-256).
 --ablation none = MobiHet itself (run directory bert-mh-s<seed>); a1/a2/a4 = bert-mhabl-<arm>-s<seed>.
+--gen <arm> (owner 01/12/2026, ../mobihet docs/research/screening-gen.md): methods/mobihet_gen.py instead (its L4 = mobihet_budget
+here; tests/test_mobihet_gen_bert.py), run directory bert-mhgen-<arm>-s<seed>; --slug names the kernel.
+--dtabl <arm> (owner 02/12/2026): MobiHet DT ablation, methods/mobihet_dtabl.py + methods/mobihet_gen.py embedded
+(tests/test_mobihet_dtabl_bert.py), hp MOBIHET_HP + seed + mobihet_dtabl.HP[arm], run directory bert-mhdt-<arm>-s<seed>.
 
 The FeatureBERT L4 chain (flb-fbl-l4-top-s4x-r50, docs/research/mobihet-l4.md) ran fl_veremi_bert 49b2d88 + a 3-file overlay
 through scripts/run_t3.py; its frozen source (identical manifest in all six sessions) is embedded here with
@@ -23,6 +27,8 @@ import nbformat
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from methods.mobihet_ablation import HP  # noqa: E402
+from methods.mobihet_dtabl import HP as DTABL  # noqa: E402
+from methods.mobihet_gen import HP as GEN  # noqa: E402
 from scripts.build_l4_fl import DATASET, IMAGE, MOBIHET_HP  # noqa: E402
 
 SNAPSHOT = ROOT / "runs/recovery-20261120/references/bert-l4-artifacts/flb-fbl-l4-top-s41-r50/provenance"
@@ -39,7 +45,10 @@ def code(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--owner", required=True)
-    ap.add_argument("--ablation", required=True, choices=sorted(HP))
+    ap.add_argument("--ablation", choices=sorted(HP))
+    ap.add_argument("--gen", choices=sorted(GEN), help="generator arm (methods/mobihet_gen.py, ../mobihet screening-gen.md)")
+    ap.add_argument("--dtabl", choices=sorted(DTABL), help="MobiHet DT ablation arm (methods/mobihet_dtabl.py)")
+    ap.add_argument("--slug", help="Kaggle kernel slug/title (owner 30/11: distinct names per kernel); run directory unchanged")
     ap.add_argument("--seed", required=True, type=int, choices=(41, 42, 43))
     ap.add_argument("--session", type=int, default=1)
     ap.add_argument("--parent", default="", help="<owner>/<slug> of the previous session (session > 1)")
@@ -48,8 +57,13 @@ def main():
     args = ap.parse_args()
     if (args.session > 1) != bool(args.parent):
         ap.error("--parent is required exactly when --session > 1")
-    run = f"bert-mh-s{args.seed}" if args.ablation == "none" else f"bert-mhabl-{args.ablation}-s{args.seed}"   # every session
-    slug = run if args.session == 1 else f"{run}-h{args.session}"
+    if sum(map(bool, (args.ablation, args.gen, args.dtabl))) != 1:
+        ap.error("exactly one of --ablation / --gen / --dtabl")
+    method = "mobihet_gen" if args.gen else "mobihet_dtabl" if args.dtabl else "mobihet_ablation"
+    run = (f"bert-mhgen-{args.gen.lower()}-s{args.seed}" if args.gen else
+           f"bert-mhdt-{args.dtabl}-s{args.seed}" if args.dtabl else
+           f"bert-mh-s{args.seed}" if args.ablation == "none" else f"bert-mhabl-{args.ablation}-s{args.seed}")   # every session
+    slug = args.slug or (run if args.session == 1 else f"{run}-h{args.session}")
     raw = (SNAPSHOT / "source_manifest.json").read_bytes()
     assert hashlib.sha256(raw).hexdigest().startswith(MANIFEST_SHA256), "not the FeatureBERT L4 source"
     frozen = json.loads(raw)
@@ -58,7 +72,7 @@ def main():
         text = (SNAPSHOT / "source" / name).read_text(encoding="utf-8")
         assert hashlib.sha256(text.encode()).hexdigest() == digest, name
         source[name] = text
-    assert "methods/mobihet_ablation.py" not in source
+    assert not {"methods/mobihet_ablation.py", "methods/mobihet_gen.py", "methods/mobihet_dtabl.py"} & set(source)
     budget = BUDGET.read_text(encoding="utf-8")
     assert hashlib.sha256(budget.encode()).hexdigest() == BUDGET_SHA256, "../mobihet methods/mobihet_budget.py changed"
     lines = budget.splitlines(keepends=True)
@@ -67,12 +81,16 @@ def main():
     assert "".join(lines[:start] + lines[start + 6:init] + lines[init + 5:]) == source["methods/mobihet_budget.py"], \
         "overlay differs from the frozen budget by more than the la_mode block"
     source["methods/mobihet_budget.py"] = budget
-    source["methods/mobihet_ablation.py"] = (ROOT / "methods/mobihet_ablation.py").read_text(encoding="utf-8")
+    for module in [f"methods/{method}.py"] + (["methods/mobihet_gen.py"] if args.dtabl else []):   # dtabl wraps gen
+        source[module] = (ROOT / module).read_text(encoding="utf-8")
     hashes = {name: hashlib.sha256(value.encode()).hexdigest() for name, value in source.items()}
-    hp = MOBIHET_HP + [f"seed={args.seed}"] + HP[args.ablation]
-    manifest = {"experiment": "single-backbone-featurebert-mobihet" + ("" if args.ablation == "none" else f"-ablation-{args.ablation}"),
-                "method": "mobihet_ablation",
-                "ablation": args.ablation, "seed": args.seed, "backbone": "FeatureBERT", "rounds": 50,
+    hp = MOBIHET_HP + [f"seed={args.seed}"] + (GEN[args.gen] if args.gen else DTABL[args.dtabl] if args.dtabl else
+                                               HP[args.ablation])
+    manifest = {"experiment": "single-backbone-featurebert-mobihet" + (f"-gen-{args.gen}" if args.gen else
+                                                                       f"-dtabl-{args.dtabl}" if args.dtabl else
+                                                                       "" if args.ablation == "none" else f"-ablation-{args.ablation}"),
+                "method": method,
+                "ablation": args.ablation, "gen": args.gen, "dtabl": args.dtabl, "seed": args.seed, "backbone": "FeatureBERT", "rounds": 50,
                 "stop_after": args.stop_after, "session": args.session, "parent": args.parent or None, "run": run, "hp": hp,
                 "dataset": DATASET, "client_partition": "fixed-all-5343",
                 "l4_source": {"base_sha": frozen["base_sha"], "overlay": frozen["overlay"],
@@ -107,7 +125,7 @@ if parent:
     assert json.loads((found[0].parent / "source_manifest.json").read_text()) == hashes, "parent source changed"
     s = torch.load(found[0] / "state.pt", map_location="cpu", weights_only=True, mmap=True)
     other = torch.load(found[0] / "state_rank1.pt", map_location="cpu", weights_only=True, mmap=True)
-    assert s["method"] == "mobihet_ablation" and s["hp"]["ablation"] == {args.ablation!r} and 0 < s["round"] < 50
+    assert s["method"] == {method!r} and s["hp"].get("ablation") == {args.ablation!r} and 0 < s["round"] < 50
     assert other["round"] == s["round"] and len(s["gen"]) == 2, "incomplete rank resume state"
     rows = [json.loads(x) for x in (found[0] / "rounds.jsonl").read_text().splitlines()]
     assert [x["round"] for x in rows] == list(range(1, s["round"] + 1)), "parent rows"
@@ -133,7 +151,7 @@ cache_tar = run / "inductor-cache.tar"
 if cache_tar.exists():
     subprocess.run(["tar", "-xf", str(cache_tar), "-C", "/kaggle/temp"], check=False)
 '''
-    base = ["torchrun", "--standalone", "--nproc_per_node=2", "scripts/run_t3.py", "--method", "mobihet_ablation",
+    base = ["torchrun", "--standalone", "--nproc_per_node=2", "scripts/run_t3.py", "--method", method,
             "--out", run_dir, "--width", "1", "--rounds", "50", "--until", str(args.stop_after), "--save-every", "5",
             "--compile", "--cache", "", "--set", *hp]
     train = f'''cmd = {base!r}
@@ -146,7 +164,7 @@ if Path("/kaggle/temp/inductor").exists():
 assert rc == 0, f"training exited {{rc}}"
 rows = [json.loads(x) for x in (run / "rounds.jsonl").read_text().splitlines()]
 assert [x["round"] for x in rows] == list(range(1, rows[-1]["round"] + 1))
-status = {{"method": "mobihet_ablation", "ablation": {args.ablation!r}, "backbone": "featurebert", "seed": {args.seed},
+status = {{"method": {method!r}, "ablation": {args.ablation!r}, "gen": {args.gen!r}, "backbone": "featurebert", "seed": {args.seed},
           "session": {args.session}, "last_round": rows[-1]["round"], "target_round": 50, "stop_after": {args.stop_after},
           "complete": rows[-1]["round"] == 50, "final": rows[-1]}}
 Path("/kaggle/working/RUN_STATUS.json").write_text(json.dumps(status, indent=2))
@@ -154,7 +172,8 @@ print(json.dumps(status), flush=True)
 '''
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_markdown_cell(
-        f"# {slug}\n\nFeatureBERT single-backbone FL · MobiHet ablation {args.ablation} · seed {args.seed} · session "
+        f"# {slug}\n\nFeatureBERT single-backbone FL · MobiHet " + (f"generator {args.gen}" if args.gen else f"ablation {args.ablation}")
+        + f" · seed {args.seed} · session "
         f"{args.session} · stop after round {args.stop_after} · all 5,343 clients."),
         code(setup), code(embed), code(resume), code(cache), code(train)]
     nb.metadata.update({"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"},

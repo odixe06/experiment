@@ -1,0 +1,136 @@
+"""methods/mobihet_gen.py in the frozen FeatureBERT harness (the source the BERT L4 chain ran: fl_veremi_bert 49b2d88 + overlay)
+with ../mobihet's methods/mobihet_budget.py (frozen + la_mode), as scripts/build_bert_l4_ablation.py --gen embeds them
+(owner 01/12/2026: DT on FeatureBERT, ../mobihet docs/research/screening-gen.md). hp = MOBIHET_HP (la_mode=off).
+
+  control   gen defaults (C0) == mobihet_budget (state, Q, confusion), 2 rounds bit-exact
+  draw      gen_row=tri rows == full rows on the same generator state (summation order only)
+  D / DT    2 rounds finite; demand draws fewer rows than C0; DT draws as many rows as D
+
+    python tests/test_mobihet_gen_bert.py [snapshot dir]
+Panel and packing as tests/test_mobihet_ablation_bert.py (20 vehicles, km2_frac=1, group_rows=256, eval_rows=2048).
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAP = ROOT / "runs/recovery-20261120/references/bert-l4-artifacts/flb-fbl-l4-top-s41-r50/provenance"
+
+
+def materialise(snap, dest):
+    manifest = json.loads((snap / "source_manifest.json").read_text())
+    for name, digest in manifest["files"].items():
+        src = snap / "source" / name
+        assert hashlib.sha256(src.read_bytes()).hexdigest() == digest, name
+        (dest / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest / name)
+    shutil.copyfile(ROOT / "methods/mobihet_gen.py", dest / "methods/mobihet_gen.py")
+    shutil.copyfile(ROOT.parent / "mobihet/methods/mobihet_budget.py", dest / "methods/mobihet_budget.py")
+    shutil.copyfile(Path(__file__), dest / "gen_child.py")
+
+
+def child():
+    import numpy as np
+    import torch
+    import core
+    from core import local_t3
+    core.local = local_t3
+    sys.modules["core.local"] = local_t3
+    from core import fl, grouped, local
+    from core.bert import cfg_full
+    from methods import mobihet_gen as A
+    from methods.mobihet_budget import Method as Budget
+    import importlib.util                                                # the snapshot's own scripts/ shadows this repo's
+    spec = importlib.util.spec_from_file_location("build_l4_fl", Path(os.environ["ABLATION_REPO"]) / "scripts/build_l4_fl.py")
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    MOBIHET_HP = builder.MOBIHET_HP
+
+    assert A.L4 is Budget, "FeatureBERT harness must resolve to mobihet_budget"
+    panel = np.sort(np.random.default_rng(7).choice(5343, 20, replace=False)).tolist()
+    cache = os.environ.get("V4_CACHE", "/home/odixe/project/mobihet/cache")
+    protocol = {"rounds": 50, "batch": 64, "lr_max": 1e-3, "lr_min": 1e-5, "weight_decay": 1e-4, "clip": 1.0, "seed": 42,
+                "group_rows": 8192, "amp": True}
+
+    def val(v):
+        try:
+            return json.loads(v)
+        except json.JSONDecodeError:
+            return v
+
+    def env_for(arm=None, extra=()):
+        torch.manual_seed(0)
+        hp = dict(protocol)
+        hp.update({k: val(v) for k, v in (s.split("=", 1) for s in
+                   [*MOBIHET_HP, "seed=42", "km2_frac=1.0", "group_rows=256", "eval_rows=2048", *(A.HP[arm] if arm else []),
+                    *extra])})
+        return fl.Env(cfg_full(), hp, clients=panel, cache=cache)
+
+    def run(M, rounds, seed=1):
+        train = grouped.TRAIN
+        grouped.TRAIN = lambda *a, **k: grouped.forward(*a, **k)
+        try:
+            torch.manual_seed(seed)
+            return [M.round(r, fl.cosine_lr(r, 50, 1e-3, 1e-5)) for r in rounds]
+        finally:
+            grouped.TRAIN = train
+
+    def exact(a, b, path=""):
+        if torch.is_tensor(a):
+            if path.endswith("/row_score"):
+                a, b = a[:-1], b[:-1]                                    # sink slot of masked writes
+            assert a.dtype == b.dtype and a.shape == b.shape and (
+                torch.equal(a, b) or torch.equal(a.nan_to_num(), b.nan_to_num())), path
+        elif isinstance(a, dict):
+            assert a.keys() == b.keys(), path
+            for k in a: exact(a[k], b[k], f"{path}/{k}")
+        elif isinstance(a, np.ndarray):
+            assert np.array_equal(a, b), path
+        else:
+            assert a == b, (path, a, b)
+
+    a, b = A.Method(env_for()), Budget(env_for())
+    run(a, (1, 2)); run(b, (1, 2))
+    exact(b.state(), a.state(), "state"); exact(b.evaluate()["private"], a.evaluate()["private"], "cms")
+    c0_rows = a.gen_rows
+    print("bert gen control PASS (C0 2 rounds bit-exact with mobihet_budget), rows", c0_rows, flush=True)
+
+    m = A.Method(env_for("DT"))
+    run(m, (1,))                                                         # bootstrap builds km_L
+    lab = torch.randint(0, 16, (4, 64), device=m.km_L.device)
+    g1, g2 = (torch.Generator(device=m.km_L.device).manual_seed(5) for _ in range(2))
+    m.gen_row = "full"; x_full = m._draw(lab, g1)
+    m.gen_row = "tri"; x_tri = m._draw(lab, g2)
+    dx = float((x_full.float() - x_tri.float()).abs().max())
+    print("bert tri |dx|max", dx, flush=True)
+    assert dx <= 1e-4, dx
+    print("bert draw PASS", flush=True)
+
+    rows = {}
+    for arm in ("D", "DT"):
+        m = A.Method(env_for(arm))
+        infos = run(m, (1, 2))
+        assert all(np.isfinite(i["train_loss"]) for i in infos) and all(0 < i["real_frac"] <= 1 for i in infos), infos
+        assert all(torch.isfinite(t).all() for t in (m.priv_p, m.priv_b))
+        rows[arm] = m.gen_rows
+        print(f"bert {arm} PASS rows {m.gen_rows} (C0 {c0_rows})", flush=True)
+    assert rows["D"] == rows["DT"] < c0_rows, rows
+    print("ALL PASS", flush=True)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--child"]:
+        sys.path.insert(0, os.getcwd())
+        child()
+        sys.exit(0)
+    snap = Path(sys.argv[1]) if len(sys.argv) > 1 else SNAP
+    with tempfile.TemporaryDirectory(prefix="bert-gen-") as tmp:
+        materialise(snap, Path(tmp))
+        env = {**os.environ, "PYTHONPATH": tmp, "V4_ROOT": os.environ.get("V4_ROOT", "/home/odixe/project/mobihet/knowledge"),
+               "MOBIHET_RECOVERY_DIR": str(Path(tmp) / "recovery"), "ABLATION_REPO": str(ROOT)}
+        sys.exit(subprocess.run([sys.executable, "gen_child.py", "--child"], cwd=tmp, env=env).returncode)

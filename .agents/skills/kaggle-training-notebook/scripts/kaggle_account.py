@@ -55,7 +55,8 @@ except ImportError:  # Windows host
 
 ACCOUNTS = Path.home() / ".kaggle" / "accounts"
 LIVE = Path.home() / ".kaggle" / "credentials.json"
-# 27/11/2026: KGAT tokens of this project live in ~/.kaggle/accounts-veremi (read only by the experiment and 10k repos).
+# 27/11/2026: KGAT tokens of this project live in ~/.kaggle/accounts-veremi (read by the experiment, 10k and mobihet repos;
+# mobihet added 30/11/2026).
 SCOPED = Path.home() / ".kaggle" / "accounts-veremi"
 KAGGLE_SESSION_HOURS = 12.0     # service cap per GPU session, 2026-09-08
 _lock_depth = 0

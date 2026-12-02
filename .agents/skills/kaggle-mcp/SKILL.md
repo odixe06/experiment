@@ -5,8 +5,8 @@ description: Use the Kaggle MCP server (https://www.kaggle.com/mcp) — connect 
 
 # Kaggle MCP
 
-Two channels, one token store: `~/.kaggle/accounts-veremi/<user>.mcp-token` (KGAT API tokens, 0600). Only the experiment
-and experiment_10k_clients repos read that directory. Keep those tokens out of `~/.kaggle/accounts/` and any global config.
+Two channels, one token store: `~/.kaggle/accounts-veremi/<user>.mcp-token` (KGAT API tokens, 0600). Only the experiment, experiment_10k_clients
+and mobihet repos read that directory (mobihet added 30/11/2026). Keep those tokens out of `~/.kaggle/accounts/` and any global config.
 Older tokens in `~/.kaggle/accounts/` are still read as a fallback.
 
 | channel | account | use for |
@@ -22,7 +22,8 @@ when the CLI path is blocked.
 
 Every kernel write, whichever channel, obeys the kaggle-push skill:
 
-- per account: 120 s after the previous push finished (`~/.kaggle/kernel-push-locks/<user>.state`);
+- per account: 10 min after the previous push finished (`~/.kaggle/kernel-push-locks/<user>.state`), and 1 min after any
+  account's previous push (`_all-accounts.state`);
 - continuation: audit PASS of the exact parent version and 15 min after its recorded COMPLETE;
 - one kernel per account per launch wave before any second slot; at most 2 batch GPU sessions per account.
 

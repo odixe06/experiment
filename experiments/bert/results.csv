@@ -41,6 +41,6 @@ perfedskd,43,client,50,0.911567,0.905452,0.911567,0.905638,0.886243,0.911567,0.9
 fedproto,41,client_proto,50,0.899006,0.891597,0.899006,0.902754,0.889841,0.899006,0.899006,0.890351,0.899006,0.900644,audited,bert/runs/batch-s41/audit/flb-fedproto-s41.json
 fedproto,42,client_proto,50,0.895685,0.886033,0.895685,0.899407,0.885784,0.895685,0.895685,0.885471,0.895685,0.897234,audited,bert/runs/batch/audit/flb-fedproto.json
 fedproto,43,client_proto,50,0.896023,0.887155,0.896023,0.899740,0.887519,0.896023,0.896023,0.886923,0.896023,0.897592,audited,bert/runs/batch-s43/audit/flb-fedproto-s43.json
-mobihet,41,client,50,0.925180,0.925881,0.925180,0.918115,0.908151,0.925180,0.925180,0.913266,0.925180,0.918083,audited,kaggle takids1909/bert-abl-a3-s41/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
-mobihet,42,client,50,0.924740,0.925353,0.924740,0.917599,0.907022,0.924740,0.924740,0.912346,0.924740,0.917520,audited,kaggle annhannh331/bert-abl-a3-s42-h2/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
-mobihet,43,client,50,0.925103,0.925669,0.925103,0.918061,0.907999,0.925103,0.925103,0.913103,0.925103,0.918005,audited,kaggle gialut/bert-mh-s43/1 (scripts/audit_ablation.py: 50 CM -> 10 metrics)
+centralized,41,global,50,0.952405,0.960226,0.952405,0.949573,0.949107,0.952405,0.952405,0.953442,0.952405,0.949780,audited,tuntrnhvminh/exp-central-bert-s41-p7/1
+centralized,42,global,50,0.952608,0.960243,0.952608,0.949973,0.948799,0.952608,0.952608,0.953500,0.952608,0.950268,audited,sunny0703/exp-central-bert-s42-p7/1
+centralized,43,global,50,0.952617,0.961808,0.952617,0.949736,0.948262,0.952617,0.952617,0.953644,0.952617,0.949818,audited,datninhz/exp-central-bert-s43-p7/1

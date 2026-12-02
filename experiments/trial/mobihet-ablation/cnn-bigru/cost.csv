@@ -1,5 +1,5 @@
 arm,seed,bootstrap_up_B,bootstrap_down_B,up_50r_B,down_50r_B,total_B_per_vehicle,total_B_network,status,source
-mobihet,41,98942.9,241720.4,9499.6,10181.0,360343.9,1925317276,audited,kaggle accanniez/cnnbigru-abl-a3-s41/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
+mobihet,41,98942.9,241720.4,9499.6,10181.0,360343.9,1925317276,audited,kaggle retired-account-redacted/cnnbigru-abl-a3-s41/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
 mobihet,42,98942.9,241720.4,9499.9,10159.0,360322.2,1925201345,audited,kaggle annhtnt/cnnbigru-abl-a3-s42-h2/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
 mobihet,43,98942.9,241720.4,9500.7,10202.0,360366.0,1925435331,audited,kaggle khunglongtrex/cnnbigru-mh-s43/1 (scripts/audit_ablation.py: 50 CM -> 10 metrics)
 a4,41,98942.9,241720.4,51200.0,51200.0,443063.2,2367286875,audited,kaggle yellowbalm/cnnbigru-mhabl-a4-s41/1 (scripts/audit_ablation.py: 50 CM -> 10 metrics)

@@ -27,7 +27,7 @@ def main():
     user, args = sys.argv[1], sys.argv[3:]
     acc = Path.home() / ".kaggle" / "accounts"
     snap, tokf = acc / f"{user}.credentials.json", acc / f"{user}.mcp-token"
-    if not tokf.is_file():                 # project-scoped KGAT tokens (experiment + 10k repos only)
+    if not tokf.is_file():                 # scoped KGAT tokens (experiment, 10k, mobihet repos)
         tokf = Path.home() / ".kaggle" / "accounts-veremi" / f"{user}.mcp-token"
     env = dict(os.environ)
     if snap.is_file():

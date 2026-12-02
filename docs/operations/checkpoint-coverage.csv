@@ -126,7 +126,7 @@ main,cnn-bigru,canperfl,41,DVC,kinhongkhctrung,artifacts/5k-final-checkpoints/cn
 main,cnn-bigru,canperfl,42,DVC,minhiw,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (canperfl/seed42/; minhiw/cnn-bigru-attention-fl-canperfl-s42-a2/1)
 main,cnn-bigru,canperfl,43,DVC,phamquang0606,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (canperfl/seed43/; phamquang0606/cnn-bigru-attention-fl-canperfl-s43-a2/1)
 main,cnn-bigru,centralized,41,DVC,,DVC:artifacts/checkpoints-local-2026-11-26.dvc ; DVC:artifacts/checkpoints-local-2026-11-26.dvc
-main,cnn-bigru,centralized,42,KAGGLE_ONLY,qwerasdf3004,KAGGLE_ONLY:qwerasdf3004/veremi-central-cnn-bigru-attention-e50/1 (chưa kiểm kê)
+main,cnn-bigru,centralized,42,GIT_VERIFIED,qwerasdf3004,artifacts/centralized/cnn-bigru-attention-seed42-v1.zip (qwerasdf3004/veremi-central-cnn-bigru-attention-e50/1 E50 weights + resume)
 main,cnn-bigru,centralized,43,DVC,,DVC:artifacts/checkpoints-local-2026-11-26.dvc ; DVC:artifacts/checkpoints-local-2026-11-26.dvc
 main,cnn-bigru,fd_ids,41,DVC,hoangdv1711,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (fd_ids/seed41/; hoangdv1711/cnn-bigru-attention-fl-fd-ids-s41-a2/1)
 main,cnn-bigru,fd_ids,42,DVC,hunhthanhhong,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (fd_ids/seed42/; hunhthanhhong/cnn-bigru-attention-fl-fd-ids-s42-a2/1)
@@ -146,7 +146,7 @@ main,cnn-bigru,fedtgp,43,DVC,ttalgies,artifacts/5k-final-checkpoints/cnn-bigru-a
 main,cnn-bigru,lwfednids,41,DVC,anduyvo06,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (lwfednids/seed41/; anduyvo06/cnn-bigru-attention-fl-lwfednids-s41-a2/1)
 main,cnn-bigru,lwfednids,42,DVC,hiulhuy,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (lwfednids/seed42/; hiulhuy/cnn-bigru-attention-fl-lwfednids-s42-a2/1)
 main,cnn-bigru,lwfednids,43,DVC,iamabighotdog,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (lwfednids/seed43/; iamabighotdog/cnn-bigru-attention-fl-lwfednids-s43-a2/2)
-main,cnn-bigru,mobihet,41,DVC,accanniez,artifacts/mobihet-checkpoints-2026-11-25/accanniez/cnnbigru-mh-s41/v1.dvc
+main,cnn-bigru,mobihet,41,DVC,retired-account-redacted,artifacts/mobihet-checkpoints-2026-11-25/retired-account-redacted/cnnbigru-mh-s41/v1.dvc
 main,cnn-bigru,mobihet,42,DVC,annhtnt,artifacts/mobihet-checkpoints-2026-11-25/annhtnt/cnnbigru-mh-s42-h2/v1.dvc
 main,cnn-bigru,mobihet,43,DVC,khunglongtrex,artifacts/mobihet-checkpoints-2026-11-25/khunglongtrex/cnnbigru-mh-s43/v1.dvc
 main,cnn-bigru,nilm,41,DVC,iamabighotdog,artifacts/5k-final-checkpoints/cnn-bigru-attention.dvc (nilm/seed41/; iamabighotdog/cnn-bigru-attention-fl-nilm-s41-a2-r2/1)
@@ -183,7 +183,7 @@ main,dagsnet,fedavg,41,DVC,,DVC:runs/pulls/fl2-fedavg-s41.dvc
 main,dagsnet,fedavg,42,ORICO_PULLED,trietbackup,/run/media/odixe/ORICO/experiment-data/experiment/dagsnet/fedavg/s42/trietbackup__fl2-fedavg__v1 (trietbackup/fl2-fedavg/1)
 main,dagsnet,fedavg,43,DVC,,DVC:runs/pulls/fl2-fedavg-s43.dvc
 main,dagsnet,fedproto,41,DVC,,DVC:runs/pulls/fl2-fedproto-s41.dvc
-main,dagsnet,fedproto,42,KAGGLE_PARTIAL,minhtriethihi,minhtriethihi/fl2-fedproto/1 chỉ có state.pt rank 0; rerun fl2-fedproto-s42-checkpoint
+main,dagsnet,fedproto,42,DVC,tuntrnhvminh,DVC:artifacts/5k-final-checkpoints/dagsnet-fedproto-s42.dvc (tuntrnhvminh/fl2-fedproto-s42-checkpoint/1)
 main,dagsnet,fedproto,43,DVC,,DVC:runs/pulls/fl2-fedproto-s43.dvc
 main,dagsnet,fedprox,41,DVC,,DVC:runs/pulls/fl2-fedprox-s41.dvc
 main,dagsnet,fedprox,42,ORICO_PULLED,catbaochau,/run/media/odixe/ORICO/experiment-data/experiment/dagsnet/fedprox/s42/catbaochau__fl2-fedprox__v1 (catbaochau/fl2-fedprox/1)

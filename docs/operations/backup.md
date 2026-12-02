@@ -1,6 +1,91 @@
-# Git / DVC backup record
+# Git / checkpoint backup
 
-## Backup 28/11/2026 (đang chạy, nền)
+## GitHub Releases 5k — snapshot 29/11/2026
+
+- Owner chọn [GitHub Releases công khai của experiment](https://github.com/odixe06/experiment/releases)
+  làm đích backup checkpoint 5k. Kho 10k quản lý riêng.
+- **Nối 02/12:** không còn process transfer cũ sau khi máy khởi động lại. Đối chiếu live draft
+  [`dvc-backup-20261129`](https://github.com/odixe06/experiment/releases/tag/untagged-600a1a6699c75cf57535)
+  xác minh **325/364 gói, 390 asset, 516.704.750.031 byte** theo SHA-256 và kích thước. Còn 39 gói.
+  8 entry `starter` của upload dở được xử lý trên cùng draft.
+- Supervisor `experiment-github-release-resume-20261202` PID 17398, [log transfer](../../runs/github-release-migration-20261129/transfer-resume-20261202.log).
+  Giữ staging và receipt cũ, dùng ORICO, 12 worker, 8 range, staging 36 GiB.
+- Supervisor `experiment-github-release-publish-20261202` PID 17420, [log publish](../../runs/github-release-migration-20261129/publish-20261202.log).
+  Chờ transfer, kiểm manifest/asset và khôi phục mẫu rồi mới publish. Supplement và BERT P7 đã có biên nhận.
+  Cả hai job dùng `queue` về thread `01a23532-1e05-7b12-ac90-5aa939d1080e`. State ở
+  `~/.codex/long-jobs/jobs/<job>/state.json`. Theo dõi log bằng `tail -n 200 -F -- <log>`.
+
+- Cập nhật 15:49, có **333/364** gói có biên nhận local. Worker vẫn chuyển các gói còn lại và sẽ kiểm lại toàn bộ
+  asset trước publish. Biên nhận live và log job là nguồn trạng thái.
+
+### Kế hoạch và lịch sử migration
+
+- Migration vào tag `dvc-backup-20261129`, hiện là draft. Snapshot OneDrive có 21.188 object DVC
+  (683.315.002.539 byte), 188 directory manifest và 200 pointer ở commit
+  `effd0badaa60b04d1505a3b9a5d2f5105ea03945`. Đối soát chỉ mục nguồn cho thấy 200/200 pointer đủ object.
+  Phạm vi bổ sung gồm hai Git bundle hiện có, bundle `main` mới, archive ORICO, năm bundle phiên cha chỉ có trên ORICO
+  và hai checkpoint DAGSNet FedAvg/FedProx s42.
+- Tiến trình `experiment-github-release-20261129` dùng nhiều worker tải/đóng gói/upload song song.
+  [Kế hoạch cục bộ](../../runs/github-release-migration-20261129/plan.json) bao phủ 21.387 file và
+  701.251.322.990 byte trong 496 asset dữ liệu. [Log chuyển](../../runs/github-release-migration-20261129/transfer.log).
+  **Đã xác minh trên draft** 3 gói P6 BERT, archive CNN-BiGRU s42 E50 và [manifest bổ sung](../../runs/github-release-migration-20261129/checkpoint-supplement-manifest.json).
+  Job publish kiểm MD5 object DVC, SHA-256 asset, chỉ mục
+  và khôi phục mẫu từ GitHub trước khi công khai. [Log publish](../../runs/github-release-migration-20261129/publish.log).
+- **Nối sau reboot 30/11:** 20 gói chính và 5 asset bổ sung trên cùng draft, tổng 26.206.842.640 byte.
+  Job `experiment-github-release-resume-20261129` đối chiếu biên nhận rồi tiếp tục bằng 6 worker.
+  [Log nối](../../runs/github-release-migration-20261129/transfer-resume.log).
+  Owner chọn che khóa W&B trong notebook lịch sử. Manifest công khai ghi ánh xạ MD5 của bản đã che.
+  Bản gốc giữ trong kho OneDrive để khôi phục theo pointer cũ.
+- **Tối ưu 30/11:** đọc cùng 16 MiB từ OneDrive, SHA-256 khớp ở 1/4/8/16 kết nối. Tốc độ đo lần lượt
+  0,33/0,60/0,83/0,77 MB/s. Zstd mức 1 giảm 7,3–7,5% trên 3 mẫu đầu checkpoint 64 MiB.
+  Job `experiment-github-release-fast-20261130` dùng tối đa 12 worker, 8 range HTTP/1 mỗi object lớn,
+  tái dùng object local khớp MD5 và nén các asset mới. Giới hạn staging 36 GiB với 12 GiB dự phòng.
+  Đã thấy 96 kết nối tải đồng thời. Gói nén đầu tiên 1,24 GB xác minh sau 104 giây từ nguồn local,
+  và thư mục staging đã được xóa. Mỗi gói giải phóng staging sau khi mọi phần khớp SHA-256 trên GitHub.
+  Ba archive tạm BERT P6 đã xóa sau đối chiếu SHA-256 với GitHub, tổng 361.839.338 byte.
+  [Log transfer](../../runs/github-release-migration-20261129/transfer-fast.log) ·
+  [Skill GitHub Release backup](../../.agents/skills/github-release-backup/SKILL.md).
+- Job `experiment-github-release-publish-fast-20261130` kiểm phạm vi manifest, checksum và khôi phục mẫu,
+  sau đó publish. Khi release công khai và đã xác minh, job dọn các object lớn
+  trong cache DVC repo này nếu trùng MD5 với release và chỉ có một hardlink.
+  [Log publish và dọn](../../runs/github-release-migration-20261129/publish-fast.log).
+- **Nối sau reboot lúc 16:42 ngày 30/11:** 320/364 gói có biên nhận, gồm 380 asset
+  (505.832.781.855 byte) khớp SHA-256 và kích thước trên draft. Còn 44 gói chưa có biên nhận.
+  Job `experiment-github-release-resume2-20261130` tiếp tục cùng draft sau khi sửa endpoint xóa asset `starter`.
+  Job `experiment-github-release-publish-resume2-20261130` chờ transfer, kiểm manifest và khôi phục mẫu trước khi publish.
+  [Log transfer](../../runs/github-release-migration-20261129/transfer-resume2-20261130.log) ·
+  [Log publish](../../runs/github-release-migration-20261129/publish-resume2-20261130.log).
+- **Chuyển staging sang ORICO lúc 19:42 ngày 30/11:** SSD còn 15 GiB, ORICO còn 134 GiB
+  trước khi chuyển. Job `experiment-github-release-orico-20261130` chuyển staging cũ sang
+  `ORICO/experiment-data/experiment/_shared/staging/github-release-migration-20261129` rồi nối cùng draft.
+  Ngân sách staging 36 GiB và 12 GiB dự phòng tính trên ORICO. Biên nhận và log giữ trong repo.
+  Job `experiment-github-release-publish-orico-20261130` chờ transfer để đối soát và khôi phục mẫu.
+  [Log transfer](../../runs/github-release-migration-20261129/transfer-orico-20261130.log) ·
+  [Log publish](../../runs/github-release-migration-20261129/publish-orico-20261130.log).
+- **Dọn sau khi publish:** owner yêu cầu dọn bản local và DVC sau khi backup đầy đủ trên GitHub.
+  Chỉ bắt đầu sau khi release công khai, manifest và asset đã xác minh, và khôi phục mẫu đạt.
+  Giữ pointer và lịch sử Git. Phạm vi dự kiến gồm bản trùng đã xác minh trên SSD, ORICO,
+  cache DVC và remote OneDrive. Chờ xác nhận riêng về notebook gốc đã được thay bằng bản che khóa trên release.
+- OneDrive tiếp tục phục vụ khôi phục trong quá trình migration. [Backup CNN-BiGRU s42 E50](../../artifacts/centralized/cnn-bigru-attention-seed42-v1.zip)
+  chứa weights, resume, dự đoán E50 và CM/đủ 10 metric E1–E50 của `qwerasdf3004/veremi-central-cnn-bigru-attention-e50/1`.
+
+### Khôi phục sau khi release công khai
+
+Dùng env DVC và [script khôi phục](../../scripts/restore_release_backup.py). Script tải các asset cần dùng song song
+và xác minh SHA-256 trước khi giải nén. Chọn `--entry <đường-dẫn-trong-bundle>` để lấy từng file của một pointer thư mục.
+
+```bash
+python scripts/restore_release_backup.py --pointer <pointer.dvc> --output /path/to/restore
+dvc remote add --local github-release /path/to/restore/dvc-storage
+dvc pull -r github-release <pointer.dvc>
+```
+
+Với bản sao không có pointer DVC, dùng `--path <path>` từ `backup-manifest.json`. Mỗi snapshot mới cần
+ghi exact ref, endpoint, kích thước và SHA-256, kèm config, metrics và resume state cần khôi phục.
+Với pointer chứa notebook đã che khóa, dùng `--pointer <pointer.dvc> --materialize --output /path/to/workspace`
+để khôi phục cây file với bản notebook công khai.
+
+## Backup DVC — 28/11/2026
 
 - Git: `main` đã push đến commit pointer mới nhất (không trailer). Bundle Git làm lại khi chuỗi DVC xong.
 - DVC remote mặc định `onedrive` = `/home/odixe/Cloud/OneDrive/NCKH/veremi_build/experiment/dvc-storage`.
@@ -132,9 +217,9 @@ Mỗi shard có đường dẫn bên trong bundle, kích thước và MD5. [Ph�
 
 ### Đổi tên pointer A3 cũ thành MobiHet — 27/11/2026
 
-- A3 cũ (L4 bỏ LA) là MobiHet chính thức nên không còn là ablation. Đã đổi tên 14 thư mục pointer dưới `artifacts/mobihet-checkpoints-2026-11-25/<owner>/`:
+- Khi chốt MobiHet L4 bỏ LA ngày 24/11, A3 trở thành đối chứng của trial. Đã đổi tên 14 thư mục pointer dưới `artifacts/mobihet-checkpoints-2026-11-25/<owner>/`:
   `<model>-abl-a3-<seed>` → `<model>-mh-<seed>` và `mixl4-abl-a3-<case>-<seed>` → `mixmh-<case>-<seed>`. Hash và object không đổi.
-- Trong `checkpoint-runs.csv` và `checkpoint-files.csv` chỉ sửa cột `dvc_pointer` (14 run, 428 file). Cột `run` vẫn giữ ref Kaggle gốc (ví dụ `accanniez/cnnbigru-abl-a3-s41/1`), vì slug Kaggle không đổi tên được. Bảng kết quả `experiments/*/results.csv` đã ghi `method=mobihet` cho các run này.
+- Trong `checkpoint-runs.csv` và `checkpoint-files.csv` chỉ sửa cột `dvc_pointer` (14 run, 428 file). Cột `run` vẫn giữ ref Kaggle gốc (ví dụ `retired-account-redacted/cnnbigru-abl-a3-s41/1`), vì slug Kaggle không đổi tên được. Các hàng `method=mobihet` hiện nằm ở [trial](../../experiments/trial/mobihet/README.md).
 - Biên nhận cũ dưới `runs/` vẫn dùng tên cũ.
 
 ### Dọn và cấu trúc lại ORICO — 27/11/2026

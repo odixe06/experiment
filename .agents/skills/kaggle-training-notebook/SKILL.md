@@ -18,8 +18,8 @@ Choose an account by live quota and available GPU session slots, not a fixed def
 ## Shared kernel push limit
 
 When planning a launch wave, diagnosing QUEUED, or saving a kernel version, read [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md).
-Use the guarded local CLI or SDK entry point for every kernel write. Pushes for each account share a
-120-second cooldown across projects. Other accounts and read operations can proceed during the wait.
+Use the guarded local CLI or SDK entry point for every kernel write. The guard paces pushes (per account and
+across accounts) and the kaggle-push skill holds the intervals and the kernel-naming rule; other accounts' reads proceed during a wait.
 
 For a completed kernel that needs a continuation, start pulling and auditing as soon as its exact
 version reaches `COMPLETE`. Push the continuation only after the checkpoint passes audit and at least

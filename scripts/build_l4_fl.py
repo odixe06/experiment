@@ -10,6 +10,8 @@ A run longer than one session continues from the previous session's output (--pa
 --ablation <arm> (owner 24/11/2026, docs/research/mobihet-ablation.md): method mobihet_ablation with that arm's hp after
 MOBIHET_HP + seed (run directory <backbone>-mhabl-<arm>-s<seed>); without it the notebook is MobiHet (<backbone>-mh-s<seed>). --stop-after 2 = pilot,
 continued by a later session with --parent (same cosine horizon 50). --npy-cache: mount the verified v4 NPY kernel output.
+--dtabl <arm> (owner 02/12/2026, ../mobihet docs/research/screening-gen.md): MobiHet DT ablation, method mobihet_dtabl with that
+arm's hp after MOBIHET_HP + seed (methods/mobihet_dtabl.HP), run directory <backbone>-mhdt-<arm>-s<seed>.
 """
 import argparse
 import ast
@@ -58,6 +60,9 @@ def main():
     ap.add_argument("--parent-artifacts", type=Path, help="optional frozen parent source pull")
     ap.add_argument("--max-hours", type=float, default=11.5)
     ap.add_argument("--ablation", choices=("none", "a1", "a2", "a4"), help="MobiHet ablation arm (methods/mobihet_ablation.py)")
+    ap.add_argument("--gen", help="generator screening arm (methods/mobihet_gen.py HP, ../mobihet docs/research/screening-gen.md)")
+    ap.add_argument("--dtabl", choices=("none", "g0", "nb", "nc"), help="MobiHet DT ablation arm (methods/mobihet_dtabl.py)")
+    ap.add_argument("--slug", help="Kaggle kernel slug/title (owner 30/11: distinct names per kernel); run directory unchanged")
     ap.add_argument("--stop-after", type=int, default=50)
     ap.add_argument("--npy-cache", type=Path, help="preflight receipt for a verified full v4 NPY cache")
     args = ap.parse_args()
@@ -65,10 +70,15 @@ def main():
         ap.error("--parent is required exactly when --session > 1")
     model = MODELS[args.backbone]
     short = {"cnn-bigru-attention": "cnnbigru"}.get(args.backbone, args.backbone)
-    method = "mobihet_ablation" if args.ablation else "mobihet_l4"
+    if sum(map(bool, (args.gen, args.ablation, args.dtabl))) > 1:
+        ap.error("--gen, --ablation and --dtabl are separate studies")
+    method = ("mobihet_ablation" if args.ablation else "mobihet_gen" if args.gen else "mobihet_dtabl" if args.dtabl else
+              "mobihet_l4")
     run = (f"{short}-mhabl-{args.ablation}-s{args.seed}" if args.ablation not in (None, "none") else
+           f"{short}-mhdt-{args.dtabl}-s{args.seed}" if args.dtabl else
+           f"{short}-mhgen-{args.gen.lower()}-s{args.seed}" if args.gen else
            f"{short}-mh-s{args.seed}")                                  # every session; arm none = MobiHet (audit_ablation)
-    slug = run if args.session == 1 else f"{run}-h{args.session}"
+    slug = args.slug or (run if args.session == 1 else f"{run}-h{args.session}")
     paths = sorted([*ROOT.glob("core/*.py"), *ROOT.glob("methods/*.py"), ROOT / model["test"], ROOT / "tests/test_sae_fl.py", ROOT / "tests/test_aligned_fl.py",
                     ROOT / "scripts/run_fl.py", ROOT / "scripts/run_p21_recovery.py", *ROOT.glob("knowledge/*.json")])
     source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
@@ -85,8 +95,20 @@ def main():
         sys.path.insert(0, str(ROOT))
         from methods.mobihet_ablation import HP
         hp += HP[args.ablation]
-    experiment = f"single-backbone-{args.backbone}-mobihet" + (f"-ablation-{args.ablation}" if args.ablation else "")
-    manifest = {"experiment": experiment, "method": method, "ablation": args.ablation, "seed": args.seed,
+    if args.gen:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from methods.mobihet_gen import HP as GEN
+        hp += GEN[args.gen]
+    if args.dtabl:
+        import sys
+        sys.path.insert(0, str(ROOT))
+        from methods.mobihet_dtabl import HP as DTABL
+        hp += DTABL[args.dtabl]
+    experiment = (f"single-backbone-{args.backbone}-mobihet" + (f"-ablation-{args.ablation}" if args.ablation else "")
+                  + (f"-gen-{args.gen}" if args.gen else "") + (f"-dtabl-{args.dtabl}" if args.dtabl else ""))
+    manifest = {"experiment": experiment, "method": method, "ablation": args.ablation, "gen": args.gen, "dtabl": args.dtabl,
+                "seed": args.seed,
                 "backbone": model["display"], "parameters": model["parameters"], "rounds": 50, "session": args.session,
                 "parent": args.parent or None, "run": run, "hp": hp, "dataset": DATASET, "stop_after": args.stop_after,
                 "client_partition": "fixed-all-5343", "protocol_revision": "dagsnet-aligned-v2",

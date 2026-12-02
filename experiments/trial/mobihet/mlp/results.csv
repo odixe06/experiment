@@ -1,0 +1,4 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+mobihet,42,client,50,0.911948,0.914427,0.911948,0.903040,0.868111,0.911948,0.911948,0.876418,0.911948,0.894930,audited,kaggle nguyenminhtran060113/mlp-abl-a3-s42-h2/1 (former L4 ablation a3 = MobiHet; scripts/audit_ablation.py + scripts/promote_mobihet_rows.py)
+mobihet,41,client,50,0.911299,0.913013,0.911299,0.902382,0.865967,0.911299,0.911299,0.874693,0.911299,0.894492,audited,kaggle sunny0703/mlp-abl-a3-s41/1 (MobiHet rerun 27/11; scripts/audit_ablation.py + scripts/replace_mobihet_rows.py)
+mobihet,43,client,50,0.911638,0.913416,0.911638,0.902785,0.868213,0.911638,0.911638,0.876642,0.911638,0.895185,audited,kaggle sunny070306/mlp-abl-a3-s43/1 (MobiHet rerun 27/11; scripts/audit_ablation.py + scripts/replace_mobihet_rows.py)

@@ -1,7 +1,7 @@
-"""Client/server FLOPs of the MobiHet ablations (docs/research/mobihet-ablation.md) next to MobiHet, per scenario.
+"""Client/server FLOPs of the MobiHet ablations (docs/trial/mobihet-ablation.md) next to MobiHet, per scenario.
 
 Same traces and convention as scripts/compute/report_detail.py (schema-3 counts, panel 200, group_rows 4096, seed 42, 50 rounds
-projected from r1 + 49 x r2, formula + arithmetic estimate, evaluation excluded). Writes experiments/ablation/<scenario>/
+projected from r1 + 49 x r2, formula + arithmetic estimate, evaluation excluded). Writes experiments/trial/mobihet-ablation/<scenario>/
 compute.csv: one row for MobiHet and one per arm whose trace exists (scripts/compute/run_queue.py --ablation, or the Kaggle
 count). MobiHet = L4 without LA (24/11/2026); the L4 table is archived in ../mobihet/archive/l4-la-20261124/.
 
@@ -49,7 +49,7 @@ def main():
             continue
         assert len({r["panel_ids_sha256"] for r in rows}) == 1, f"{scen}: input panels differ"
         base = next((r["total_tops"] for r in rows if r["arm"] == "mobihet"), None)
-        out = ROOT / "experiments/ablation" / scen / "compute.csv"
+        out = ROOT / "experiments/trial/mobihet-ablation" / scen / "compute.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
         cols = ["arm", *(f"{s}_tops" for s in SPLIT), "total_tops", "x_mobihet", "rounds", "panel", "trace_sha256", "source"]
         with atomic_csv(out) as stream:

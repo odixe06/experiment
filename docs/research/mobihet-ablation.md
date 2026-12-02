@@ -1,51 +1,52 @@
-# MobiHet — ablation study (owner 24/11/2026)
+# Ablation MobiHet DT
 
-Ba ablation độc lập, mỗi cái xuất phát thẳng từ MobiHet đầy đủ ([MobiHet](mobihet.md) = L4 bỏ logit adjustment, `MOBIHET_HP`).
-Không cộng dồn thay đổi. Protocol, dataset v4, 5.343 xe, 50 round, seed 41/42/43 giữ nguyên. Ablation "bỏ LA" (A3 cũ) không còn,
-vì đó chính là MobiHet. Ablation từ L4 có LA (21/11, A1–A4) đã chuyển sang `../mobihet/archive/l4-la-20261124/`.
-Kết quả: [experiments/ablation/](../../experiments/ablation/README.md), mỗi kịch bản một thư mục con.
-
-## Component → code
-
-| | component | vị trí |
-|---|---|---|
-| C1 | Federated Gaussian copula + K-means mixture (bootstrap 1 lần) | `mobihet.py:_copula_bootstrap`, `mobihet_sim.py:_kmeans`, codec km2 `mobihet_lite.py:_kmeans` |
-| C2 | Class-level KD (ma trận Q) | `_csum` ở `mobihet_budget.py:_loss_tier`, gộp theo count ở `mobihet.py:_round_private`, codec 8-bit `mobihet_sim.py` |
-| C4 | Synthetic data (CE r1, KL(Q[y] ‖ p) từ r2) | `mobihet.py:_synth`, liều theo tầng/round `mobihet_compute.py:_rows_for`, loss `_loss_tier` |
-| C5 | Chọn dòng thật theo CE lưu (`real_select=top`) | `mobihet_budget.py:_real_rows`, `_score` |
-| C6 | Ngân sách theo tầng + bước synthetic-only (≥ 16) | `real_tier_rows`, `synth_tier_*`, `synth_step_floor` ở `core/local.py` |
-
-## Ba arm
-
-Code: [methods/mobihet_ablation.py](../../methods/mobihet_ablation.py) (mixin; hp `ablation`, bảng `HP`; assert `la_mode=off`),
-mixed [methods/mobihet_ablation_mixed.py](../../methods/mobihet_ablation_mixed.py) + `scripts/run_mixed_ablation.py`.
-`ablation=none` = MobiHet nguyên vẹn (đối chứng, cũng là run MobiHet chính).
+Ba ablation độc lập từ [MobiHet DT](mobihet-dt.md), cùng giao thức, chín kịch bản và seed 41/42/43.
+G0, NB và NC giữ huấn luyện cộng tác. A1/A2/A4 thuộc [trial MobiHet](../trial/mobihet-ablation.md).
 
 | arm | bỏ | thay đổi | byte |
 |---|---|---|---|
-| A1 | synthetic (C4 + C6) | CE(z) thường trên **mọi** dòng thật, batch 64, `synth_step_floor=0`. Không dòng synthetic nên không dựng copula/KM, không Q, không CE dòng. Không LA nên không cần count toàn cục: chỉ train local | 0 B bootstrap, 0 B/round |
-| A2 | C5 | `real_select=random` (chỉ HP). Giữ ngân sách dòng thật/synthetic, mọi loss | như MobiHet |
-| A4 | nén Q | Q raw fp32 dense 16 × 16 hai chiều, không uint8/fp16/bitmask/zlib, giữ chuẩn hóa hàng khi giải mã | 1.024 B lên + 1.024 B xuống mỗi xe mỗi round |
+| G0 | sinh data (copula, KM, codec bootstrap, dòng synthetic) | mọi dòng thật mỗi round, không floor; CE + KL(Q[y] ‖ p) trên dòng thật từ r2; gói Q như MobiHet | 64 B lên (count) + gói Q |
+| NB | ngân sách dòng (liều theo tầng + trần dòng thật) | mọi xe 64 thật + 64 synthetic mỗi step; **giữ floor 16** | như DT |
+| NC | nén (bootstrap + Q) | fp32 không lượng tử, không entropy coder; giữ giao thức ước lượng (64 bin, K=6, km2_frac/tau) | bootstrap fp32, Q 1.024 B mỗi chiều |
 
-## Kiểm chứng local
+Code: [methods/mobihet_dtabl.py](../../methods/mobihet_dtabl.py) (hp `dtabl`, bảng `HP`), mixed
+[methods/mobihet_dtabl_mixed.py](../../methods/mobihet_dtabl_mixed.py) + `scripts/run_mixed_dtabl.py`. Builder: `--dtabl <arm>` ở
+`scripts/build_l4_fl.py`, `scripts/build_bert_l4_ablation.py`, `scripts/build_mixed_l4.py`; audit `scripts/audit_gen.py` (manifest `dtabl`).
+`km2_bootstrap(raw=False)` là source `_kmeans` của `mobihet_lite` thêm nhánh codec (trùng bit). NC rút dòng `tri` bằng tổng khối
+tất định: với bảng fp32, `index_add` (atomics CUDA) làm run GPU không lặp lại (~1e-6); bảng fp16 của DT che điều đó.
 
-`tests/test_mobihet_ablation.py` (panel 20 xe, 2 round) và `tests/test_mobihet_ablation_bert.py` (snapshot BERT + budget có `la_mode`):
+Kiểm chứng (`tests/test_mobihet_dtabl.py`, `tests/test_mobihet_dtabl_bert.py`): `none` = DT bit-exact (MLP/TabM/SAE/DAGSNet, mixed
+case2); G0 không bảng generator, bước = Σ⌈n/64⌉, loss/gradient = CE + KL; NB real_frac 1, dòng sinh gấp ~3× DT; NC moment hỗn
+hợp theo lớp lệch 0,7 % so với codec, bootstrap 2,6 MB vs 0,42 MB (panel 20 xe), Q 1.024 B; resume r1→r2 = chạy liền (G0, NC, GPU).
+Kết quả audit và tiến độ wave 11/12 tại [bàn giao mobihet](../../../mobihet/docs/operations/continue.md).
 
-- MobiHet = L4 với `la_shift` đặt 0 bằng tay (A3 cũ), bit-exact; bootstrap và byte như L4.
-- `none` = MobiHet bit-exact trên DAGSNet, TabM, SAE, MLP, CNN-BiGRU, BERT và mixed case2.
-- A1: bootstrap 0 B, không bảng generator, Q None, 0 B/round, số bước = Σ⌈n/64⌉, loss và gradient = CE(z).
-- A2: không CE dòng, `real_frac`/số bước/byte như MobiHet. A4: round 1 = MobiHet, Q fp32 lệch ≤ 2/255, 1.024 B.
-- Resume r1 → r2 = chạy liền cho cả ba arm. Mixed: mọi arm 2 round, health từng backbone.
+**Compute đo trực tiếp (02/12, model nhỏ)** — harness của [compute](compute.md) (panel 200, `group_rows` 4.096, bootstrap + r1 +
+49 × r2, bỏ eval), chia FedAvg trong `experiments/<kịch bản>/compute-detail.csv`; trace + `report.py` ở
+`../mobihet/runs/compute-dtabl-20261202/`. Hạng = trong 15 phương pháp FL (thấp = rẻ).
 
-## Chạy và thu
+| arm | TabM | SAE | MLP |
+|---|---|---|---|
+| DT | 0,930× (#2) | 0,967× (#2) | 0,949× (#2) |
+| G0 | 1,007× (#6) | 1,007× (#3) | 1,005× (#3) |
+| NB | 2,019× (#14) | 2,016× (#13) | 2,015× (#14) |
+| NC | 0,930× (#2) | 0,969× (#2) | 0,950× (#2) |
 
-Builder: `scripts/build_l4_fl.py --ablation <arm>`, `scripts/build_mixed_l4.py --ablation <arm>`,
-`scripts/build_bert_l4_ablation.py --ablation <arm>`. Thư mục run `<backbone>-mhabl-<arm>-s<seed>`,
-`mixmh-abl-<arm>-<case>-s<seed>`, `bert-mhabl-<arm>-s<seed>`. Batch, quota, hàng đợi push và collector:
-`runs/ablation-mh/` ([bàn giao](../operations/continue.md)). Audit `scripts/audit_ablation.py` (hp = MOBIHET_HP + arm, 50 CM
-→ 10 metric, hợp đồng byte), ghi `experiments/ablation/<kịch bản>/{results,cost}.csv`; arm `none` ghi thêm hàng `mobihet`
-vào `experiments/<kịch bản>/results.csv`. FLOP: `scripts/compute/run_queue.py --ablation` + `scripts/compute/report_ablation.py`
-→ `experiments/ablation/<kịch bản>/compute.csv`.
+Đọc: bỏ sinh data (G0) **không rẻ hơn** DT (train mọi dòng thật = 1 epoch như FedAvg, +4–8 %); bỏ ngân sách (NB) gấp ~2,1× DT;
+NC = DT về compute (chỉ khác byte). DT đo trực tiếp khớp ước tính từ chi phí mỗi dòng (GEN 01/12).
 
-L4 trên 2×T4 không tái lập bit-exact giữa các phiên (atomics CUDA, ~1e-4 macro ở r2). Mọi chênh lệch ablation − MobiHet đọc cùng
-dải nhiễu này và SD giữa seed.
+## Communication R50 — snapshot 02/12/2026 15:28 (+07)
+
+KB thập phân mỗi xe, bootstrap + uplink/downlink 50 round, từ `bytes_per_vehicle` trong biên nhận
+`../mobihet/runs/gen-full/pulls/<owner>/<slug>/gen-audit.json` có audit PASS. Mỗi ô là trung bình ba seed,
+trừ NB mixed case2 mới có seed 41/42. Đây là payload giao thức.
+
+| Kịch bản | DT | G0 | NB | NC |
+|---|---:|---:|---:|---:|
+| TabM | 362,00 | 21,55 | 361,44 | 2.373,48 |
+| SAE | 362,75 | 21,94 | 362,45 | 2.373,48 |
+| MLP | 360,71 | 20,67 | 359,70 | 2.373,48 |
+| Mixed case2 | 361,35 | 21,06 | 360,57 | 2.373,48 |
+
+DT chi khoảng 340,7 KB/xe cho bootstrap. G0 còn 64 B bootstrap và khoảng 21 KB tổng.
+NB giữ codec, tổng chênh dưới 0,3% so với DT cùng seed. NC tốn 2.271,08 KB bootstrap và
+102,4 KB gói Q, tổng 6,54–6,58× DT trên các cặp đã audit. Chưa có bảng chi phí DT 10k.

@@ -14,7 +14,7 @@ Repo `main` tại `7375539`. Backup checkpoint trên DVC OneDrive đã xong.
    `shippertocdo/mixmh-abl-a2-case2-s42/1` (macro-F1 0,853202),
    `shippertocdo/tabm-mhabl-a2-s42/1` (0,830667) và `nocknnock/sae-mhabl-a4-s41/1` (0,728566).
    Pull ban đầu lỗi do ORICO chưa cắm. Audit lại trên SSD rồi chép sang ORICO, đã so SHA-256 toàn bộ file.
-   [Kết quả](../../experiments/ablation/README.md)
+   [Kết quả](../../experiments/trial/mobihet-ablation/README.md)
 3. Kaggle đã nhận `nocknnock/mlp-mhabl-a4-s42/1` và `tamnp2807/mlp-mhabl-a4-s43/1`, với quota trước push 1,45 h
    và 1,60 h, ước tính 1,15 h mỗi run. Hai MLP giữ nguyên byte notebook. Kaggle đã nhận `shippertocdo/cnnbigru-mhabl-a1-s42/1`
    (quota 2,93 h), trần phiên đầu 2,7 h, giữ lịch cosine 50 round. Cả ba phiên mới QUEUED lúc kiểm 15:29. Seed 41 đã đo 4,29 h train + eval, nên S42 dự kiến cần nối.
@@ -23,7 +23,7 @@ Repo `main` tại `7375539`. Backup checkpoint trên DVC OneDrive đã xong.
    có hai phiên QUEUED. Mốc reset API báo 28/11.
    [Quota](../../runs/ablation-mh/quota-live-user-20261126.json) · [Status exact version](../../runs/ablation-mh/user-wave-status-20261126.json)
 4. MobiHet đối chứng **27/27**. Centralized BERT đã audit P4 E27/E24/E25, còn thiếu ba endpoint.
-   P5 chờ quyết định riêng. [Ma trận chính](../../experiments/README.md) · [MobiHet](../research/mobihet.md)
+   P5 chờ quyết định riêng. [Ma trận chính](../../experiments/README.md) · [MobiHet](../trial/mobihet.md)
 
 ## Backup DVC
 

@@ -3,7 +3,7 @@
 Credentials live outside Git in `~/.kaggle/` (directory 0700, credential files 0600).
 
 - `accounts/<username>.mcp-token`: owner-supplied KGAT API token, also usable by the CLI/SDK.
-- `accounts-veremi/<username>.mcp-token`: KGAT tokens scoped to the experiment and 10k repos (27/11/2026). `kaggle_as.py`,
+- `accounts-veremi/<username>.mcp-token`: KGAT tokens scoped to the experiment, 10k and mobihet repos (27/11/2026; mobihet 30/11). `kaggle_as.py`,
   `kaggle_account.py` and the kaggle-mcp scripts read them; other projects' helpers do not.
 - `accounts/<username>.credentials.json`: optional OAuth snapshot created after browser login.
 - `credentials.json`: active CLI OAuth login; do not replace it with a KGAT token.

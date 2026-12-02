@@ -2,7 +2,7 @@
 """Replace MobiHet L4 (LA on) by MobiHet (L4 without LA, owner 24/11/2026) in the communication budget tables.
 
 The L4 rows are archived in ../mobihet/archive/l4-la-20261124/experiment/communication-budget/. MobiHet rows are measured from
-the round logs of the audited MobiHet R50 runs cited in experiments/<scenario>/results.csv (method `mobihet`): per vehicle
+the round logs of the audited MobiHet R50 runs cited in experiments/trial/mobihet/<scenario>/results.csv (method `mobihet`): per vehicle
 the codec byte length that config.json payload_bytes (bootstrap) and rounds.jsonl bytes_up/bytes_down (every round) record,
 times K = 5,343 (same formula as compute_budget.py: K*sum_r bytes_up_r | K*sum_r bytes_down_r | K*bootstrap_mean).
 Then communication_summary.csv (mean, sample SD over seeds) and communication_ranking.csv (rank within scenario, x FedAvg)
@@ -76,7 +76,7 @@ def measure(scen, seed, ref):
 def main():
     runs = []
     for scen in BACKBONE:
-        for r in read(REPO / "experiments" / scen / "results.csv"):
+        for r in read(REPO / "experiments/trial/mobihet" / scen / "results.csv"):
             if r["method"] == "mobihet" and r["round"] == "50" and r["status"] == "audited":
                 runs.append(measure(scen, int(r["seed"]), r["source"].split()[1]))
     per = read(OUT / "communication_per_run.csv")

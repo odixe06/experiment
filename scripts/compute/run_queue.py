@@ -73,7 +73,7 @@ def jobs():
 
 
 def ablation_jobs():
-    """MobiHet ablations (owner 24/11/2026, docs/research/mobihet-ablation.md): the MobiHet jobs above with each arm's hp."""
+    """MobiHet ablations (trial 24/11/2026, docs/trial/mobihet-ablation.md): the MobiHet jobs above with each arm's hp."""
     sys.path.insert(0, str(ROOT))
     from methods.mobihet_ablation import HP
     from scripts.build_l4_fl import MOBIHET_HP

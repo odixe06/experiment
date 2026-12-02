@@ -1,5 +1,5 @@
 run,platform,audit,inventory,backup,error,checkpoints,unavailable_files,cloud_present,cloud_manifest,dvc_project,dvc_pointer,directory_md5,local_bundle
-accanniez/cnnbigru-abl-a3-s41/1,,PASS,LISTED,DVC_VERIFIED_CLOUD,,52,0,52,present,.,artifacts/mobihet-checkpoints-2026-11-25/accanniez/cnnbigru-mh-s41/v1.dvc,9a73c7995e028fd796382b7aaa068f76.dir,/run/media/odixe/ORICO/experiment-data/experiment/cnn-bigru/mobihet/s41/accanniez__cnnbigru-abl-a3-s41/checkpoints/v1
+retired-account-redacted/cnnbigru-abl-a3-s41/1,,PASS,LISTED,DVC_VERIFIED_CLOUD,,52,0,52,present,.,artifacts/mobihet-checkpoints-2026-11-25/retired-account-redacted/cnnbigru-mh-s41/v1.dvc,9a73c7995e028fd796382b7aaa068f76.dir,/run/media/odixe/ORICO/experiment-data/experiment/cnn-bigru/mobihet/s41/retired-account-redacted__cnnbigru-abl-a3-s41/checkpoints/v1
 aligatorr/bert-mh-s43/1,COMPLETE,PASS,EXCLUDED,,,,0,,,.,,,
 aligatorr/dagsnet-mhabl-a1-s41/1,COMPLETE,PASS,EXCLUDED,,,,0,,,.,,,
 aligatorr/mixmh-abl-a2-case2-s43/1,QUEUED,,EXCLUDED,,,,0,,,.,,,

@@ -11,7 +11,7 @@
 
 | Phương pháp | view | Seed 41 | Seed 42 | Seed 43 | mean ± SD |
 |---|---|---:|---:|---:|---:|
-| Centralized |  | thiếu | thiếu | thiếu |  |
+| Centralized | global | 0.95344 | 0.95350 | 0.95364 | 0.95353 ± 0.00010 |
 | FedAvg | global | 0.89718 | 0.89889 | 0.90085 | 0.89897 ± 0.00184 |
 | FedProx | global | 0.89127 | 0.88662 | 0.88800 | 0.88863 ± 0.00239 |
 | AFPHA_EDL_CMSO | global | 0.88934 | 0.88409 | 0.88692 | 0.88678 ± 0.00263 |
@@ -26,15 +26,8 @@
 | FedTGP | client_proto | 0.88547 | 0.88019 | 0.88210 | 0.88259 ± 0.00268 |
 | PerFed-SKD | client | 0.89536 | 0.88914 | 0.89214 | 0.89221 ± 0.00311 |
 | FedProto | client_proto | 0.89035 | 0.88547 | 0.88692 | 0.88758 ± 0.00251 |
-| MobiHet | client | 0.91327 | 0.91235 | 0.91310 | 0.91290 ± 0.00049 |
 
 Không dấu = CM → 10 metric đã audit (đủ 10 cột trong [results.csv](results.csv)); ᶠ = CM cuối đã audit nhưng repo chỉ giữ macro-F1; ᵐ = marker cuối Kaggle, chưa audit CM độc lập. SD = sample SD (ddof = 1).
-
-## Còn thiếu
-
-- Centralized seed 41: missing
-- Centralized seed 42: missing
-- Centralized seed 43: missing
 
 ## Compute
 

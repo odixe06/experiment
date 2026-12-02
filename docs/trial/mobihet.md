@@ -1,4 +1,4 @@
-# MobiHet — phương pháp đề xuất (L4 bỏ logit adjustment, owner 24/11/2026)
+# Trial MobiHet — L4 bỏ logit adjustment
 
 MobiHet = cấu hình **L4** của FB-L ([../mobihet FB-L](../../../mobihet/docs/research/screening-fbl.md)) **không có logit adjustment**
 (`la_mode=off`, trước đây là ablation A3). Owner 24/11: nhận A3 làm phương pháp chính, giữ tên `mobihet`. Lý do: bỏ LA dương ở
@@ -21,11 +21,14 @@ engine `compact=true`. Loss dòng thật là CE thường `CE(z, y)`.
 - Tương đương: `tests/test_mobihet_ablation.py::test_mobihet_is_l4_without_la` và test BERT tương ứng. MobiHet (`la_mode=off`)
   bằng bit-exact L4 có `la_shift` đặt 0 bằng tay (đúng code A3 cũ) qua 2 round: state, Q, CE dòng, CM, byte, bootstrap.
 
-## Kết quả R50 (`experiments/<kịch bản>/results.csv`, method `mobihet`)
+## Kết quả R50
+
+Nguồn chính của trial: `experiments/trial/mobihet/<kịch bản>/results.csv` (27 ô, gồm các rerun đã audit).
+Bảng dưới giữ số liệu tổng hợp tại mốc 24/11.
 
 24 hàng là run A3 R50 đã audit. `scripts/promote_mobihet_rows.py` kiểm lại từng run trước khi ghi: receipt audit PASS r50,
 10 metric tính lại từ CM r50 khớp bảng, byte tính lại từ `config.json` + `rounds.jsonl` khớp bảng. Receipt
-`runs/mobihet-promote/receipt.json`. Batch 24/11 bổ sung BERT seed 43 và CNN-BiGRU seed 43. Mixed case1 seed 41 đã audit R50, macro-F1 0,895531 ([bàn giao](../operations/continue.md)).
+`runs/mobihet-promote/receipt.json`. Batch 24/11 bổ sung BERT seed 43 và CNN-BiGRU seed 43. Mixed case1 seed 41 đã audit R50, macro-F1 0,895531 ([bàn giao rerun](operations-20261127.md)).
 
 | kịch bản | seed | Macro-F1 mean ± SD | Δ vs L4 cùng seed (số seed dương) | byte/xe (KB) | hạng byte |
 |---|---|---:|---:|---:|---:|
@@ -39,8 +42,7 @@ engine `compact=true`. Loss dòng thật là CE thường `CE(z, y)`.
 | mixed-case2 | 3/3 | 0.85807 ± 0.00070 | +0.00420 (3/3) | 361.4 | 3/6 |
 | mixed-case3 | 3/3 | 0.87617 ± 0.00012 | +0.00173 (3/3) | 360.0 | 3/6 |
 
-Bảng đủ 10 metric từng seed: `experiments/<kịch bản>/README.md` (sinh bằng `scripts/experiments_status.py`).
-SD là sample SD. Hai seed không phải kiểm định ý nghĩa.
+SD là sample SD. [MobiHet DT hiện hành](../research/mobihet-dt.md).
 
 ## Chi phí
 
@@ -49,4 +51,4 @@ SD là sample SD. Hai seed không phải kiểm định ý nghĩa.
   do `artifacts/communication-budget/scripts/mobihet_update.py` sinh lại từ chính các run MobiHet.
 - **Compute:** đếm op cùng harness với baseline (panel 200, group_rows 4.096, r1 + 49 × r2). Bỏ LA không đổi shape tensor nào,
   vì phép cộng shift vẫn chạy với shift 0. Trace `<prefix>-mobihet` chạy lại cho cả 9 kịch bản bằng `scripts/compute/run_queue.py`.
-  Số ở [compute](compute.md).
+  Số ở [compute](../research/compute.md).
