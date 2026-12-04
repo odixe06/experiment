@@ -1,4 +1,4 @@
-# Bàn giao — experiment, 04/12/2026 12:20 +07
+# Bàn giao — experiment, 04/12/2026 12:35 +07 (tạm dừng toàn bộ, tắt máy)
 
 Bản đầy đủ trước khi rút gọn: [continue-20261204-before-shutdown](../archive/continue-20261204-before-shutdown.md)
 (eval 5k từng hàng, train/audit, backup 03–04/12). [CONTEXT](../../CONTEXT.md) · [Protocol](../research/protocol.md) ·
@@ -16,14 +16,22 @@ Bản đầy đủ trước khi rút gọn: [continue-20261204-before-shutdown](
 - 5 account chuchuotdaubep, dinhan20t, khunglongtrex, telannass, yellowbalm: bỏ, credential đã xóa khỏi máy.
 - 10k BERT pFedES s43: ref chính thức `nguynkhacao/bert-10k-fl-pfedes-s43-resume-r26/1` (override CSV, `METRICS_PENDING`).
 
-## Tiến độ 12:20 +07
+## Trạng thái khi dừng — 12:35 +07
 
-- Đổi tên Release (`runs/release-rename-dec04/<tag>.log`): **xong** tabm, supplement, mobihet-dt, dagsnet (460 + 10 starter xóa), sae (10k);
-  `checkpoints-10k-mobihet-v1` dừng do lỗi API chập chờn (9 asset + 11 JSON đã đổi) — lượt chạy lại tự xếp sau vòng hiện tại;
-  đang chạy mlp → mixed → cnn-bigru → bert → results → bank 5k. `apply_rename.py` đã thêm retry khi API trả lỗi.
-- Backup mobihet `runs-20261204` **đã public** (owner 04/12), 52/223 gói, chạy tiếp được.
-- Commit (chưa push): experiment `a2078c4`, mobihet `940e6b9`, 10k `53bee7b`, mobihet-features `18f9fce` (chỉ skill; 8 file bảo trì cũ chưa commit, chờ owner).
-- Mọi notebook eval đã được nhận (17), gồm lượt push lại `sonlebaodac/clover-headland/1`, `sunny070306/heron-flagstone/1`, `thuyanh316/lichen-boardwalk/1`.
+Mọi job local **đã dừng có chủ đích** (owner tắt máy); kernel Kaggle vẫn chạy. Không job nào bị dừng ở bước không làm lại được.
+
+- **Kết quả mới**: eval full-test MLP G0 PASS cả 3 seed (`nlphk252/juniper-sandspit/1`, 5.343 model). Macro-F1 theo model / CM gộp:
+  s41 0,428580 / 0,457708 · s42 0,427532 / 0,458237 · s43 0,434792 / 0,465542 → `runs/client-full-eval-dec04/kaggle-mlp-g0-s4*-joined.json`.
+- `nguyenminhtran060113/lupine-cairn/1` (SAE NC s43) **COMPLETE nhưng pull lỗi mạng** → collect lại đầu tiên.
+- Count compute: case2 xong (bảng dưới); c1 `minhgia2026/fernbrake-count-c1/1`, c3 `anduyvo06/marram-count-c3/1` chưa collect.
+- **Đổi tên Release** (`runs/release-rename-dec04/<tag>.log`): xong 6 release 10k — tabm, supplement, mobihet-dt, dagsnet (xóa 10 starter), sae, mlp.
+  Dở: `checkpoints-10k-mobihet-v1` (9 asset + 11 JSON), `checkpoints-10k-mixed-v1` (57 mục). Chưa bắt đầu: cnn-bigru-attention, bert,
+  `results-10k-single-v1`, `checkpoints-5k-official-client-banks-20261203`. `apply_rename.py` chạy tiếp được (JSON đã upload mà bản cũ còn
+  → kiểm digest rồi xóa). Chạy `verify_refs.py` cho từng release sau khi xong. Chưa đổi `mobihet-dt-5k-20261202`, `dvc-backup-20261129` (eval đang tải theo tên cũ).
+- **Backup mobihet** `runs-20261204` (public): 54/223 gói; staging trống; chạy lại `backup_runs.py` là nối tiếp.
+- Commit (chưa push): experiment `a2078c4` + `cd06458`, mobihet `940e6b9`, 10k `53bee7b`, mobihet-features `18f9fce`
+  (8 file bảo trì cũ ở mobihet-features chưa commit — chờ owner).
+- Mọi notebook eval đã được nhận (17 kernel), gồm lượt push lại `sonlebaodac/clover-headland/1`, `sunny070306/heron-flagstone/1`, `thuyanh316/lichen-boardwalk/1`.
 
 ## Kernel Kaggle đang chạy (exact ref → việc)
 
@@ -50,17 +58,18 @@ Bỏ qua ref nào đã có `kaggle-<kịch bản>-<arm>-s<seed>-joined.json` đ�
 ```bash
 cd ~/project/experiment; PY=/home/odixe/Tools/miniconda3/envs/nckh/bin/python; W=runs/client-full-eval-dec04
 for i in $W/*-push-intent.json; do ref=$(jq -r .exact_ref $i); [ "$ref" = null ] && continue; s=$(basename $i -push-intent.json)
+  [ "$s" = juniper-sandspit ] && continue   # MLP G0 đã ghép đủ 3 seed
   nohup $PY $W/collect-gpu-dt.py --ref $ref --scenario $(jq -r .scenario $i) --arm $(jq -r .arm $i) \
     --seeds $(jq -r .seeds $i | tr , ' ') > $W/collect-$s.log 2>&1 &
 done
 nohup bash runs/compute-mixed-g1-dec04/collect-only.sh > runs/compute-mixed-g1-dec04/collect-only.log 2>&1 &      # count c1/c3
 nohup bash runs/rerun-dec04/push-and-collect.sh runs/rerun-dec04/dagsnet-wave1.plan >> runs/rerun-dec04/dagsnet-wave1.log 2>&1 &  # đã push: chỉ collect
 (cd ../mobihet && nohup $PY runs/github-release-20261204/backup_runs.py >> runs/github-release-20261204/backup.log 2>&1 &)  # nối theo receipt
-for t in $(ls runs/release-rename-dec04/ | grep -E '^(checkpoints|results).*[0-9a-z]\.csv$' | grep -v rename-map | sed 's/.csv$//'); do
+for t in checkpoints-10k-mobihet-v1 checkpoints-10k-mixed-v1 checkpoints-10k-cnn-bigru-attention-v1 checkpoints-10k-bert-v1 results-10k-single-v1 checkpoints-5k-official-client-banks-20261203; do
   grep -q RELEASE_RENAMED runs/release-rename-dec04/$t.log 2>/dev/null || python3 runs/release-rename-dec04/apply_rename.py $t; done
 ```
 
-`collect-only.sh` cần bỏ `huynhkyy/dovecote-count-c2/1` (đã pull) khỏi danh sách nếu chạy lại.
+`collect-only.sh` đã bỏ case2 (đã pull); collector chạy lại DAGSNet thấy intent có `exact_ref` nên chỉ collect, không push lại.
 
 ## Việc tiếp theo (theo thứ tự)
 
