@@ -71,4 +71,4 @@ Audit lưu tại [NILM r50](audits/2026-10-30/fl2-nilm-r2.json), [TinyProto r4](
 |  | client | 50 | 0,8234 | 0,8480 | 0,8234 | 0,8477 | 0,7498 | 0,8234 | 0,8234 | 0,7881 | 0,8234 | 0,8323 | 0,6790 | 0,4734 | 0,0667 | 3.328 | |
 
 
-Báo cáo owner: [Notion](https://app.notion.com/p/409730cee68d81f19259d14bea45ea61), 14 hàng hoàn tất ban đầu + chuẩn bị bổ sung 2 hàng NILM-FL & TinyProto r4; quy trình bổ sung tại [notion-results](../../operations/notion-results.md).
+Báo cáo owner: [Notion](https://app.notion.com/p/409730cee68d81f19259d14bea45ea61), 14 hàng hoàn tất ban đầu + chuẩn bị bổ sung 2 hàng NILM-FL & TinyProto r4; quy trình bổ sung tại [notion-results](../../archive/cleanup-20261204/operations/notion-results.md).

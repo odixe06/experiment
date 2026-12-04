@@ -26,11 +26,13 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 02/12/2026 (+07)
+## Trạng thái — 04/12/2026 (+07)
 
-- Ma trận baseline 5k và centralized đủ seed. [Bảng kịch bản](experiments/README.md).
-- MobiHet DT và ablation G0/NB/NC đang thu kết quả. [Job và bước tiếp](../mobihet/docs/operations/continue.md).
-- MobiHet L4 bỏ LA và A1/A2/A4 ở [archive](docs/archive/mobihet-pre-dt/README.md).
+- Ma trận baseline 5k và centralized đủ metric; eval full-test từng client đang chạy trên Kaggle (ưu tiên ablation G0).
+- Chạy lại 14 ô baseline và 8 ô DT để lấy lại checkpoint mất theo account chết. Collect luôn lấy cả checkpoint.
+- Asset Release đổi sang tên `{5k|10k}-{backbone}-{phương pháp}-s{seed}-r{round}`; nhãn official/parent/trial ở
+  [index Release](runs/release-index-dec04/README.md). [Bàn giao và lệnh bật lại job](docs/operations/continue.md).
+- MobiHet DT là phương pháp hiện hành; L4/A1/A2/A4 ở [archive](docs/archive/mobihet-pre-dt/README.md).
 - FeatureBERT chạy từ `bert/`. [Checkpoint và backup](docs/operations/backup.md).
 
 ## Cần biết → mở

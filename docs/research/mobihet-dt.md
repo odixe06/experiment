@@ -6,6 +6,7 @@ Bộ sinh chỉ tạo dòng được chọn và dùng phép nhân tam giác đ�
 
 - [Giao thức chung](protocol.md), 50 round, seed 41/42/43 trên chín kịch bản.
 - [CSV 10 metric và exact ref của các ô R50 đã audit](../../experiments/mobihet-dt-results.csv).
+- [Payload truyền thông đã audit theo exact ref](../../experiments/mobihet-dt-communication.csv).
 - [Thiết kế, screening và kết quả DT đã audit](../../../mobihet/docs/research/screening-gen.md).
 - [Ablation G0/NB/NC](mobihet-ablation.md).
 - [Trạng thái run](../../../mobihet/docs/operations/continue.md) và [backup](../../../mobihet/docs/operations/backup.md).

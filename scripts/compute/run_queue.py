@@ -29,15 +29,15 @@ BERT_L4_SOURCE = ROOT / "runs/recovery-20261120/references/featurebert-l4/proven
 MOBIHET_BUDGET = ROOT.parent / "mobihet/methods/mobihet_budget.py"       # frozen BERT budget + la_mode (24/11)
 
 
-def bert_source(name, ablation=False):
+def bert_source(name, overlays=()):
     """Frozen FeatureBERT L4 source with ../mobihet's mobihet_budget.py (la_mode) and, for ablations, mobihet_ablation.py."""
     import shutil
     dest = OUT / name
     if (BERT_L4_SOURCE / "scripts/run_t3.py").is_file() and not (dest / "scripts/run_t3.py").is_file():
         shutil.copytree(BERT_L4_SOURCE, dest, dirs_exist_ok=True)
         shutil.copyfile(MOBIHET_BUDGET, dest / "methods/mobihet_budget.py")
-        if ablation:
-            shutil.copyfile(ROOT / "methods/mobihet_ablation.py", dest / "methods/mobihet_ablation.py")
+        for module in overlays:
+            shutil.copyfile(ROOT / "methods" / module, dest / "methods" / module)
     return dest
 
 
@@ -77,7 +77,7 @@ def ablation_jobs():
     sys.path.insert(0, str(ROOT))
     from methods.mobihet_ablation import HP
     from scripts.build_l4_fl import MOBIHET_HP
-    bert_src = bert_source("bert-mhabl-source", ablation=True)
+    bert_src = bert_source("bert-mhabl-source", ("mobihet_ablation.py",))
     for arm in ("a1", "a2", "a4"):
         sets = [*MOBIHET_HP, "seed=42", *HP[arm]]
         if (bert_src / "scripts/run_t3.py").is_file():
@@ -94,6 +94,49 @@ def ablation_jobs():
 
 def cmd(base, out, sets):
     return [*base, "--out", str(out), *(["--set", *sets] if sets else [])]
+
+
+def dt_ablation_jobs():
+    """Use the DT production runners with the same panel and 50-round schedule as the baseline counts."""
+    sys.path.insert(0, str(ROOT))
+    from methods.mobihet_dtabl import HP
+    from scripts.build_l4_fl import MOBIHET_HP
+
+    if any(prefix.startswith("bert-") for prefix in ONLY):
+        bert = bert_source("bert-dtabl-source", ("mobihet_dtabl.py", "mobihet_gen.py"))
+        if not (bert / "scripts/run_t3.py").is_file():
+            raise FileNotFoundError("Frozen FeatureBERT source is required for the DT compute probe")
+    else:
+        bert = None
+    for arm, settings in HP.items():
+        sets = [*MOBIHET_HP, "seed=42", *settings]
+        if bert is not None:
+            yield f"bert-dtabl-{arm}", bert, ["scripts/run_t3.py", "--method", "mobihet_dtabl", "--rounds",
+                                             "50", "--until", "2", "--compile"], [*sets, "eval_rows=8192"]
+        for scenario, backbone in {"dagsnet": "dagsnet", **BACKBONES}.items():
+            yield f"{scenario}-dtabl-{arm}", ROOT, ["scripts/run_fl.py", "--backbone", backbone,
+                                                   "--method", "mobihet_dtabl", "--rounds", "50",
+                                                   "--stop-after", "2", "--compile"], sets
+        for case in ("case1", "case2", "case3"):
+            yield f"mixed-{case}-dtabl-{arm}", ROOT, ["scripts/run_mixed_dtabl.py", "--dtabl", arm,
+                                                     "--case", case, "--seed", "42", "--smoke-clients", "200",
+                                                     "--stop-after", "2", "--compile"], []
+
+
+def mixed_g1_jobs():
+    """Mixed cases re-counted with one client per grouped step (group_rows 64 = batch, owner 04/12/2026): executed rows equal
+    the method's own rows, with no cross-client padding. Same panel, seed, 2 rounds as the g4096 counts, eager for every method."""
+    from methods.mobihet_dtabl import HP
+    for case in ("case1", "case2", "case3"):
+        for m in HETERO:
+            yield f"mixed-{case}-{m}-g1", ROOT, ["scripts/run_mixed_fl.py", "--case", case, "--method", m, "--seed", "42",
+                                                 "--smoke-clients", "200", "--stop-after", "2", "--group-rows", "64"], []
+        for arm in HP:
+            yield f"mixed-{case}-dtabl-{arm}-g1", ROOT, ["scripts/run_mixed_dtabl.py", "--dtabl", arm, "--case", case,
+                                                        "--seed", "42", "--smoke-clients", "200", "--stop-after", "2",
+                                                        "--test-set", "group_rows=64",
+                                                        *(["--cache", os.environ["V4_CACHE"]] if os.environ.get("V4_CACHE")
+                                                          else [])], []
 
 
 def run(name, repo, base, sets):
@@ -133,7 +176,10 @@ def run(name, repo, base, sets):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, repo, base, sets in (ablation_jobs() if "--ablation" in ARGS else jobs()):
+    sys.path.insert(0, str(ROOT))
+    queue = (mixed_g1_jobs if "--mixed-g1" in ARGS else dt_ablation_jobs if "--dt-ablation" in ARGS
+             else ablation_jobs if "--ablation" in ARGS else jobs)
+    for name, repo, base, sets in queue():
         if name.startswith(ONLY):
             print(time.strftime("%H:%M:%S"), name, run(name, repo, base, sets), flush=True)
     print("QUEUE_DONE", flush=True)

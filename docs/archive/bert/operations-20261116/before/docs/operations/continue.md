@@ -10,7 +10,7 @@ Owner đã reboot, yêu cầu hoàn tất và push Git+DVC hai repo; không còn
 - Baseline108session:105COMPLETE+3ERROR lịch sử;105source manifest×41file khớp plan từngseed, không overlay:44session base `cb193e6`,61session base `e8246054`; hai commit chỉ khác tài liệu, code41file cùngbyte. 41/42run đủendpoint; pFedES41 cònr45. CANPerFL endpoint10fine-tune sauFedAvg50.
 - **MobiHet=T3**, BERT vàDAGSNet đủr50 cả3seed41/42/43. BERT CM/support/10metric+state/source/HP/RNGhai rank/strict rebuildPASS; parentCM36/35/32round byte-identical. Phạm vi PASS_BOUNDED, chưa replay inference toàn mạng.
 - BERT exacthead: `minhtran0601/flb-t3-s41-p3/1`, `annhtnt/flb-t3-s42-p3/1`, `trietbackup/flb-t3-s43-p4/1`. Tất cảCOMPLETE; không launchlại.
-- [Results](../../../../../../bert/research/results.md), [8bảng hai model](../../../../../../bert/research/comparison.md), [JSON/nguồn](../../../../../../bert/research/comparison.json). NotionProposal2 đã thay bằngT3/MobiHet, ranking/bold vàgiữchildMininote; [receipt](../../../../../../bert/operations/notion-20261116.json). **pFedES tạm ẩn mọi bảng** theo owner, chờr50/audit.
+- [Results](../../../../../../bert/research/results.md), [8bảng hai model](../../../../../../bert/research/comparison.md), [JSON/nguồn](../../../../../../bert/research/comparison.json). NotionProposal2 đã thay bằngT3/MobiHet, ranking/bold vàgiữchildMininote; [receipt](../../../../../cleanup-20261204/bert/operations/notion-20261116.json). **pFedES tạm ẩn mọi bảng** theo owner, chờr50/audit.
 - Tests:35PASS suiteđầu; sửa fixture, rerun9PASS/1SKIP(parquetoffline); T3compute12PASS; notebook8PASS. Linkactive/diffcheckhai repoPASS. Không sửa production train đểqua test.
 
 ## Job sống — thread sở hữu phiên này

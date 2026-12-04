@@ -1,5 +1,14 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 04/12 FLOP mixed. Engine grouped chạy mọi client của nhóm đủ số step của client lớn nhất, nên dòng executed gồm cả padding giữa client. Panel 200 mixed có 53–86 xe mỗi backbone: baseline pad 6,6–9,6× dòng thật, DT/NC pad 13–19,4× vì `compact` cắt theo liều rộng nhất nhóm (thật + synthetic). Kết quả cũ cho DT mixed ≈ 1,9× G0, ngược với backbone đơn (DT ≈ 0,92× G0). Đếm lại 1 client/nhóm (`group_rows=64` = batch): executed lệch useful 0,5% (làm tròn slot 8 dòng). So arm và phương pháp chỉ trên cùng packing. [Trace cũ](runs/compute-dtabl-kaggle-20261202/pulls/) · `scripts/compute/run_queue.py --mixed-g1`.
+
+- 04/12 eval client DAGSNet. Sweep tile phẳng (~124k cặp/s) nghĩa là nghẽn trong kernel, không ở launch. FP32 `torch.compile` gộp `cat` cửa sổ + elementwise, nhanh 1,8×, lệch 2,8e-7 dự đoán trên 150 triệu cặp. FP16 autocast lệch 0,13% dự đoán, loại. Matmul f32 của XLA trên TPU mặc định một lượt BF16: đặt `highest` trước mọi so sánh. [Runbook](docs/research/client-model-full-test.md#chi-phí-và-tối-ưu-gpu--04122026).
+
+- 03/12 eval client toàn test. Trên RTX 3050, MLP pFedES s41 dùng tile 128 × 4.096 với cache FP32 đạt
+  40,93 triệu cặp/s trên panel nhưng khoảng 23,2 triệu cặp/s trên shard 128 model đủ test. Khi chọn tile production,
+  đo cùng checkpoint và dải ID trên shard đủ test, kiểm CM và VRAM rồi mới chốt.
+  [Biên nhận](runs/client-full-eval-dec03/local-gpu-mlp-pfedes-s41/clients-0000-0128.json).
+
 - 21/11 ablation L4 (thiết kế: `../mobihet/archive/l4-la-20261124/experiment/docs/mobihet-l4-ablation.md`). Q gộp từ trung bình lớp fp32 có tổng hàng < 1. Lý do: xe có lớp c nhưng round đó không train dòng nào của c (ngân sách tầng) nên đóng góp 0. Decoder 8-bit và fp16 của L4 đều chuẩn hóa lại hàng, nên bản raw fp32 phải giữ bước này. Bỏ nén không được bỏ phần decode. Test bắt lỗi bằng tổng hàng Q. L4 full-data 2×T4 không bit-exact giữa hai phiên cùng notebook (case2 r2 macro .676158 vs .676146, r1 lệch 668 dòng): atomics CUDA. Đối chứng Kaggle so theo dải nhiễu; bit-exact chỉ khẳng định được ở test local. `build_l4_fl.py` được `run_mixed_l4.py`/`audit_l4.py` import như module, nên import phụ thuộc thư mục `scripts/` phải đặt trong `main()`.
 
 - 21/11 communication budget ([audit](artifacts/communication-budget/audit_report.md)). `payload_bytes()` là byte/client/round theo quy ước dense, không phải tổng của run. Uplink prototype chỉ gồm lớp có dữ liệu: N_p = 69.993 cặp, bằng 81,9 % dense. PerFed-SKD chỉ tính xe được chọn (`selected_frac`). Hàng MobiHet cũ (Q3 proxy-delta) trong `cost.md` đã thay bằng L4. Mask TinyProto sinh từ seed nên tính 0 B. Tổng L4 = K·Σ`bytes_*` mỗi round, cộng bootstrap 340,7 KB/xe một lần (94–96 % tổng). Run canonical thiếu config thì không lấy K hoặc payload từ panel compute-trace cùng tên (K = 200).

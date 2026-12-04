@@ -1,6 +1,6 @@
 ---
 name: repo-backup
-description: Back up Git history and DVC artifacts to the configured remotes, restore selected artifacts, and reclaim local disk after a verified backup. Use when the owner asks for a backup, artifact or Git push, DVC restore/pull, or disk cleanup (e.g. "backup", "đẩy DVC", "push git", "khôi phục dữ liệu", "dọn ổ đĩa"). A backup request never authorizes deletion.
+description: Back up Git history and DVC artifacts to the configured remotes, restore selected artifacts, and reclaim local disk after a verified backup. Use when the owner asks for a backup, artifact or Git push, DVC restore/pull, or disk cleanup (e.g. "backup", "đẩy DVC", "push git", "khôi phục dữ liệu", "dọn ổ đĩa"). Release-verified local copies are deleted per the owner's standing rule.
 model: sonnet
 ---
 
@@ -10,18 +10,18 @@ Back up code/history to the Git remote and a Git bundle; back up heavy artifacts
 
 ## This project's backup destination
 
-The owner selected **OneDrive for future MobiHet DVC pushes and Git bundles**. Git pushes still go to GitHub.
-Read [the backup record](../../../docs/operations/backup.md) for concrete paths and any pending migration before pushing.
-Confirm `dvc remote default` is `onedrive` and its URL matches the record; helpers must use that configured default.
-Keep new writes on OneDrive. An old Google Drive destination in historical instructions is a restore/migration source,
-not a fallback upload destination. During migration, check the selected objects on OneDrive before treating them as backed up;
-changing the default remote alone does not prove that old objects have arrived.
+- Heavy artifacts (checkpoints, run outputs) go to **GitHub Releases** through the `github-release-backup` skill.
+  `experiment` and `experiment_10k_clients` keep their existing DVC pointers on the OneDrive remote; confirm
+  `dvc remote default` is `onedrive` before a DVC push. `mobihet` has no DVC since 26/11/2026: its `runs/` back up to
+  releases of `odixe06/mobihet`.
+- Git pushes go to GitHub; Git bundles to the OneDrive mount. Google Drive is only a historical restore source.
+- Concrete paths, releases and pending work live in [the backup record](../../../docs/operations/backup.md).
 
 ## Authorization and scope
 
 Use authorization already given in the session. Backup, Git push, and deletion must stay within the owner's request; ask only when a necessary choice remains unresolved. Existing approval does not need to be requested again.
 
-**Delete local data only when the owner explicitly requests cleanup.** A backup request alone never authorizes deletion; after backing up, report what could be reclaimed and stop.
+**Owner standing rule (04/12/2026): a local or DVC copy verified on GitHub Releases is deleted.** Verified means every file's size and SHA-256 match a release receipt whose assets are still live with their recorded digests. Files without that match (partial `*.part`, no receipt, changed hash) stay, and so does anything a running collector, continuation or eval still reads. Any other deletion needs an explicit owner request.
 
 - Commit only intended files; inspect staged changes and exclude credentials, API keys, and unrelated work.
 - Preserve the repository's attribution convention. Do not add AI-assistant attribution (co-author lines, "generated with" footers).

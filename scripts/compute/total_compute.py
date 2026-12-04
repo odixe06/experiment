@@ -33,7 +33,8 @@ cut = argv.index("--")
 opts, script_argv = argv[:cut], argv[cut + 1:]
 repo = Path(opts[opts.index("--repo") + 1]).resolve()
 panel = int(opts[opts.index("--panel") + 1]) if "--panel" in opts else 0
-method = {"run_mixed_l4.py": "mobihet_l4", "run_mixed_ablation.py": "mobihet_ablation_mixed"}.get(
+method = {"run_mixed_l4.py": "mobihet_l4", "run_mixed_ablation.py": "mobihet_ablation_mixed",
+          "run_mixed_dtabl.py": "mobihet_dtabl_mixed"}.get(
     Path(script_argv[0]).name) or script_argv[script_argv.index("--method") + 1]
 assert mode in ("count", "time")
 os.chdir(repo)
@@ -330,6 +331,8 @@ if Path(script_argv[0]).name == "run_mixed_l4.py":                    # same for
     import_module("methods.mobihet_mixed_l4")                          # group threads enter this counter (Lockstep)
 if Path(script_argv[0]).name == "run_mixed_ablation.py":              # L4 ablation (21/11): mixed method of that runner
     import_module("methods.mobihet_ablation_mixed")
+if Path(script_argv[0]).name == "run_mixed_dtabl.py":
+    import_module("methods.mobihet_dtabl_mixed")
 sys.argv = script_argv
 status = "error"
 try:

@@ -1,5 +1,15 @@
 # Bài học vận hành MobiHet
 
+- 04/12 lặp lại lỗi 27/11: collector DT (`../mobihet/runs/gen-full/watch.py`) vẫn loại `state*.pt` vì skill dặn "giữ state trên Kaggle, pull khi cần". Khi 5 account chết, mất checkpoint của 14 ô baseline 5k và 8 ô DT dù metric đã PASS. **Owner 04/12: collect phải lấy cả checkpoint** (state cuối + config, bỏ lịch sử `models/` và compile cache), rồi backup ngay; chỉ xóa local khi có receipt Release. Đã sửa skill `kaggle-training-notebook` (bước 7, `pull-outputs.md`, `multi-account.md`) và `PATTERN` của `watch.py`.
+- 04/12: Kaggle `SaveKernel` trả **400 Bad Request** khi notebook ~3,3 MB (nhúng ~250 shard CM để nối). Không tạo kernel. Notebook nối chỉ mang danh sách shard thiếu (~0,24 MB). `kernels list --search <slug>` có thể trả dòng ẩn `[Private Notebook]` không có ref; chỉ coi slug đã tồn tại khi có đúng `owner/slug`.
+- 04/12: refresh token của chuchuotdaubep, dinhan20t, khunglongtrex, telannass, yellowbalm **DEAD** (`kaggle_account.py health`). Owner 04/12: bỏ hẳn 5 account này (mất quyền truy cập). Chạy `health` trước khi phân account cho wave.
+- 03/12 eval client toàn test 5k. Cache test FP16 và số dòng train theo client một lần mỗi host. Mở mmap chung cho các
+  shard model, rồi giữ test trên thiết bị khi HBM đủ. Đo riêng thời gian mở mapping, quét cả mảng, chuyển HBM và suy luận.
+  [Biên nhận và quy trình](../research/client-model-full-test.md).
+- 03/12 image Kaggle 2×T4 đã cấp đủ GPU nhưng thiếu lệnh `zstd`. Notebook eval dừng ở bước khôi phục pack Release.
+  Khôi phục bằng Python `zstandard`, cài riêng gói đã pin khi image thiếu. Kiểm hàm giải nén từ notebook sinh ra trên
+  archive có checksum, với PATH không có `zstd`. [Log kernel](../../runs/client-full-eval-dec03/kaggle-gpu-output-s41/fennel-bellcourt.log).
+
 - 29/11 GitHub Releases: asset đang upload có thể hiện `starter` với kích thước đích. Chỉ ghi biên nhận khi API trả
   `uploaded` và SHA-256 khớp bản đóng gói. Kiểm thêm đường khôi phục bằng tải lại mẫu từ release.
 - 30/11 GitHub Releases: notebook lịch sử `fl2-tinyproto-r3.ipynb` trong DVC chứa credential W&B nhúng.
@@ -157,7 +167,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
 - 30/10: chạy source local chưa push Git bằng `gen_notebook.py --overlay methods/<file>.py`: clone base SHA bất biến, decode byte nhúng,
   kiểm SHA256, ghi `provenance/source_manifest.json` và source vào output. Audit phải kiểm **base + overlay**, không chỉ Git HEAD.
 - 30/10: Notion connector đã tạo page + upload PDF local được. `replace_content` cần `new_str`, không phải `content`;
-  giữ `<page url="...">` của mọi page con. Đọc lại kiểm bảng liên tục + 10 metric + PDF, xem [quy trình](notion-results.md).
+  giữ `<page url="...">` của mọi page con. Đọc lại kiểm bảng liên tục + 10 metric + PDF, xem [quy trình](../archive/cleanup-20261204/operations/notion-results.md).
 - 26/11: Kaggle CLI `kernels list --mine --csv` có thể exit 0 và in đúng `Not found` khi tài khoản chưa có kernel. Dispatcher chỉ coi đây là danh sách rỗng sau khi chạy dưới credential đã xác minh và ledger không có phiên đã nhận của owner. Lỗi API hoặc stdout rỗng vẫn là unknown.
 
 # 16/11/2026 — ledger/push aligned-v2

@@ -34,19 +34,53 @@ Kết quả audit và tiến độ wave 11/12 tại [bàn giao mobihet](../../..
 Đọc: bỏ sinh data (G0) **không rẻ hơn** DT (train mọi dòng thật = 1 epoch như FedAvg, +4–8 %); bỏ ngân sách (NB) gấp ~2,1× DT;
 NC = DT về compute (chỉ khác byte). DT đo trực tiếp khớp ước tính từ chi phí mỗi dòng (GEN 01/12).
 
-## Communication R50 — snapshot 02/12/2026 15:28 (+07)
+**Compute đo trên 2×T4 (03/12)** — 24 trace đạt audit cho DAGSNet, FeatureBERT, CNN-BiGRU và ba mixed case.
+Mỗi giá trị trong [CSV theo exact ref](../../experiments/mobihet-dt-compute-5k.csv) là TFLOP của panel 200 xe seed 42,
+chiếu đến R50 từ preprocessing + bootstrap + R1 + 49 × R2, bỏ eval và `element_work`.
 
-KB thập phân mỗi xe, bootstrap + uplink/downlink 50 round, từ `bytes_per_vehicle` trong biên nhận
-`../mobihet/runs/gen-full/pulls/<owner>/<slug>/gen-audit.json` có audit PASS. Mỗi ô là trung bình ba seed,
-trừ NB mixed case2 mới có seed 41/42. Đây là payload giao thức.
+- DAGSNet, FeatureBERT và CNN-BiGRU có G0 khoảng 1,09× DT, NB khoảng 2,18–2,19× DT.
+- Ba mixed case có G0 khoảng 0,51–0,53× DT, NB khoảng 1,00–1,07× DT. **Bỏ (owner 04/12):** số mixed này đếm dòng executed
+  có padding giữa client (DT/NC 13–19,4× dòng thật, G0 6,6–9,4×). Đang đếm lại cả 5 baseline và 4 arm với 1 client/nhóm trên Kaggle:
+  `minhgia2026/fernbrake-count-c1/1`, `huynhkyy/dovecote-count-c2/1`, `anduyvo06/marram-count-c3/1`.
+- NC làm tròn 1,00× DT ở cả sáu kịch bản. Sáu gói trace và CSV đã được xác minh trên [GitHub Release draft](https://github.com/odixe06/experiment/releases/tag/untagged-a1fd98443308cec74429).
+
+## Performance R50 (Macro-F1 ± SD)
+
+[CSV theo exact ref](../../experiments/mobihet-dt-results.csv) (đủ **108/108 PASS R50** lúc 03/12/2026: 27/27 DT và 81/81 G0/NB/NC).
+
+| Kịch bản | MobiHet (DT) | G0 | NB | NC |
+|---|---|---|---|---|
+| DAGSNet | 0.9056 ± 0.0003 | 0.8718 ± 0.0007 | **0.9075 ± 0.0001** | 0.9058 ± 0.0002 |
+| FeatureBERT | 0.9129 ± 0.0004 | 0.8728 ± 0.0022 | **0.9149 ± 0.0002** | 0.9129 ± 0.0004 |
+| TabM | **0.8373 ± 0.0037** | 0.7951 ± 0.0016 | 0.8349 ± 0.0040 | 0.8372 ± 0.0038 |
+| SAE | **0.7284 ± 0.0069** | 0.6712 ± 0.0050 | 0.7237 ± 0.0085 | 0.7280 ± 0.0070 |
+| MLP | 0.8759 ± 0.0011 | 0.8370 ± 0.0013 | **0.8779 ± 0.0010** | 0.8759 ± 0.0011 |
+| CNN-BiGRU | 0.8641 ± 0.0013 | 0.8018 ± 0.0013 | **0.8720 ± 0.0012** | 0.8640 ± 0.0013 |
+| Mixed case 1 | 0.8954 ± 0.0002 | 0.8491 ± 0.0011 | **0.8992 ± 0.0003** | 0.8952 ± 0.0002 |
+| Mixed case 2 | 0.8580 ± 0.0007 | 0.8201 ± 0.0006 | **0.8606 ± 0.0004** | 0.8577 ± 0.0010 |
+| Mixed case 3 | 0.8761 ± 0.0002 | 0.8367 ± 0.0001 | **0.8800 ± 0.0005** | 0.8760 ± 0.0004 |
+
+## Communication R50
+
+[CSV theo exact ref](../../experiments/mobihet-dt-communication.csv). KB thập phân mỗi xe, bootstrap + uplink/downlink 50 round, từ `bytes_per_vehicle` trong biên nhận
+`../mobihet/runs/gen-full/pulls/<owner>/<slug>/gen-audit.json` có audit PASS (đủ 3 seed cả 9 kịch bản). Đây là payload giao thức.
 
 | Kịch bản | DT | G0 | NB | NC |
 |---|---:|---:|---:|---:|
+| DAGSNet | 354,30 | 13,99 | 353,31 | 2.373,48 |
+| FeatureBERT | 358,46 | 18,09 | 357,41 | 2.373,48 |
 | TabM | 362,00 | 21,55 | 361,44 | 2.373,48 |
 | SAE | 362,75 | 21,94 | 362,45 | 2.373,48 |
 | MLP | 360,71 | 20,67 | 359,70 | 2.373,48 |
-| Mixed case2 | 361,35 | 21,06 | 360,57 | 2.373,48 |
+| CNN-BiGRU | 360,35 | 19,66 | 359,52 | 2.373,48 |
+| Mixed case 1 | 357,93 | 17,44 | 356,96 | 2.373,48 |
+| Mixed case 2 | 361,35 | 21,06 | 360,54 | 2.373,48 |
+| Mixed case 3 | 359,98 | 20,11 | 359,10 | 2.373,48 |
 
 DT chi khoảng 340,7 KB/xe cho bootstrap. G0 còn 64 B bootstrap và khoảng 21 KB tổng.
 NB giữ codec, tổng chênh dưới 0,3% so với DT cùng seed. NC tốn 2.271,08 KB bootstrap và
-102,4 KB gói Q, tổng 6,54–6,58× DT trên các cặp đã audit. Chưa có bảng chi phí DT 10k.
+102,4 KB gói Q, tổng 6,54–6,58× DT trên các cặp trong bảng. [Payload DT 10k](../../../experiment_10k_clients/reports/10k-mobihet-dt-communication.csv).
+
+Đo lại 04/12: tính lại cả 108 hàng từ `config.json` (bootstrap codec trên 5.343 xe) và `rounds.jsonl` (byte gói Q mỗi xe mỗi round)
+của đúng exact ref, khớp CSV tới 1e-6, không hàng nào lệch. Payload không phụ thuộc backbone nên mixed bằng backbone đơn. Bootstrap
+case2 thấp hơn case1/3 24 B do mã Cholesky nén entropy (KM gộp theo nhóm backbone cộng khác thứ tự).

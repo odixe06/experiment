@@ -33,9 +33,14 @@ def main():
     ap.add_argument("--jobs", required=True, help="comma-separated run_queue.py job-name prefixes")
     ap.add_argument("--sha", default="")
     ap.add_argument("--embed", action="store_true", help="embed this worktree's source (unpushed code) instead of git clone")
-    ap.add_argument("--ablation", action="store_true", help="run_queue.py --ablation jobs")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--ablation", action="store_true", help="run_queue.py --ablation jobs")
+    mode.add_argument("--dt-ablation", action="store_true", help="run_queue.py --dt-ablation jobs")
+    mode.add_argument("--mixed-g1", action="store_true", help="run_queue.py --mixed-g1 jobs (one client per step)")
     ap.add_argument("--fold-counts", default=os.environ.get("V4_CACHE", "cache") + "/fold_counts.npy")
     a = ap.parse_args()
+    if a.dt_ablation and not a.embed:
+        ap.error("--dt-ablation requires --embed to preserve the compute harness and frozen FeatureBERT source")
     sha = a.sha or subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     buf = io.BytesIO()
     np.save(buf, np.load(a.fold_counts))
@@ -49,11 +54,13 @@ def main():
                                    *ROOT.glob("bert/core/*.py"), *ROOT.glob("bert/methods/*.py"),
                                    *ROOT.glob("bert/scripts/*.py"), *ROOT.glob("bert/knowledge/*.json"),
                                    *ROOT.glob("experiments/mixed-model-v1/*"), ROOT / "experiments/scenarios.json"])
-        if all(prefix.startswith("bert-") for prefix in jobs):
+        # DT queue imports the root methods before switching to the frozen BERT runner.
+        if not a.dt_ablation and all(prefix.startswith("bert-") for prefix in jobs):
             common = {"core/__init__.py", "core/data.py", "scripts/build_l4_fl.py", "scripts/run_local_guarded.py"}
             files = [file for file in files if file.relative_to(ROOT).parts[0] in ("bert", "knowledge") or
                      file.relative_to(ROOT).as_posix() in common or file.parent == ROOT / "scripts/compute"]
-        bert_mh = any("bert-mobihet".startswith(prefix) or prefix.startswith("bert-mhabl") for prefix in jobs)
+        bert_mh = any("bert-mobihet".startswith(prefix) or prefix.startswith(("bert-mhabl", "bert-dtabl"))
+                      for prefix in jobs)
         if bert_mh:
             frozen = ROOT / "runs/recovery-20261120/references/featurebert-l4/provenance"
             manifest = json.loads((frozen / "source_manifest.json").read_text())
@@ -82,6 +89,13 @@ print("embedded source", len(blob), "files, sha256", "{src_sha}"[:16])'''
         fetch = f'''subprocess.run(["git", "clone", "-q", "{REPO}", str(src)], check=True)
 subprocess.run(["git", "-C", str(src), "checkout", "-q", "{sha}"], check=True)
 print(subprocess.run(["git", "-C", str(src), "log", "-1", "--format=%H %s"], capture_output=True, text=True).stdout)'''
+    verify = '''import json
+for name in jobs:
+    result = json.loads((out / f"{name}.count.json").read_text())
+    assert result["status"] == "done" and result["panel"] == 200, name
+    assert result["rows"]["panel_ids_sha256"] == hashlib.sha256(ids.astype(np.int64).tobytes()).hexdigest(), name
+    assert {"bootstrap", "r1.train", "r2.train"} <= {row["phase"] for row in result["ops"]}, name
+''' if a.dt_ablation or a.mixed_g1 else ""
     cells = [f'''import base64, hashlib, io, os, subprocess, sys, time, zlib
 from pathlib import Path
 import numpy as np, torch
@@ -110,7 +124,7 @@ half = [jobs[0::2], jobs[1::2]]
 env = dict(os.environ, V4_NPY=str(npy), V4_CACHE=str(cache), PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2",
            MOBIHET_RECOVERY_DIR=str(out / "recovery"))
 procs = [subprocess.Popen([sys.executable, "scripts/compute/run_queue.py", "--only", ",".join(h), "--out", str(out),
-                          *{["--ablation"] if a.ablation else []!r}], cwd=src,
+                          *{["--mixed-g1"] if a.mixed_g1 else ["--dt-ablation"] if a.dt_ablation else ["--ablation"] if a.ablation else []!r}], cwd=src,
                           env=dict(env, CUDA_VISIBLE_DEVICES=str(g)), stdout=open(out / f"worker{{g}}.log", "w"), stderr=subprocess.STDOUT)
          for g, h in enumerate(half) if h]
 rc = [p.wait() for p in procs]
@@ -118,7 +132,9 @@ for g in range(len(procs)):
     print(open(out / f"worker{{g}}.log").read()[-3000:])
 for f in out.glob("*/state*.pt"):
     f.unlink()
-print("WORKERS_RC", rc)''']
+print("WORKERS_RC", rc)
+assert not any(rc)
+{verify}''']
     nb = nbformat.v4.new_notebook()
     for c in cells:
         ast.parse(c)

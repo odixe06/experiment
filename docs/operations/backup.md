@@ -4,23 +4,18 @@
 
 - Owner chọn [GitHub Releases công khai của experiment](https://github.com/odixe06/experiment/releases)
   làm đích backup checkpoint 5k. Kho 10k quản lý riêng.
-- **Nối 02/12:** không còn process transfer cũ sau khi máy khởi động lại. Đối chiếu live draft
-  [`dvc-backup-20261129`](https://github.com/odixe06/experiment/releases/tag/untagged-600a1a6699c75cf57535)
-  xác minh **325/364 gói, 390 asset, 516.704.750.031 byte** theo SHA-256 và kích thước. Còn 39 gói.
-  8 entry `starter` của upload dở được xử lý trên cùng draft.
-- Supervisor `experiment-github-release-resume-20261202` PID 17398, [log transfer](../../runs/github-release-migration-20261129/transfer-resume-20261202.log).
-  Giữ staging và receipt cũ, dùng ORICO, 12 worker, 8 range, staging 36 GiB.
-- Supervisor `experiment-github-release-publish-20261202` PID 17420, [log publish](../../runs/github-release-migration-20261129/publish-20261202.log).
-  Chờ transfer, kiểm manifest/asset và khôi phục mẫu rồi mới publish. Supplement và BERT P7 đã có biên nhận.
-  Cả hai job dùng `queue` về thread `01a23532-1e05-7b12-ac90-5aa939d1080e`. State ở
-  `~/.codex/long-jobs/jobs/<job>/state.json`. Theo dõi log bằng `tail -n 200 -F -- <log>`.
-
-- Cập nhật 15:49, có **333/364** gói có biên nhận local. Worker vẫn chuyển các gói còn lại và sẽ kiểm lại toàn bộ
-  asset trước publish. Biên nhận live và log job là nguồn trạng thái.
+- **03/12, 03:40 (+07):** đã công khai [`dvc-backup-20261129`](https://github.com/odixe06/experiment/releases/tag/dvc-backup-20261129).
+  Đã xác minh **364/364 gói, 21.387 file, 507 asset** gồm 496 asset dữ liệu chính, supplement, BERT P7 và manifest.
+  Đã khôi phục biên nhận 5 gói cuối bằng MD5 staging và SHA-256 của 15 phần. Manifest có SHA-256
+  `0f819ade674c2c43eb57951d860e80a8e27acdbc585c637509312ec03e7360e9`. Supplement và BERT P7 đã xác minh.
+  [Log transfer](../../runs/github-release-migration-20261129/transfer-reconcile-20261203.log).
+- Hai mẫu DVC khôi phục từ GitHub và khớp MD5, gồm một mẫu chia hai phần Zstandard. Manifest ánh xạ hai mục đã che credential.
+  [Biên nhận publish](../../runs/github-release-migration-20261129/published-release.json) ·
+  [Log khôi phục](../../runs/github-release-migration-20261129/publish-reconcile-20261203.log).
 
 ### Kế hoạch và lịch sử migration
 
-- Migration vào tag `dvc-backup-20261129`, hiện là draft. Snapshot OneDrive có 21.188 object DVC
+- Snapshot OneDrive có 21.188 object DVC
   (683.315.002.539 byte), 188 directory manifest và 200 pointer ở commit
   `effd0badaa60b04d1505a3b9a5d2f5105ea03945`. Đối soát chỉ mục nguồn cho thấy 200/200 pointer đủ object.
   Phạm vi bổ sung gồm hai Git bundle hiện có, bundle `main` mới, archive ORICO, năm bundle phiên cha chỉ có trên ORICO
@@ -62,11 +57,15 @@
   Job `experiment-github-release-publish-orico-20261130` chờ transfer để đối soát và khôi phục mẫu.
   [Log transfer](../../runs/github-release-migration-20261129/transfer-orico-20261130.log) ·
   [Log publish](../../runs/github-release-migration-20261129/publish-orico-20261130.log).
-- **Dọn sau khi publish:** owner yêu cầu dọn bản local và DVC sau khi backup đầy đủ trên GitHub.
-  Chỉ bắt đầu sau khi release công khai, manifest và asset đã xác minh, và khôi phục mẫu đạt.
-  Giữ pointer và lịch sử Git. Phạm vi dự kiến gồm bản trùng đã xác minh trên SSD, ORICO,
-  cache DVC và remote OneDrive. Chờ xác nhận riêng về notebook gốc đã được thay bằng bản che khóa trên release.
-- OneDrive tiếp tục phục vụ khôi phục trong quá trình migration. [Backup CNN-BiGRU s42 E50](../../artifacts/centralized/cnn-bigru-attention-seed42-v1.zip)
+- **Dọn 03/12 (+07):** kiểm lại SHA-256 và kích thước đủ 507 asset trước khi dọn. Đã dọn
+  47 checkpoint/ZIP BERT trùng theo MD5 trên ORICO, tổng 34.606.092.006 byte.
+  [Biên nhận ORICO](../../runs/github-release-migration-20261129/orico-cleanup-dec03.jsonl).
+- SSD đã thu hồi 12.916.330.496 byte sau khi đối chiếu ZIP audit DVC 5k và tám shard checkpoint 10k với Release.
+  [Biên nhận SSD](../../runs/github-release-migration-20261129/ssd-cleanup-dec03.jsonl).
+- Job `experiment-dvc-recycle-release-dec03` hoàn tất và kiểm lại 21.186 object DVC 5k đã đối chiếu
+  (683.314.995.599 byte) vào Thùng rác OneDrive. Giữ hai notebook gốc có bản che khóa trên Release,
+  pointer Git và kho DVC 10k. [Log OneDrive](../../runs/github-release-migration-20261129/recycle-onedrive-dec03.log).
+- Khôi phục object DVC đã dọn từ GitHub Release theo hướng dẫn bên dưới. [Backup CNN-BiGRU s42 E50](../../artifacts/centralized/cnn-bigru-attention-seed42-v1.zip)
   chứa weights, resume, dự đoán E50 và CM/đủ 10 metric E1–E50 của `qwerasdf3004/veremi-central-cnn-bigru-attention-e50/1`.
 
 ### Khôi phục sau khi release công khai
@@ -84,6 +83,17 @@ Với bản sao không có pointer DVC, dùng `--path <path>` từ `backup-manif
 ghi exact ref, endpoint, kích thước và SHA-256, kèm config, metrics và resume state cần khôi phục.
 Với pointer chứa notebook đã che khóa, dùng `--pointer <pointer.dvc> --materialize --output /path/to/workspace`
 để khôi phục cây file với bản notebook công khai.
+
+## Thu hồi checkpoint Kaggle 5k — 03/12/2026
+
+- Phạm vi owner chốt lại gồm checkpoint chính thức tại mốc báo cáo và checkpoint cha cần nối run chính thức.
+  Đã dừng worker thu hồi diện rộng. [Log inventory](../../runs/kaggle-checkpoint-recovery-dec03/inventory.log) · [Log backup](../../runs/kaggle-checkpoint-recovery-dec03/backup.log).
+- Rà cả Release và draft. Toàn bộ 315 ô baseline có artifact checkpoint được đối chiếu với Release DVC. Một số snapshot
+  lịch sử chỉ có tensor server/metric. Tách kiểm hai shard model cá nhân trong [audit eval R50](../research/client-model-full-test.md).
+  Ảnh chụp lúc audit
+  xác minh 15/99 endpoint MobiHet DT/ablation. Worker DT tiếp tục theo [bàn giao mobihet](../../../mobihet/docs/operations/continue.md).
+  [Đối chiếu từng ô 5k](../../runs/kaggle-checkpoint-recovery-dec03/remote-audit/5k-official-coverage.json).
+- Đối chiếu backup teammate 10k ở [bàn giao 10k](../../../experiment_10k_clients/docs/operations/continue.md#thu-hồi-checkpoint-kaggle--02122026-07).
 
 ## Backup DVC — 28/11/2026
 
@@ -391,3 +401,27 @@ No DVC manifest touched.
 - Push later commits with `git -c http.sslBackend=schannel push` because local HTTPS uses Windows certificate store.
 - Re-run checks if source or docs change.
 - Artifact backup or restore requires separate DVC configuration and owner request.
+
+## Index Release official / parent / trial — 04/12/2026
+
+Owner chốt: lượt bị bỏ (đã có bản chạy lại thay thế) và bản dư được **gắn nhãn trial trong index**, không chuyển byte.
+[Index](../../runs/release-index-dec04/README.md) phủ 11.475 asset (2,29 TB) của 32 release: official 1.398 GB, parent 80,5 GB,
+trial 82,2 GB (34 ref 10k, chủ yếu MobiHet cũ/L4 và mixed a3/a4 đã có `replay1130`), duplicate 34,7 GB (58 ô 10k có bản thứ hai
+trong `kaggle-10k-recovery-*`), 16 asset upload dở (`starter`, 22,5 GB danh nghĩa), pack DVC 5k 652 GB. Không ô nào có hơn một ref chính thức.
+Trùng byte theo digest chỉ ~0,1 GB. 5k không còn asset trial; 8 phiên cha DT giữ lại vì bản cuối chưa lên Release hoặc đã mất
+(`oakmoss-turret`, `summit-bastion`, `glimmer-cairnfield` là checkpoint duy nhất còn của mixed-case1 NB s42/s43).
+Release `mobihet-dt-5k-20261202` đã **công khai** (owner 04/12) để notebook eval tải checkpoint.
+
+## Tên thống nhất, credential, dọn local — 04/12/2026
+
+- **Tên asset Release** (owner 04/12): `{5k|10k}-{backbone|mixed-caseN}-{phương pháp}-s{seed}-r{round:03d}-{file}`.
+  Planner/áp dụng: `runs/release-rename-dec04/plan_rename.py`, `apply_rename.py` (đổi tên qua API, ghi lại manifest JSON,
+  xóa asset `starter`, đưa `<tag>-rename-map.csv` lên chính release, sửa bản JSON local); kiểm `verify_refs.py`.
+  Đã làm: bank 5k và mọi release 10k theo backbone/mixed/DT/supplement/results. **Chưa đổi** `dvc-backup-20261129` và
+  `mobihet-dt-5k-20261202` vì notebook eval đang tải theo tên cũ; release `kaggle-*-recovery-*` (asset theo ref, phần lớn trial/duplicate) để sau.
+  `official-audit.py`, `official-dagsnet-gap.py` đã nhận tên mới.
+- **Credential**: đã xóa `~/.kaggle/accounts/{chuchuotdaubep,dinhan20t,khunglongtrex,telannass,yellowbalm}*` (account đã mất).
+  Không còn token của các account này trong `.mcp.json`, settings hay `accounts-veremi` của mọi repo.
+- **Dọn local**: `runs/release-rename-dec04/reclaim_local.py` chỉ xóa file có SHA-256 khớp receipt Release còn nguyên asset.
+  Đã xóa 6 state DT (ginseng-hermitage R47, ironwood-croft R48, oakmoss-turret R33), thu 11,0 GB; SSD còn 28 GB.
+  Giữ `bergamot-rotunda` R33, `snowdrop-quonset` R49, `damask-grange` (chưa lên Release) và các file `.part` dở.

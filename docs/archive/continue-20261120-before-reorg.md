@@ -381,7 +381,7 @@ V2X collapse chưa có GPU diagnostic; không tuyên bố fix numerical instabil
 
 ## 15/11 — kiểm build sau bảng so sánh
 
-[Review](../research/backbones/backbone-build-review-20261115.md): CPU TabM/SAE smoke PASS;
+[Review](cleanup-20261204/research/backbones/backbone-build-review-20261115.md): CPU TabM/SAE smoke PASS;
 TinyProto thiếu overrideμ; SAE prototype bỏ skip77; V2X TabM42 gần đứng yên từr1.
 V2X không report skipped/applied nên chưa kết luận health; audit CM trước không chứng minh
 không skip. Không sửa training/launch. Cloud vẫn tắt. Bước tiếp: diagnostic GPU có telemetry

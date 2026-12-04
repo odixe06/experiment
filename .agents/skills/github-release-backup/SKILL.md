@@ -11,6 +11,17 @@ description: Move large checkpoint or DVC backups to GitHub Releases, benchmark 
 - Compare durable receipts with paginated GitHub asset metadata. Require `uploaded`, expected bytes and SHA-256. Reuse matches. Reconcile uncertain uploads by exact asset name before retrying. A `starter` entry can already show its expected size.
 - Preserve complete staging files for unverified uploads across a retry. Validate the original size and content hash. Rclone may preallocate partial files, so apparent size alone cannot certify a download. Once every part of a pack has a verified receipt, remove that pack's temporary pull and packaging files before reusing its staging space.
 
+## Names, index and duplicates
+
+- Name assets by the project's convention in the backup record. Rename an existing asset through the API
+  (`PATCH repos/<repo>/releases/assets/<id>`, no byte transfer), rewrite every manifest that cites the old name, upload a
+  `<tag>-rename-map.csv`, and keep local manifest copies in step. Rename only after every running notebook or job that
+  downloads that release by name has finished.
+- Keep one release index that labels each asset official, parent (earlier session of the official chain), trial (run
+  replaced by a rerun or outside the official tables) or duplicate. One official ref per cell. Label rather than move bytes.
+  Delete an exact duplicate (same digest, or same file SHA-256 per manifest) after the kept copy is verified.
+- In a public repository, keep the release a draft until every packed file has passed the credential scan.
+
 ## Tune throughput
 
 - Measure source download, packaging and verified GitHub upload separately, with byte counts and elapsed time. Check CPU, RAM and actual free SSD space. Wi-Fi link speed measures the local link.
