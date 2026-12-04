@@ -1,4 +1,4 @@
-# Bàn giao — experiment, 04/12/2026 ~11:45 +07 (trước khi tắt máy)
+# Bàn giao — experiment, 04/12/2026 12:20 +07
 
 Bản đầy đủ trước khi rút gọn: [continue-20261204-before-shutdown](../archive/continue-20261204-before-shutdown.md)
 (eval 5k từng hàng, train/audit, backup 03–04/12). [CONTEXT](../../CONTEXT.md) · [Protocol](../research/protocol.md) ·
@@ -15,6 +15,15 @@ Bản đầy đủ trước khi rút gọn: [continue-20261204-before-shutdown](
 - Draft Release được phép công khai nếu cần. `mobihet-dt-5k-20261202` đã công khai.
 - 5 account chuchuotdaubep, dinhan20t, khunglongtrex, telannass, yellowbalm: bỏ, credential đã xóa khỏi máy.
 - 10k BERT pFedES s43: ref chính thức `nguynkhacao/bert-10k-fl-pfedes-s43-resume-r26/1` (override CSV, `METRICS_PENDING`).
+
+## Tiến độ 12:20 +07
+
+- Đổi tên Release (`runs/release-rename-dec04/<tag>.log`): **xong** tabm, supplement, mobihet-dt, dagsnet (460 + 10 starter xóa), sae (10k);
+  `checkpoints-10k-mobihet-v1` dừng do lỗi API chập chờn (9 asset + 11 JSON đã đổi) — lượt chạy lại tự xếp sau vòng hiện tại;
+  đang chạy mlp → mixed → cnn-bigru → bert → results → bank 5k. `apply_rename.py` đã thêm retry khi API trả lỗi.
+- Backup mobihet `runs-20261204` **đã public** (owner 04/12), 52/223 gói, chạy tiếp được.
+- Commit (chưa push): experiment `a2078c4`, mobihet `940e6b9`, 10k `53bee7b`, mobihet-features `18f9fce` (chỉ skill; 8 file bảo trì cũ chưa commit, chờ owner).
+- Mọi notebook eval đã được nhận (17), gồm lượt push lại `sonlebaodac/clover-headland/1`, `sunny070306/heron-flagstone/1`, `thuyanh316/lichen-boardwalk/1`.
 
 ## Kernel Kaggle đang chạy (exact ref → việc)
 
