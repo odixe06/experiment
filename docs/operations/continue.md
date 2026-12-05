@@ -16,6 +16,11 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
 - Thay số: baseline `python runs/rerun-dec05/promote-verified-baselines.py` (thêm dòng) rồi `promote-plan-ref.py <sc> <method> <seed> <ref> "<nhãn>"`;
   ô DT/ablation: `python runs/rerun-dec05/promote-dt.py <exact ref>` (audit_gen, ledger mobihet `supersedes`, bảng DT + communication, plan eval).
   Đã thay 06/12: DAGSNet V2X s43, BERT FedProto s43, DAGSNet TinyProto s42, DAGSNet PerFed-SKD s43, DT BERT G0 s42 (meadow-quill).
+- 06/12 04:40 Git: ba repo đã commit + push (experiment `81718b1`, mobihet `eba245e`, 10k merge `35f5538`). Remote 10k có commit 03/12
+  của dangvanhoang1711 (gói CM BERT): đã gộp; ô trùng khớp tuyệt đối. **BERT 10k còn thiếu đúng pFedES s42** (bảng 41/42);
+  eval TinyProto s42 / V2X s43 đang chạy chỉ là kiểm chéo (publish bỏ qua vì ô không còn PENDING).
+- Eval CPU 5k: collector chỉ audit shard; **ghép ô đủ 5.343 ID giờ tự động** bằng `runs/client-full-eval-dec05-cpu/join-loop.sh`
+  (30 phút/lượt, log `join-loop.log`, gọi `join-complete.py` rồi `build_eval_client_view.py`). 06/12 06:15 ghép thêm 9 ô (TabM 6, mixed2 3) → 109/295.
 - DAGSNet APFed s42 `willow-forge` SIGKILL khi ghi state R50 (pin 903ac42) → chạy lại pin 36ac7ff `dinhan25/thimble-orchard/1`.
 - lilac-quarry (BERT V2X s41) dừng R44 → phiên nối `anduyvo06/quince-falconry/1` (session 2, push 00:56, ledger + registry note).
 
