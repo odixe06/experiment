@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+v2x_htfl,43,client,50,0.897612,0.885934,0.897612,0.890824,0.857059,0.897612,0.897612,0.866669,0.897612,0.890743,audited,runs/seeds/audit/fl2-v2x-htfl-s43.json

@@ -18,13 +18,13 @@
 | FD-IDS | global | 0.90043 | 0.89924 | 0.89729 | 0.89899 ± 0.00159 |
 | APFed_LDwCBN | client | 0.91375 | 0.91190 | 0.91327 | 0.91297 ± 0.00096 |
 | LwFedNIDS | global | 0.88740 | 0.89040 | 0.88990 | 0.88923 ± 0.00161 |
-| V2X-HtFL | client | 0.86687 | 0.86614 | 0.86667 | 0.86656 ± 0.00038 |
+| V2X-HtFL | client | 0.86687 | 0.86614 | 0.86624 | 0.86642 ± 0.00039 |
 | CANPerFL | client | 0.90982 | 0.90877 | 0.91046 | 0.90968 ± 0.00085 |
-| TinyProto | client_proto | 0.85417 | 0.85337 | 0.85465 | 0.85407 ± 0.00064 |
+| TinyProto | client_proto | 0.85416 | 0.85324 | 0.85465 | 0.85402 ± 0.00071 |
 | pFedES | client | 0.85334 | 0.85108 | 0.85241 | 0.85227 ± 0.00113 |
 | NILM-FL | client | 0.88568 | 0.88460 | 0.88464 | 0.88497 ± 0.00061 |
-| FedTGP | client_proto | 0.87194 | 0.87186 | 0.87189 | 0.87190 ± 0.00004 |
-| PerFed-SKD | client | 0.87175 | 0.87098 | 0.87125 | 0.87133 ± 0.00039 |
+| FedTGP | client_proto | 0.87159 | 0.87186 | 0.87189 | 0.87178 ± 0.00016 |
+| PerFed-SKD | client | 0.87175 | 0.87098 | 0.87131 | 0.87135 ± 0.00039 |
 | FedProto | client_proto | 0.86821 | 0.86966 | 0.86986 | 0.86924 ± 0.00090 |
 
 Không dấu = CM → 10 metric đã audit (đủ 10 cột trong [results.csv](results.csv)); ᶠ = CM cuối đã audit nhưng repo chỉ giữ macro-F1; ᵐ = marker cuối Kaggle, chưa audit CM độc lập. SD = sample SD (ddof = 1).

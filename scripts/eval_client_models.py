@@ -1,5 +1,6 @@
 """Score each saved personal model on the same VeReMi 5k test split."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 import fcntl
 import hashlib
@@ -293,6 +294,7 @@ def main():
     ap.add_argument("--resident-fp32", action="store_true", help="promote resident input once before evaluation")
     ap.add_argument("--batch", type=int, default=128)
     ap.add_argument("--group-size", type=int, default=2)
+    ap.add_argument("--cpu-workers", type=int, default=1, help="concurrent CPU scoring workers on disjoint model groups")
     ap.add_argument("--model-range", nargs=2, type=int, default=(0, 5343), metavar=("FIRST_ID", "STOP_ID"))
     ap.add_argument("--probe-rows", type=int, default=0, help="reproducible sample for parity test only")
     ap.add_argument("--out", type=Path, required=True)
@@ -307,6 +309,8 @@ def main():
         ap.error("--resident-fp32 requires --resident-test")
     if args.group_size < 1 or args.batch < 1 or args.probe_rows < 0:
         ap.error("batch/group-size must be positive, probe rows nonnegative")
+    if args.cpu_workers < 1 or (args.cpu_workers > 1 and args.backend != "cpu"):
+        ap.error("CPU workers must be positive and require the CPU backend")
     a, b = args.model_range
     if not 0 <= a < b <= 5343:
         ap.error("invalid global client ID range")
@@ -365,12 +369,22 @@ def main():
             continue
         proto, present, etf = auxiliary(args.method, args.view, cfg, state, indices, args.seed)
         ids_taken = ids[use]
-        matrices.append(score(grouped, layout, cfg, args.method, args.view, ids=ids_taken, flat=flat,
-                              buffers=buffers, test=test, proto=proto, present=present, etf=etf,
-                              group_size=args.group_size, batch=args.batch, device=device, sync=sync,
-                              backend=args.backend, compile_tpu=args.compile_tpu, bert=args.scenario == "bert",
-                              resident_test=resident, amp=args.amp, model_indices=torch.from_numpy(use),
-                              compile_cuda=args.compile))
+        def score_models(indices):
+            return score(grouped, layout, cfg, args.method, args.view, ids=ids[indices], flat=flat, buffers=buffers,
+                         test=test, proto=proto, present=present, etf=etf, group_size=args.group_size,
+                         batch=args.batch, device=device, sync=sync, backend=args.backend,
+                         compile_tpu=args.compile_tpu, bert=args.scenario == "bert", resident_test=resident,
+                         amp=args.amp, model_indices=torch.from_numpy(indices), compile_cuda=args.compile)
+
+        groups = (len(use) + args.group_size - 1) // args.group_size
+        workers = min(args.cpu_workers, groups)
+        if workers == 1:
+            matrices.append(score_models(use))
+        else:
+            # Assign whole model groups to avoid multiplying padded tail models.
+            boundaries = np.arange(1, workers) * groups // workers * args.group_size
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                matrices.extend(pool.map(score_models, np.split(use, boundaries)))
         ids_seen.extend(ids_taken.tolist())
     if sorted(ids_seen) != list(range(a, b)):
         raise ValueError("Missing or duplicate requested client model IDs")
@@ -389,6 +403,12 @@ def main():
                   macro_model_mean={k: float(np.mean([m[k] for m in per_model])) for k in metrics.TEN})
     if args.backend == "cuda":
         report["peak_device_bytes"] = torch.cuda.max_memory_allocated(device)
+    elif args.backend == "cpu":
+        import resource
+
+        report["cpu_threads"] = torch.get_num_threads()
+        report["cpu_workers"] = args.cpu_workers
+        report["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.with_suffix(".npz.tmp").open("wb") as handle:
         np.savez_compressed(handle, ids=np.arange(a, b), cms=cms)

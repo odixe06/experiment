@@ -1,5 +1,36 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 05/12 eval CPU trên i5-12500H, DAGSNet V2X s43 R50, 4 model × 8.195 dòng test thật: G=1, B=1.024, 2 luồng đạt
+  14,5k cặp/s (2,7× so G=2, B=4.096, 2 luồng), CM trùng trên panel. MLP fixture đạt 4,87M cặp/s với
+  G=4, B=2.048, 4 luồng (1,7×), CM trùng. Đo shard full-test ở CPU đích trước khi chốt cấu hình. Tổng L1 của chênh CM
+  chia 2 là cận dưới số argmax đổi vì lỗi có thể triệt tiêu trong cùng ô.
+  [Panel thật](runs/client-full-eval-dec05-cpu/local-real-panel.log) · [Fixture](runs/client-full-eval-dec05-cpu/local-tile-fixture.log).
+  Cùng cấu hình chạy đủ 9.347.679 dòng cho client 0 trong 545,89 s (17,1k cặp/s), peak RSS 3,42 GiB và setup 22,10 s.
+  Đã so hash test, support và tính lại 10 metric từ CM. Ngoại suy 5.343 model là ~810 giờ worker ở tốc độ local này.
+  [Receipt full-test](runs/client-full-eval-dec05-cpu/local-real-full/clients-0000-0001.json).
+  Trên 4 core vật lý cùng checkpoint, panel 4 model × 16.387 dòng: 1 worker × 4 luồng đạt 19,8k cặp/s,
+  2 × 2 đạt 17,9k, 4 × 1 đạt 19,3k. CM trùng cả ba. RAM dư vẫn cần đo throughput khi tăng worker.
+  [Log song song](runs/client-full-eval-dec05-cpu/local-concurrent-panel.log).
+- 05/12 Kaggle CPU/GPU FP32, mỗi probe 16 model × 9.347.679 dòng, khớp ref, checkpoint SHA, test hash và class support.
+  TabM G0 s41 có L1 CM = 6, macro-F1 CPU−GPU = −4,32e−9; mixed-case2 G0 s41 L1 = 4, macro-F1 +1,69e−9.
+  CPU 14,31 và 23,92 s/model, GPU 4,62 và 9,58 s/model (mỗi T4). Sweep yêu cầu 4 luồng qua biến môi trường nhưng
+  receipt PyTorch báo 2. Ghi số luồng thực và đo CM trên full-test thay vì suy từ cấu hình đề nghị.
+  [TabM](runs/client-full-eval-dec05-cpu/compare-v2-mahogany-firth.json) · [Mixed-case2](runs/client-full-eval-dec05-cpu/compare-v2-reed-copse.json).
+- 05/12 tuning Kaggle CPU. Hai sweep đều đạt CM trùng giữa 10 cấu hình trên cùng 16 client × 65.536 dòng.
+  TabM G4/B1024, 1 worker × 2 luồng thực, mmap đạt 10,81 s/model và 1,97 GiB RSS trên full test.
+  Mixed-case2 G1/B1024, 2 × 2 luồng, cache resident FP32 đạt 19,69 s/model và 7,24 GiB.
+  So GPU trên cùng checkpoint, test hash và 16 ID: L1 CM vẫn là 6 và 4; lệch tuyệt đối lớn nhất trong 10 metric là 1,80e−8 và 3,93e−9.
+  Giữ TabM tối đa 2.048 ID/kernel. Mixed-case2 có thể chấm 1.536 ID/kernel (~8,4 h suy luận tại tốc độ đo), tính thêm setup theo receipt.
+  [TabM](runs/client-full-eval-dec05-cpu/compare-tuned-heather-canal.json) · [Mixed-case2](runs/client-full-eval-dec05-cpu/compare-tuned-quartz-orchard.json).
+- 05/12 đủ 6 probe CPU trên test đầy đủ. Bốn probe nặng chạy G1/B1024 với 2 luồng thực: DAGSNet 954,36 s/model,
+  CNN-BiGRU 1.834,90, mixed-case1 2.941,56 và mixed-case3 715,45. L1 CM so GPU cùng ID ở DAGSNet/CNN-BiGRU là 2/12.
+  Mixed-case1 một shard 16 ID có thể vượt phiên trước lần ghi đầu. Wave tiếp theo dùng cap/nhịp ghi DAGSNet 32/8, CNN-BiGRU 16/4,
+  mixed-case1 8/2, mixed-case3 32/4. Mỗi probe nặng chỉ có 4 client, tốc độ các backbone trong cùng mixed case có thể khác nhau.
+  [Audit 6 probe](runs/client-full-eval-dec05-cpu/fixed-wave-audit-summary.json).
+- 05/12 smoke production TabM FedTGP s42 chấm đủ 9.347.679 dòng nhưng xuất `client_proto`, đúng view chính thức của checkpoint.
+  Khi owner yêu cầu view `client`, lọc theo view ở plan chính thức trước khi phân ID và đối chiếu view trong notebook lẫn CM receipt.
+  Artifact `client_proto` giữ riêng, không tính vào coverage `client`.
+
 - 04/12 FLOP mixed. Engine grouped chạy mọi client của nhóm đủ số step của client lớn nhất, nên dòng executed gồm cả padding giữa client. Panel 200 mixed có 53–86 xe mỗi backbone: baseline pad 6,6–9,6× dòng thật, DT/NC pad 13–19,4× vì `compact` cắt theo liều rộng nhất nhóm (thật + synthetic). Kết quả cũ cho DT mixed ≈ 1,9× G0, ngược với backbone đơn (DT ≈ 0,92× G0). Đếm lại 1 client/nhóm (`group_rows=64` = batch): executed lệch useful 0,5% (làm tròn slot 8 dòng). So arm và phương pháp chỉ trên cùng packing. [Trace cũ](runs/compute-dtabl-kaggle-20261202/pulls/) · `scripts/compute/run_queue.py --mixed-g1`.
 
 - 04/12 eval client DAGSNet. Sweep tile phẳng (~124k cặp/s) nghĩa là nghẽn trong kernel, không ở launch. FP32 `torch.compile` gộp `cat` cửa sổ + elementwise, nhanh 1,8×, lệch 2,8e-7 dự đoán trên 150 triệu cặp. FP16 autocast lệch 0,13% dự đoán, loại. Matmul f32 của XLA trên TPU mặc định một lượt BF16: đặt `highest` trước mọi so sánh. [Runbook](docs/research/client-model-full-test.md#chi-phí-và-tối-ưu-gpu--04122026).

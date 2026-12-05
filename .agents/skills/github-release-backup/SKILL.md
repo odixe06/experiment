@@ -17,6 +17,9 @@ description: Move large checkpoint or DVC backups to GitHub Releases, benchmark 
   (`PATCH repos/<repo>/releases/assets/<id>`, no byte transfer), rewrite every manifest that cites the old name, upload a
   `<tag>-rename-map.csv`, and keep local manifest copies in step. Rename only after every running notebook or job that
   downloads that release by name has finished.
+- Verify split archives from structured manifest fields. Match `files[].parts[].name`, byte counts, and digests to live assets,
+  then check that the part sizes sum to `files[].bytes`. `files[].path` names the reconstructed local file. A filename regex
+  can flag it as missing even when every part is present.
 - Keep one release index that labels each asset official, parent (earlier session of the official chain), trial (run
   replaced by a rerun or outside the official tables) or duplicate. One official ref per cell. Label rather than move bytes.
   Delete an exact duplicate (same digest, or same file SHA-256 per manifest) after the kept copy is verified.

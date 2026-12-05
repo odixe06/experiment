@@ -6,6 +6,7 @@ description: Optimize inference and confusion-matrix evaluation for many federat
 # Federated evaluation speed
 
 Use the frozen checkpoint, dataset split and original prediction rule. Keep personalized full-test evaluation separate from evaluation on each client's own rows. Read the [VeReMi runbook](../../../docs/research/client-model-full-test.md) for this repository. For TPU runtime setup use [tpu-client-model-evaluation](../tpu-client-model-evaluation/SKILL.md).
+For CPU tile and thread sweeps, use [federated-cpu-evaluation](../federated-cpu-evaluation/SKILL.md).
 
 ## Shape and memory
 

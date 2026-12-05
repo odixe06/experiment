@@ -8,7 +8,7 @@ Mọi tài liệu của repo nằm dưới `docs/` (trừ hub `CONTEXT.md`, `LES
 | tài liệu | nội dung |
 |---|---|
 | [research/protocol.md](research/protocol.md) | cấu hình chung: client = xe, 50 round, 1 epoch, batch 64, AdamW cosine, cách chấm, 10 metric |
-| [research/client-model-full-test.md](research/client-model-full-test.md) | đánh giá riêng từng model client R50 trên toàn test, kiểm TPU/GPU |
+| [research/client-model-full-test.md](research/client-model-full-test.md) | đánh giá riêng từng model client R50 trên toàn test, kiểm TPU/GPU; kết quả chính thức gom ở [eval_client_view/](../eval_client_view/README.md) |
 | [research/methods.md](research/methods.md) | 14 phương pháp FL + centralized, bài gốc, view headline |
 | [research/aligned-fl-v2.md](research/aligned-fl-v2.md) | căn chỉnh protocol cho các backbone ngoài DAGSNet |
 | [research/compute.md](research/compute.md) | chi phí tính toán (FLOP) mọi kịch bản, cách đo |

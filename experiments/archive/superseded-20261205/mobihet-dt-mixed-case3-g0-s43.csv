@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+mixed-case3,g0,43,50,yellowbalm/wisteria-obelisk/1,0.8870432970580183,0.8896353571841451,0.8870432970580183,0.8822264531324557,0.8166051972204288,0.8870432970580183,0.8870432970580182,0.8366234995723483,0.8870432970580183,0.871989126383323,0.6808483323370613,0.3785148621687084

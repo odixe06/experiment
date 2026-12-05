@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+mixed-case3,g0,41,50,dinhan20t/oriole-flintlock/1,64,0,9467.653939734231,10579,20110.65393973423

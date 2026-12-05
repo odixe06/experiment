@@ -77,13 +77,16 @@ def main(argv):
     run = lambda: Session(owner).rpc("tools/call", {"name": tool, "arguments": args})
     if tool in WRITES:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "kaggle-training-notebook/scripts"))
-        sys.path.insert(0, str(Path.home() / ".claude/skills/kaggle-push/scripts"))
+        sys.path.insert(0, str(Path.home() / "project/experiment/.agents/skills/kaggle-push/scripts"))
         import kaggle_account
         from push_guard import push_slot
         kaggle_account.saved_api_token(owner)              # raises unless the server says the token is OWNER's
         if tool in KERNEL_WRITES:
             with push_slot(owner):
                 result = run()
+            import kernel_registry    # MCP writes bypass kernels_push: flag the owner until `backfill` adopts the kernel
+            kernel_registry.append(kind="mcp_write", account=owner.lower(), tool=tool,
+                                   error=bool(result.get("isError")))
         else:
             result = run()
     else:

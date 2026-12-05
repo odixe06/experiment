@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+apfed,43,client,50,0.926964,0.937112,0.926964,0.920394,0.903173,0.926964,0.926964,0.909371,0.926964,0.913878,audited,bert/runs/batch-s43/audit/flb-apfed-s43.json

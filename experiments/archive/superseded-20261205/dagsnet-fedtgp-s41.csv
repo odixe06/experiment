@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+fedtgp,41,client_proto,50,0.901977,0.892433,0.901977,0.894442,0.861185,0.901977,0.901977,0.871943,0.901977,0.894699,audited,runs/seeds/audit/fl2-fedtgp-s41.json

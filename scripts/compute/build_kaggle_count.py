@@ -37,6 +37,7 @@ def main():
     mode.add_argument("--ablation", action="store_true", help="run_queue.py --ablation jobs")
     mode.add_argument("--dt-ablation", action="store_true", help="run_queue.py --dt-ablation jobs")
     mode.add_argument("--mixed-g1", action="store_true", help="run_queue.py --mixed-g1 jobs (one client per step)")
+    ap.add_argument("--job-timeout", type=int, default=5400, help="seconds per run_queue job (COUNT_TIMEOUT)")
     ap.add_argument("--fold-counts", default=os.environ.get("V4_CACHE", "cache") + "/fold_counts.npy")
     a = ap.parse_args()
     if a.dt_ablation and not a.embed:
@@ -122,7 +123,7 @@ print(f"panel npy built in {{time.time() - t:.0f}}s")''',
              f'''jobs = {jobs!r}
 half = [jobs[0::2], jobs[1::2]]
 env = dict(os.environ, V4_NPY=str(npy), V4_CACHE=str(cache), PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2",
-           MOBIHET_RECOVERY_DIR=str(out / "recovery"))
+           MOBIHET_RECOVERY_DIR=str(out / "recovery"), COUNT_TIMEOUT="{a.job_timeout}")
 procs = [subprocess.Popen([sys.executable, "scripts/compute/run_queue.py", "--only", ",".join(h), "--out", str(out),
                           *{["--mixed-g1"] if a.mixed_g1 else ["--dt-ablation"] if a.dt_ablation else ["--ablation"] if a.ablation else []!r}], cwd=src,
                           env=dict(env, CUDA_VISIBLE_DEVICES=str(g)), stdout=open(out / f"worker{{g}}.log", "w"), stderr=subprocess.STDOUT)

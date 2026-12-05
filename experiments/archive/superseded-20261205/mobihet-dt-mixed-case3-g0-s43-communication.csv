@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+mixed-case3,g0,43,50,yellowbalm/wisteria-obelisk/1,64,0,9467.2869174621,10523,20054.2869174621

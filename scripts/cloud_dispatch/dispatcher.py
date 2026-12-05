@@ -50,7 +50,7 @@ def make_api(token):
 
 
 def guarded_push(owner, api, *args, **kwargs):
-    guard = Path.home() / ".agents/skills/kaggle-push/scripts/push_guard.py"
+    guard = Path.home() / "project/experiment/.agents/skills/kaggle-push/scripts/push_guard.py"
     return runpy.run_path(str(guard))["guarded_push"](owner, api, *args, **kwargs)
 
 

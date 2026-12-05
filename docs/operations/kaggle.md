@@ -39,7 +39,7 @@ Checkpoint chưa backup của chúng cũng mất. [Phủ checkpoint](checkpoint-
 
 - Mọi lệnh chạy theo account bằng `kaggle_as.py`, credential chỉ trong process:
   `conda run -n nckh python .claude/skills/kaggle-training-notebook/scripts/kaggle_as.py <user> -- kaggle kernels status <user>/<kernel>`.
-- Chỉ đọc quota khi chuẩn bị một lượt launch đã được giao. Lấy quota, reset và slot từ API ở thời điểm dispatch.
+- Chỉ đọc quota khi chuẩn bị một lượt launch đã được giao. Lấy quota, reset từ API ở thời điểm dispatch; slot từ kernel registry (`~/project/experiment/.agents/skills/kaggle-push/scripts/kernel_registry.py slots --refresh`).
 - Dataset source/checkpoint phải PRIVATE, upload lên **account chạy kernel**, verify đủ file/SHA trước khi push.
 - Notebook public (`notebooks/`) không chứa key; bản push (`private_push/`, git-ignored, 0600) mang key W&B inline theo quyền owner đã cấp
   (notebook `is_private: true`). Đăng nhập W&B và pin phiên bản: [skill wandb.md](../../.claude/skills/kaggle-training-notebook/references/wandb.md).

@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+v2x_htfl,41,client,50,0.907862,0.900744,0.907862,0.901017,0.872693,0.907862,0.907862,0.877806,0.907862,0.896127,audited,bert/runs/batch-s41/audit/flb-v2x-htfl-s41.json

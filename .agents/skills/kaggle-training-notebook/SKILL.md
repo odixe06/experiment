@@ -17,7 +17,8 @@ Choose an account by live quota and available GPU session slots, not a fixed def
 
 ## Shared kernel push limit
 
-When planning a launch wave, diagnosing QUEUED, or saving a kernel version, read [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md).
+When choosing an account, planning a launch wave, diagnosing QUEUED, or saving a kernel version, read [kaggle-push](../kaggle-push/SKILL.md).
+Its kernel registry (`kernel_registry.py slots|active|show`) is the inventory of what runs where across all projects on this host.
 Use the guarded local CLI or SDK entry point for every kernel write. The guard paces pushes (per account and
 across accounts) and the kaggle-push skill holds the intervals and the kernel-naming rule; other accounts' reads proceed during a wait.
 
@@ -70,7 +71,7 @@ projects). A long job started locally competes for RAM with everything else and 
   rows and re-queries only `failed`. `OK 0.00h` = real zero; `UNVERIFIED` = unknown, never 0 h or a free slot.
   Full roster ≈ 15 s. (`kaggle_account.py quota` removed 18/11.)
 - **Kernel status:** project `watch_kaggle_batch.query` retries `QUERY_ERROR` 3× (read-only). Still `QUERY_ERROR`
-  = UNKNOWN, not failed kernel, not empty slot. Check slots only for accounts you intend to push to.
+  = UNKNOWN, not failed kernel, not empty slot. Read slots from the kernel registry (`kernel_registry.py slots --owner ... --refresh`), only for accounts you intend to push to.
 - **Mutations** (push, dataset create/version, cancel): no automatic retry. On timeout check reply/exact version first.
 - Never log tokens or child stderr; record exception class only. Waiting → the batch collector (step 7), not model polling.
 
@@ -126,7 +127,7 @@ projects). A long job started locally competes for RAM with everything else and 
    (see [library-runtime.md](references/library-runtime.md) §1-§2): notebooks that carried only
    the JSON metadata came up with zero GPUs. Zero GPUs can be account-scoped -- re-run unchanged
    on another account before editing code, and never respond by removing the assert.
-   Read current quota with `kaggle_quota.py` (above), session slots separately. Inspect saved accounts with
+   Read current quota with `kaggle_quota.py` (above), session slots from the kaggle-push kernel registry. Inspect saved accounts with
    [kaggle_account.py](scripts/kaggle_account.py) `list`, `quota`, `health` and `plan`, none of
    which switch accounts. Size the whole training plan with `plan --gpu-hours`, not one session
    at a time, and read [multi-account.md](references/multi-account.md) before `ensure` or `use`.
@@ -136,7 +137,7 @@ projects). A long job started locally competes for RAM with everything else and 
    reserved time, including all planned simultaneous runs. After an authorized global switch, verify the new CLI identity with SDK introspection. An account with quota
    is not an account with GPUs -- zero-GPU allocation has been account-scoped here before, and
    only a run proves it. Script creation does not itself authorize launching runs.
-   Plan launch waves using [kaggle-push](~/.agents/skills/kaggle-push/SKILL.md), including the first-slot
+   Plan launch waves using [kaggle-push](../kaggle-push/SKILL.md), including the first-slot
    preference and queue diagnostics. Chain short sessions on the same owner using
    [multi-account.md](references/multi-account.md), "Scheduling short quotas". Carry the compile cache into resume sessions:
    `federated-training-speed` skill, "Session startup".
@@ -144,9 +145,11 @@ projects). A long job started locally competes for RAM with everything else and 
    script ready that pulls and audits each of its kernels, and start it detached the moment the
    batch is pushed: a background poll every **20 min** (`codex-long-jobs` cadence), exact refs
    from the push ledger, on COMPLETE/ERROR pull + the project auditor + record only audited
-   endpoints. **The collect includes the checkpoint** (owner 04/12/2026): the run's final state files
-   (`state*.pt`, `checkpoint-rNNN/state_rank*.pt`, config) are pulled in the same collect and sent to the
-   project's backup store; a metric-only collect is incomplete. Kaggle accounts can be lost at any time. It is read-only on Kaggle: it never pushes or continues a session.
+   endpoints. **Checkpoint pull is mandatory** (owner 04/12 + 05/12/2026): every kernel that ends COMPLETE or ERROR
+   has its final state files (`state*.pt`, `checkpoint-rNNN/state_rank*.pt`, config) pulled in the same
+   collect (pull exit 0, sizes and SHA-256 recorded) and handed to the project's backup store. A run counts as
+   *collected* only when that local checkpoint and its backup receipt exist; until then the collector keeps
+   retrying the pull and the handoff lists the run as open, whatever its metrics say. Kaggle accounts can be lost at any time. It is read-only on Kaggle: it never pushes or continues a session.
    A final endpoint needs no agent: the collector pulls, audits, records, and the agent does no
    model polling. A session that needs **continuation** (below target, pilot, early stop) or a
    FAILED audit becomes a hand-off event sent back to the working session, whose agent then

@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+bert,g0,42,50,yellowbalm/hyssop-dacha/1,64,0,8746.363653378252,9391,18201.363653378252

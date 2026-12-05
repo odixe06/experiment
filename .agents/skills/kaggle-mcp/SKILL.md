@@ -32,6 +32,7 @@ Every kernel write, whichever channel, obeys the kaggle-push skill:
 The native `mcp__kaggle__save_notebook` and `mcp__kaggle__create_notebook_session` are denied in
 `.claude/settings.json`, because a native call bypasses that lock. Run writes in env `nckh`, one owner at a time,
 under an explicit launch authorization, and append the push to the project's ledger like a CLI push.
+An MCP write marks its owner `NO_BACKFILL` in the kernel registry; run `kernel_registry.py backfill --owner <owner>` after it.
 
 ## Reads
 

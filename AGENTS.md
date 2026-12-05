@@ -90,12 +90,14 @@ Trước khi làm, gọi skill khớp với việc; nhiều việc khớp nhiề
 |---|---|
 | bắt đầu phiên / sau tóm tắt, collect + audit kết quả, khóa cổng, cập nhật results/bàn giao | `federated-experiment-workflow` |
 | sinh notebook, upload dataset nguồn/checkpoint, quota, push kernel, nối tiếp session, pull output | `kaggle-training-notebook` |
+| chọn account/slot, push kernel, xem kernel nào chạy ở đâu (kernel registry), nối phiên ≥15 phút, QUEUED lâu | `kaggle-push` |
 | Kaggle MCP (`mcp__kaggle__*`), đọc status/output/quota qua MCP theo account, đổi account MCP, push qua MCP | `kaggle-mcp` |
 | theo dõi run đang chạy, health, tiến độ W&B | `wandb-training-monitor` |
 | tối ưu tốc độ code train (workers, compile, host sync, benchmark), test tương đương | `federated-training-speed` |
+| probe hoặc tối ưu eval full-test 5k trên CPU, so CM CPU/GPU | `federated-cpu-evaluation` |
 | sắp xếp CONTEXT/docs/knowledge, quyết định đặt thông tin ở đâu | `context-hub` |
 | nắm toàn bộ context đầu phiên / sau compact, ghi bàn giao sống, snapshot mốc, dời tài liệu + kiểm link | `project-context` |
 | backup Git, restore, dọn ổ (bản đã xác minh trên Release thì xóa local, owner 04/12) | `repo-backup` |
 | chuyển backup lớn lên GitHub Releases, tối ưu tốc độ hoặc nối lại upload | [`github-release-backup`](.agents/skills/github-release-backup/SKILL.md) |
 
-- **Kaggle kernel push** — use the shared `kaggle-push` skill and its guarded local entry points for kernel writes.
+- **Kaggle kernel push** — use the project skill `kaggle-push` (`.agents/skills/kaggle-push`) and its guarded local entry points for kernel writes. Chọn account và xem kernel nào đang chạy ở đâu bằng kernel registry của skill đó (`kernel_registry.py slots|active|show`), không quét status hàng loạt.

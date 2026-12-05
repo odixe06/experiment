@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+mixed-case3,g0,41,50,dinhan20t/oriole-flintlock/1,0.8866022250015217,0.8902135282051382,0.8866022250015217,0.8820566246739197,0.8161475911919172,0.8866022250015217,0.8866022250015217,0.8367400678644209,0.8866022250015217,0.8717590209878189,0.6821930090564976,0.3797356694665831

@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+dagsnet,g0,43,50,dinhan20t/poppy-yurt/1,64,0,6867.454052030695,7036,13967.454052030695

@@ -1,5 +1,30 @@
 # Bài học vận hành MobiHet
 
+- 06/12 rerun DAGSNet APFed s42 (`dinhan25/willow-forge/1`) dựng lại từ notebook chính thức `fl2-apfed-r2` với pin `903ac42`.
+  Run train đủ R50, ghi CM nhưng SIGKILL khi ghi state R50 (RAM host, lỗi 30/10 đã sửa ở `bda3c07`). Kết quả: ERROR, không checkpoint.
+  Notebook chính thức tái dùng phải kiểm pin có các bản sửa vận hành (lưu state, resume) đã biết. Chạy lại với pin `36ac7ff`
+  (pin seed 41/43; APFed train/eval y hệt): `dinhan25/thimble-orchard/1`. Lịch sử `models/` bản cũ lên Release `…-willow-forge-r050`.
+- 05/12 17:30 kiểm slot GPU bằng `kernels status` cho ~850 ref ghép từ log (6 luồng × 40 account) → Kaggle trả 429 rồi **404 cho mọi
+  status**, kể cả kernel đang chạy và các collector nền. Không quét hàng loạt; dùng ledger exact ref đang mở của từng job và chỉ hỏi
+  status những ref đó. Khi status 404 hàng loạt, coi là `QUERY_ERROR`, dừng query và chờ hồi phục trước khi push (hồi sau ~25 phút).
+- 05/12 `cpu-slots.py`/`dt-account-slots.py` dựa vào `kernels list --mine`, có lúc thiếu kernel đang chạy
+  (`outlookcheck/bittern-colonnade/1` RUNNING mà listing báo 0 GPU). Ledger dự án ghi ref không kèm version, rải nhiều file.
+  Sửa: **kernel registry** của skill kaggle-push ghi mọi push qua guard (exact ref, accelerator, project); `slots --refresh`
+  chỉ hỏi ref đang mở, 1 lần/giây; account chưa `backfill` hiện `NO_BACKFILL`.
+
+- 05/12: inventory GPU cần tách CPU đã xác minh khỏi lượt batch GPU. Quota dương và một lần đọc slot chỉ tạo ứng viên. Lượt 17:13 mất xác nhận khi đọc lại, giữ plan chờ và không ghi receipt. Lượt hẹp 17:17 xác minh lại slot/count và input rồi ghi từng exact version.
+
+
+- 05/12 `release-states.py --history-only`: nếu tar nhỏ hơn một part, basename asset trùng file tar trong staging.
+  Upload đã xác minh nhưng bước cleanup xóa tar qua biến tạm rồi xóa lần nữa, gây `FileNotFoundError` trước receipt.
+  Dùng thẳng tar khi đường dẫn trùng và cleanup một lần. Retry đối chiếu asset live và phục hồi receipt, tránh upload lại.
+- 05/12 probe CPU 5k restore checkpoint và cache rồi lỗi `NameError: SCENARIO`. Builder GPU thay placeholder trước khi notebook CPU
+  chèn lại tên biến. `compile()` vẫn pass vì lỗi ở runtime. Chạy cell đã render tới lệnh subprocess bằng fixture trước push.
+  Listing `ERROR` có thể trả 0 file dù worker log còn traceback. Kéo log và kiểm cặp receipt/CM trước khi đánh dấu đã collect.
+  [Skill CPU eval](../../.agents/skills/federated-cpu-evaluation/SKILL.md).
+- 05/12 collector chạy lại DAGSNet 04/12 kiểm state bằng `kaggle kernels files` (chỉ trang đầu, ~50 CM chiếm hết) → ghi `NO_STATE` cho cả 3 run dù output có `state.pt`/`state_rank1.pt` R50, và bước backup lọc `LISTED_BANK` nên báo `STATE_BACKED_UP` mà không upload gì. Kiểm state bằng `pull_kernel_output.py --pattern` (đi hết các trang) và chỉ báo đã backup khi có receipt Release theo từng file. Timeout pull phải theo kích thước: state DAGSNet ~5 GB/shard, ~3 MB/s → `timeout 1800` cắt giữa chừng (`.part` nối được).
+- 05/12 count FLOP mixed case1 trên Kaggle: mỗi job `run_queue.py` có `timeout 5400` cứng; DT case1 một round ~3.900 s nên 4 arm DT case1 + NC case3 không xong và kernel chạm giới hạn 12 h. Job baseline vẫn ghi `status: done` trước khi bị cắt (đủ r1/r2). Ước giờ/job trước khi xếp nhiều job vào một GPU; timeout giờ là `COUNT_TIMEOUT` (`build_kaggle_count.py --job-timeout`).
+- 05/12 `auto-waves.py` `slugs(n)` cần n slug mà mỗi từ chỉ dùng một lần (24 từ) → treo im lặng khi > 24 account đủ quota (sau reset tuần). Giới hạn account mỗi wave.
 - 04/12 lặp lại lỗi 27/11: collector DT (`../mobihet/runs/gen-full/watch.py`) vẫn loại `state*.pt` vì skill dặn "giữ state trên Kaggle, pull khi cần". Khi 5 account chết, mất checkpoint của 14 ô baseline 5k và 8 ô DT dù metric đã PASS. **Owner 04/12: collect phải lấy cả checkpoint** (state cuối + config, bỏ lịch sử `models/` và compile cache), rồi backup ngay; chỉ xóa local khi có receipt Release. Đã sửa skill `kaggle-training-notebook` (bước 7, `pull-outputs.md`, `multi-account.md`) và `PATTERN` của `watch.py`.
 - 04/12: Kaggle `SaveKernel` trả **400 Bad Request** khi notebook ~3,3 MB (nhúng ~250 shard CM để nối). Không tạo kernel. Notebook nối chỉ mang danh sách shard thiếu (~0,24 MB). `kernels list --search <slug>` có thể trả dòng ẩn `[Private Notebook]` không có ref; chỉ coi slug đã tồn tại khi có đúng `owner/slug`.
 - 04/12: refresh token của chuchuotdaubep, dinhan20t, khunglongtrex, telannass, yellowbalm **DEAD** (`kaggle_account.py health`). Owner 04/12: bỏ hẳn 5 account này (mất quyền truy cập). Chạy `health` trước khi phân account cho wave.
@@ -85,6 +110,16 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   kiểm cloud bằng rclone độc lập với VFS cache. [Remote và bằng chứng (repo mobihet-features)](https://github.com/odixe06/mobihet-features/blob/main/docs/operations/backup.md).
 
 ## Kaggle, notebook và đường pipeline
+
+- 05/12 eval CPU production 5k. Bộ lọc cell init bỏ `assert torch.cuda.device_count` nhưng sót `assert all(torch.cuda.get_device_capability(...))`.
+  CPU worker lỗi trước restore. Chạy thật cell init với `CUDA_VISIBLE_DEVICES=''` cho từng builder, rồi audit một CM ở exact ref trên Kaggle trước wave.
+  Nếu đọc inventory/status trả 401 hoặc 404 trên tuyến mặc định, kiểm qua tuyến `www` có timeout bằng cùng account và exact ref đã biết.
+- 05/12 relay 5k. Kiểm lại session GPU sau cooldown cùng account. Inventory có thể thiếu một kernel đang chờ, nên tính cả session `QUEUED`
+  và gộp các ref đang hoạt động từ hai tuyến đọc khi cả hai trả kết quả. Khi Kaggle từ chối do hết slot, kiểm slug rồi lưu intent cũ.
+  Dispatcher tiếp tục kiểm các relay độc lập trong lúc chờ đối chiếu push chưa rõ.
+- 05/12 relay checkpoint eval qua GitHub Release có thể đứt giữa asset dù đã nhận HTTP 200. Khi streaming, tiếp tục bằng HTTP Range
+  từ byte cuối đã nhận, xác minh `206`/`Content-Range`, rồi kiểm SHA-256 toàn part và từng state trước eval. Kernel DAGSNet NB s42
+  `annhtnt/client-cpu-b60cfe75fa/1` lỗi ở restore, exact output không có CM. Chỉ retry phạm vi thiếu sau khi xác nhận artifact.
 
 - 14/11 Kaggle image có package top-level `tests` sẵn; thư mục `tests/` local không có `__init__.py` có thể bị che khi gọi
   `python -m tests.x`. Chạy file `python tests/x.py` với `PYTHONPATH` trỏ source root, hoặc biến local thành package rõ ràng.

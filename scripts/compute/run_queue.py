@@ -162,7 +162,7 @@ def run(name, repo, base, sets):
     argv = cmd(base, out, sets)
     t = time.time()
     with open(log, "w") as f:
-        p = subprocess.run(["timeout", "5400", PY, str(ROOT / "scripts/run_local_guarded.py"), PY,
+        p = subprocess.run(["timeout", os.environ.get("COUNT_TIMEOUT", "5400"), PY, str(ROOT / "scripts/run_local_guarded.py"), PY,
                             str(ROOT / "scripts/compute/total_compute.py"), "count", str(res), "--repo", str(repo),
                             "--panel", "200", "--", *argv], cwd=ROOT, stdout=f, stderr=subprocess.STDOUT)
     if p.returncode and "OutOfMemoryError" in log.read_text():

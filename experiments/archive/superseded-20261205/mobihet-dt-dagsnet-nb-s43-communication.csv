@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+dagsnet,nb,43,50,telannass/woad-chalet/1,98942.87535092645,241720.36159460977,6179.184166198765,6473,353315.421111735

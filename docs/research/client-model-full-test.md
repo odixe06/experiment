@@ -1,5 +1,7 @@
 # Đánh giá từng model client trên toàn bộ test 20%
 
+**Kết quả chính thức** gom theo kịch bản ở [eval_client_view/](../../eval_client_view/README.md); sinh lại bằng `python scripts/build_eval_client_view.py` sau mỗi lần ghép.
+
 Phạm vi chốt 03/12/2026. Báo cáo riêng cho các phương pháp có model theo client ở R50, gồm các hàng chính thức trong bảng baseline và MobiHet đã audit R50. CANPerFL có checkpoint cá nhân sau fine-tune epoch 10. Giai đoạn FL R50 của nó dùng model toàn cục, nên nằm ngoài danh sách. Phép đo hiện tại vẫn dùng [protocol gốc](protocol.md).
 
 Với mỗi run, giữ checkpoint R50, thứ tự 77 feature và ánh xạ 16 lớp. Chấm từng model client trên cùng 9.347.679 dòng test của 5.343 xe. Mỗi seed/view cần 49.944.648.897 cặp model–dòng. Dùng luật suy luận của hàng kết quả gốc. APFed, NILM, pFedES và PerFed-SKD dùng head client. TinyProto dùng prototype cục bộ. FedProto và FedTGP dùng prototype toàn cục với encoder từng client. V2X-HtFL giữ ETF hoặc prototype theo view đã chọn. TabM lấy trung bình xác suất ensemble trước argmax. [Bảng phương pháp](methods.md).

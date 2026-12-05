@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+dagsnet,nb,43,50,telannass/woad-chalet/1,0.9142737999454196,0.9129298913323313,0.9142737999454196,0.9081564423999502,0.9047781207793177,0.9142737999454196,0.9142737999454196,0.9075860313371598,0.9142737999454196,0.910256941946979,0.874377177843649,0.7692307692307692

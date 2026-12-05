@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+perfedskd,43,client,50,0.899231,0.889930,0.899231,0.892918,0.860464,0.899231,0.899231,0.871252,0.899231,0.892663,audited,runs/seeds/audit/fl2-perfedskd-s43.json

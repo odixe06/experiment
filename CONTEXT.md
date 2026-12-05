@@ -26,14 +26,12 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 04/12/2026 (+07)
+## Trạng thái — 05/12/2026 21:05 (+07), dừng phiên
 
-- Ma trận baseline 5k và centralized đủ metric; eval full-test từng client đang chạy trên Kaggle (ưu tiên ablation G0).
-- Chạy lại 14 ô baseline và 8 ô DT để lấy lại checkpoint mất theo account chết. Collect luôn lấy cả checkpoint.
-- Asset Release đổi sang tên `{5k|10k}-{backbone}-{phương pháp}-s{seed}-r{round}`; nhãn official/parent/trial ở
-  [index Release](runs/release-index-dec04/README.md). [Bàn giao và lệnh bật lại job](docs/operations/continue.md).
-- MobiHet DT là phương pháp hiện hành; L4/A1/A2/A4 ở [archive](docs/archive/mobihet-pre-dt/README.md).
-- FeatureBERT chạy từ `bert/`. [Checkpoint và backup](docs/operations/backup.md).
+- Baseline 5k đủ 315/315; đã thay số 4 ô (BERT APFed s41/s43, DAGSNet TinyProto s41, FedTGP s41), V2X s43 chờ receipt. 21 run train/nối đang collect.
+- Eval full-test từng model client chỉ ở 5k, 200 kernel CPU đang chạy. 10k: DT bổ sung 15/15 đã push (3 PASS); BERT 0/8 metric, 2 đã push.
+- **Chọn account/kiểm kernel bằng kernel registry** của skill kaggle-push (`kernel_registry.py slots|active|show`); không quét status hàng loạt.
+- [Bàn giao chung 5k + 10k](docs/operations/continue.md).
 
 ## Cần biết → mở
 
@@ -41,6 +39,7 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
 |---|---|
 | Đang chạy gì, bước tiếp, việc tay? | [continue](docs/operations/continue.md) |
 | Phương pháp hiện hành và ablation? | [MobiHet DT](docs/research/mobihet-dt.md) |
+| Eval từng model client trên toàn test (5k)? | [eval_client_view/](eval_client_view/README.md) (sinh bằng `python scripts/build_eval_client_view.py`) |
 | Kết quả baseline từng kịch bản? | [experiments/](experiments/README.md) (sinh bằng `python scripts/experiments_status.py`) |
 | Cấu hình chung, cách chấm | [protocol](docs/research/protocol.md), [methods](docs/research/methods.md) |
 | Code: DAGSNet + 4 backbone + mixed | `core/`, `methods/`, `scripts/run_fl.py`, `scripts/run_mixed_fl.py`, `scripts/run_central*.py` |

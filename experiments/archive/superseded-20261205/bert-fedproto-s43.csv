@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+fedproto,43,client_proto,50,0.896023,0.887155,0.896023,0.899740,0.887519,0.896023,0.896023,0.886923,0.896023,0.897592,audited,bert/runs/batch-s43/audit/flb-fedproto-s43.json
