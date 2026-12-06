@@ -15,7 +15,7 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
 - SSD còn ít: pull trước lên ORICO bằng `runs/rerun-dec05/prepull-orico.sh <ref>` (symlink `pulls/<slug>`); russet-pylon/slate-gannet đã dời ORICO.
 - Thay số: baseline `python runs/rerun-dec05/promote-verified-baselines.py` (thêm dòng) rồi `promote-plan-ref.py <sc> <method> <seed> <ref> "<nhãn>"`;
   ô DT/ablation: `python runs/rerun-dec05/promote-dt.py <exact ref>` (audit_gen, ledger mobihet `supersedes`, bảng DT + communication, plan eval).
-  Đã thay 06/12: DAGSNet V2X s43, BERT FedProto s43, DAGSNet TinyProto s42, DAGSNet PerFed-SKD s43, DT BERT G0 s42 (meadow-quill).
+  Đã thay 06/12 (đến 09:30): 14 baseline + 8 DT; chi tiết ở [archive](../../experiments/archive/superseded-20261205/README.md). DAGSNet APFed s42 giờ có checkpoint (`dinhan25/thimble-orchard/1`) nên vào bảng eval (296 ô).
 - 06/12 04:40 Git: ba repo đã commit + push (experiment `81718b1`, mobihet `eba245e`, 10k merge `35f5538`). Remote 10k có commit 03/12
   của dangvanhoang1711 (gói CM BERT): đã gộp; ô trùng khớp tuyệt đối. **BERT 10k còn thiếu đúng pFedES s42** (bảng 41/42);
   eval TinyProto s42 / V2X s43 đang chạy chỉ là kiểm chéo (publish bỏ qua vì ô không còn PENDING).

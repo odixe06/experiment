@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+apfed,42,client,50,0.927752,0.937669,0.927752,0.921673,0.903184,0.927752,0.927752,0.911900,0.927752,0.916856,audited,bert/runs/maintenance-20261116/dagsnet42/fl2-apfed-r2/fl2-apfed-r2
