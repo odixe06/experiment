@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+tinyproto,42,client_proto,50,0.893155,0.882828,0.893155,0.898019,0.884827,0.893155,0.893155,0.883464,0.893155,0.895222,audited,bert/runs/batch/audit/flb-tinyproto.json

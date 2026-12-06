@@ -233,5 +233,31 @@
   "backup": "DT_DRAFT_WORKER",
   "source": "/home/odixe/project/experiment/experiments/mobihet-dt-results.csv",
   "replaced_by": "ohkazu/willow-bend/1"
+ },
+ {
+  "scenario": "bert",
+  "seed": 41,
+  "view": "client_proto",
+  "method": "fedtgp",
+  "arm": "fedtgp",
+  "ref": "nguyetquedo/flb-fedtgp-s41-p2/1",
+  "backup": "VERIFIED",
+  "round": 50,
+  "bank_paths": [],
+  "source": "bert/runs/batch-s41/audit/flb-fedtgp-s41.json",
+  "replaced_by": "catbaochau/juniper-gristmill/1"
+ },
+ {
+  "scenario": "bert",
+  "seed": 42,
+  "view": "client_proto",
+  "method": "tinyproto",
+  "arm": "tinyproto",
+  "ref": "retired-account-redacted/flb-tinyproto-p3/1",
+  "backup": "VERIFIED",
+  "round": 50,
+  "bank_paths": [],
+  "source": "bert/runs/batch/audit/flb-tinyproto.json",
+  "replaced_by": "annhtnt/yarrow-millpond/1"
  }
 ]
