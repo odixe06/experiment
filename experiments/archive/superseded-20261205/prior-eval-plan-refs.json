@@ -285,5 +285,18 @@
   "bank_paths": [],
   "source": "bert/runs/batch-s43/audit/flb-perfedskd-s43.json",
   "replaced_by": "datle211206/sorrel-tidemill/1"
+ },
+ {
+  "scenario": "dagsnet",
+  "seed": 42,
+  "view": "client",
+  "method": "nilm",
+  "arm": "nilm",
+  "ref": null,
+  "backup": "VERIFIED",
+  "round": 50,
+  "bank_paths": [],
+  "source": "bert/runs/maintenance-20261116/dagsnet42/fl2-nilm-r2/fl2-nilm-r2",
+  "replaced_by": "gialut/osier-weighbridge/1"
  }
 ]

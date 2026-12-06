@@ -1,9 +1,21 @@
-# Bàn giao 5k + 10k — 06/12/2026 14:00 (+07), tắt máy
+# Bàn giao 5k + 10k — 06/12/2026 15:00 (+07), đã bật máy lại
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md).
 Lịch sử: [chi tiết trước khi tắt máy 06/12](../archive/continue-20261206-before-shutdown.md) · [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-handoff.md) (lệnh, refs, log trước đó) ·
 [trước khi chốt](../archive/continue-20261205-before-final-handoff.md) · [10k trước khi rút gọn](../../../experiment_10k_clients/docs/archive/continue-10k-20261205-before-cleanup.md).
+
+## Phiên 06/12 chiều (Claude, sau khi bật máy) — job nền đang chạy
+
+- Đã bật lại theo mục *Bật máy lại*: `finish-nilm-s42.sh` (đang upload rank1 part002 + `models.tar` song song), collector rerun 5k
+  (`collect.py`), driver 10k `remaining-dec05.py`, eval CPU (`client-production.py`/`-supplement.py`/`tabm-production.py --collect`,
+  `client-production-v3.py --loop` + keeper, `join-loop.sh`), FLOP mixed g1 `collect-only.sh`. Owner: phiên này (Claude).
+- **Owner 06/12: pull/push luôn đa luồng tối đa.** `runs/rerun-dec04/release-states.py` nay hash tuần tự rồi upload các part
+  song song (`--jobs`, mặc định 8, mỗi luồng ≤1,9 GB staging), xác minh digest qua API sau cùng; test mock PASS. Driver 10k
+  pull `-j 12` → `-j 64` (áp dụng khi driver khởi động lại; pull `shelduck-pergola` lúc 14:5x còn chạy `-j 12`).
+- **DAGSNet NILM s42 xong 15:1x:** R50 `RELEASE_STATES_VERIFIED` (5 file, receipt `runs/rerun-dec04/receipts/5k-dagsnet-nilm-s42-r050.json`),
+  event `R50_COLLECTED`, `.pt` local đã xóa, ô vào plan eval (`PLAN_REF`). Checkpoint 5k **422/423** (còn BERT pFedES s42).
+- `kernel_registry.py active --refresh` chết vì `TimeoutExpired` một account (`_query`); `active` (cache) đọc được.
 
 ## Trạng thái 06/12 14:00 (phiên Claude, trước khi tắt máy)
 
@@ -65,8 +77,7 @@ Lịch sử: [chi tiết trước khi tắt máy 06/12](../archive/continue-2026
 **06/12 ~14:10 owner dừng phiên: đã dừng mọi job nền.** Kernel Kaggle vẫn chạy: BERT pFedES s42 phiên 3 `buidinh0303/quillwort-sluice/1`,
 10k mixed1 s41 `sunny070306/savanna-moorland1/1`, BERT s43 `khanhmay0304/shelduck-pergola/1`, BERT s41 `minhtriethihi/bittern-quayside/1`,
 các kernel eval CPU v3. **Việc dở phải hoàn tất trước tiên:**
-- `bash runs/rerun-dec05/finish-nilm-s42.sh > runs/rerun-dec05/finish-nilm-s42.log 2>&1` — backup R50 DAGSNet NILM s42 (đã lên 5/8 phần,
-  rank1 dở), rồi event + xóa `.pt` local + plan eval. Số đã thay.
+- ~~`finish-nilm-s42.sh`~~ — xong 06/12 chiều (`FINISH_NILM_S42_DONE`).
 - Driver 10k (bước 2) sẽ tự push phiên nối mixed1 s43 từ R42 và collect các kernel trên.
 
 Tắt máy làm dừng mọi job nền; kernel Kaggle vẫn chạy. Mount ORICO tại /run/media/odixe/ORICO trước. Mọi script đọc lại state từ

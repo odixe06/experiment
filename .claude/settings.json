@@ -16,6 +16,12 @@
     "deny": [
       "mcp__kaggle__save_notebook",
       "mcp__kaggle__create_notebook_session"
+    ],
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git push)"
     ]
   }
 }

@@ -1,5 +1,8 @@
 # Bài học vận hành MobiHet
 
+- 06/12 backup Release: `release-states.py` upload từng part tuần tự (một `gh release upload` mỗi lần) — checkpoint 2×4 GB
+  và `models.tar` mất hàng chục phút. Hash tuần tự, upload part song song (`--jobs`), xác minh digest qua API một lần sau cùng.
+  `kernel_registry.py active --refresh` không bắt `TimeoutExpired` của `_query` → cả lệnh chết; đọc `active` (cache) rồi thử lại owner lỗi.
 - 06/12 phiên nối tái dùng notebook nối chính thức (`fl2-nilm-r2s2`) giữ preflight hardcode round cha (`== 36`, cha cũ);
   cha mới dừng R37 nên `gialut/nettle-boathouse/1` ERROR ở preflight (chưa train). Trước khi tái dùng template nối, grep số round
   cố định so với `rounds.jsonl` của cha thật. Bản sửa chỉ đổi 36→37: `notebooks/fl2-nilm-r2s2-r37`, push `gialut/osier-weighbridge/1`.
