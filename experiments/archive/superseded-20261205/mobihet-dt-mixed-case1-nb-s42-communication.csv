@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+mixed-case1,nb,42,50,chuchuotdaubep/cypress-starling/1,98942.87535092645,241720.36159460977,7908.006737787759,8366,356937.24368332396

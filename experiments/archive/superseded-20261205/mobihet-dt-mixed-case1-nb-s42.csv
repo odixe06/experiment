@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+mixed-case1,nb,42,50,chuchuotdaubep/cypress-starling/1,0.9154360135815532,0.9101283451991975,0.9154360135815532,0.9074542424040101,0.894790238150936,0.9154360135815532,0.9154360135815532,0.8993612468715428,0.9154360135815532,0.9085572228157539,0.8381302302704556,0.6874590849772877

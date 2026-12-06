@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+bert,nb,41,50,chuchuotdaubep/kingfisher-marble/1,98942.87535092645,241720.36159460977,8303.433277185102,8480,357446.6702227213

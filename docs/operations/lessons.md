@@ -1,5 +1,8 @@
 # Bài học vận hành MobiHet
 
+- 06/12 phiên nối tái dùng notebook nối chính thức (`fl2-nilm-r2s2`) giữ preflight hardcode round cha (`== 36`, cha cũ);
+  cha mới dừng R37 nên `gialut/nettle-boathouse/1` ERROR ở preflight (chưa train). Trước khi tái dùng template nối, grep số round
+  cố định so với `rounds.jsonl` của cha thật. Bản sửa chỉ đổi 36→37: `notebooks/fl2-nilm-r2s2-r37`, push `gialut/osier-weighbridge/1`.
 - 06/12 rerun DAGSNet APFed s42 (`dinhan25/willow-forge/1`) dựng lại từ notebook chính thức `fl2-apfed-r2` với pin `903ac42`.
   Run train đủ R50, ghi CM nhưng SIGKILL khi ghi state R50 (RAM host, lỗi 30/10 đã sửa ở `bda3c07`). Kết quả: ERROR, không checkpoint.
   Notebook chính thức tái dùng phải kiểm pin có các bản sửa vận hành (lưu state, resume) đã biết. Chạy lại với pin `36ac7ff`

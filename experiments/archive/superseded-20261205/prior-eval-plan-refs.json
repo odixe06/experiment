@@ -194,5 +194,44 @@
   "bank_paths": [],
   "source": "bert/runs/batch-s43/audit/flb-v2x-htfl-s43.json",
   "replaced_by": "annhannh331/tansy-wharfage/1"
+ },
+ {
+  "scenario": "mixed-case1",
+  "seed": 42,
+  "view": "client",
+  "arm": "nb",
+  "round": 50,
+  "bank_paths": [],
+  "method": "mobihet_dtabl",
+  "ref": "chuchuotdaubep/cypress-starling/1",
+  "backup": "DT_DRAFT_WORKER",
+  "source": "/home/odixe/project/experiment/experiments/mobihet-dt-results.csv",
+  "replaced_by": "gialut/ridge-clover/1"
+ },
+ {
+  "scenario": "mixed-case1",
+  "seed": 43,
+  "view": "client",
+  "arm": "nb",
+  "round": 50,
+  "bank_paths": [],
+  "method": "mobihet_dtabl",
+  "ref": "dinhan20t/pumice-gazelle/1",
+  "backup": "DT_DRAFT_WORKER",
+  "source": "/home/odixe/project/experiment/experiments/mobihet-dt-results.csv",
+  "replaced_by": "hango2011/larch-cove/1"
+ },
+ {
+  "scenario": "bert",
+  "seed": 41,
+  "view": "client",
+  "arm": "nb",
+  "round": 50,
+  "bank_paths": [],
+  "method": "mobihet_dtabl",
+  "ref": "chuchuotdaubep/kingfisher-marble/1",
+  "backup": "DT_DRAFT_WORKER",
+  "source": "/home/odixe/project/experiment/experiments/mobihet-dt-results.csv",
+  "replaced_by": "ohkazu/willow-bend/1"
  }
 ]

@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,bootstrap_up_B_per_vehicle,bootstrap_down_B_per_vehicle,up_B_per_vehicle,down_B_per_vehicle,total_B_per_vehicle
+mixed-case1,nb,43,50,dinhan20t/pumice-gazelle/1,98942.87535092645,241720.36159460977,7911.995882463036,8376,356951.2328279993

@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+bert,nb,41,50,chuchuotdaubep/kingfisher-marble/1,0.9263784090146869,0.9272563730765959,0.9263784090146869,0.9193020172852184,0.9103389944050349,0.9263784090146869,0.9263784090146869,0.9150753653920227,0.9263784090146869,0.919288634148065,0.8763174784187012,0.7663977720157495

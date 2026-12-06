@@ -17,5 +17,8 @@
 | DT mixed-case3 G0 s43 | `lcsinh/sable-orchard/1` | [Metric cũ](mobihet-dt-mixed-case3-g0-s43.csv) |
 | BERT V2X-HtFL s41 | `anduyvo06/quince-falconry/1` | [Metric cũ](bert-v2x_htfl-s41.csv) |
 | BERT V2X-HtFL s43 | `annhannh331/tansy-wharfage/1` | [Metric cũ](bert-v2x_htfl-s43.csv) |
+| DT mixed-case1 NB s42 | `gialut/ridge-clover/1` | [Metric cũ](mobihet-dt-mixed-case1-nb-s42.csv) |
+| DT mixed-case1 NB s43 | `hango2011/larch-cove/1` | [Metric cũ](mobihet-dt-mixed-case1-nb-s43.csv) |
+| DT BERT NB s41 | `ohkazu/willow-bend/1` | [Metric cũ](mobihet-dt-bert-nb-s41.csv) |
 
 [Ref cũ của kế hoạch eval](prior-eval-plan-refs.json). Khi thu được bản thay thế tiếp theo, lưu các dòng cũ và exact ref tại đây trước khi thay bảng chính. Giữ asset cũ trên Release để truy xuất lịch sử.

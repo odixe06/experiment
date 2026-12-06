@@ -1,0 +1,2 @@
+scenario,arm,seed,round,ref,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,client_f1_macro_mean,client_f1_macro_p10
+mixed-case1,nb,43,50,dinhan20t/pumice-gazelle/1,0.9152535083842738,0.9092283079309538,0.9152535083842738,0.90720624295554,0.894525581910474,0.9152535083842738,0.9152535083842738,0.8988418733501602,0.9152535083842738,0.9083564656393339,0.8371887473028042,0.6801208101828792
