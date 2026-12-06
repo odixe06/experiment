@@ -25,5 +25,6 @@
 | DAGSNet APFed s42 | `dinhan25/thimble-orchard/1` | [Metric cũ](dagsnet-apfed-s42.csv) |
 | BERT PerFed-SKD s43 | `datle211206/sorrel-tidemill/1` | [Metric cũ](bert-perfedskd-s43.csv) |
 | DAGSNet NILM s42 | `gialut/osier-weighbridge/1` | [Metric cũ](dagsnet-nilm-s42.csv) |
+| BERT pFedES s42 | `buidinh0303/quillwort-sluice/1` | [Metric cũ](bert-pfedes-s42.csv) |
 
 [Ref cũ của kế hoạch eval](prior-eval-plan-refs.json). Khi thu được bản thay thế tiếp theo, lưu các dòng cũ và exact ref tại đây trước khi thay bảng chính. Giữ asset cũ trên Release để truy xuất lịch sử.

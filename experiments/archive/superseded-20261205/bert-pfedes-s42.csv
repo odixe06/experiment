@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+pfedes,42,client,50,0.902278,0.884685,0.902278,0.895594,0.868569,0.902278,0.902278,0.872820,0.902278,0.895369,audited,bert/runs/batch/audit/flb-pfedes.json

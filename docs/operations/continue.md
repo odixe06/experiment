@@ -15,6 +15,11 @@ Lịch sử: [chi tiết trước khi tắt máy 06/12](../archive/continue-2026
   pull `-j 12` → `-j 64` (áp dụng khi driver khởi động lại; pull `shelduck-pergola` lúc 14:5x còn chạy `-j 12`).
 - **DAGSNet NILM s42 xong 15:1x:** R50 `RELEASE_STATES_VERIFIED` (5 file, receipt `runs/rerun-dec04/receipts/5k-dagsnet-nilm-s42-r050.json`),
   event `R50_COLLECTED`, `.pt` local đã xóa, ô vào plan eval (`PLAN_REF`). Checkpoint 5k **422/423** (còn BERT pFedES s42).
+- **BERT pFedES s42 (5k) R50 đã thay số:** `buidinh0303/quillwort-sluice/1` (Macro-F1 0,884685 → 0,884072), dòng cũ ở archive
+  superseded; receipt Release đã xác minh. **5k checkpoint 423/423 VERIFIED — hết rerun 5k.** BERT chưa có đường eval CPU nên không vào plan.
+- **10k DT PASS 12/15:** thêm BERT s41 relay `minhtriethihi/bittern-quayside/1` R50. Phiên nối mixed1 s43 đã push
+  `takids1909/gentian-moorland1/1` (RUNNING, từ R42; driver sửa slug trùng `causey-moorland1` với mixed1 s42). BERT s43
+  `khanhmay0304/shelduck-pergola/1` dừng R48 (state trên Release) → driver tự push nối vòng sau (≥15 phút). Còn chạy: mixed1 s41 `sunny070306/savanna-moorland1/1`.
 - `kernel_registry.py active --refresh` chết vì `TimeoutExpired` một account (`_query`); `active` (cache) đọc được.
 
 ## Trạng thái 06/12 14:00 (phiên Claude, trước khi tắt máy)
