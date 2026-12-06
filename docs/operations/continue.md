@@ -18,6 +18,11 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
     Còn chặn: **BERT 33 ô** (chưa có đường eval CPU, cần probe giá trước khi chạy) và NILM s42 (chưa có ref).
   - Job: 5 collector v2/tabm, `client-production-v3.py --loop` + keeper, `join-loop.sh` (30 phút ghép + sinh view, gồm `client_proto`).
     Vòng v3 tự khởi động lại sau lượt push đang chạy để nạp code mới. Kernel đầu tiên của layout mới (mixed baseline, `receipt`) cần soi kết quả.
+- **Owner 06/12 13:00: tạm dừng eval 5k client sau DAGSNet** — `ACTIVE_SCENARIOS` trong `client-production.py` chỉ còn mixed-case2,
+  tabm, dagsnet; hết job thì vòng v3 tự thoát (`CLIENT_CPU_V3_PLAN_EMPTY`). Kernel kịch bản khác đã push vẫn chạy hết và được collect.
+  DAGSNet NILM s42 vào plan khi rerun đạt R50 (chạy lại vòng v3). Mở lại kịch bản khác = owner quyết.
+- **Danh sách checkpoint:** [5k](checkpoint-inventory.csv) 423/423 VERIFIED, [10k](../../../experiment_10k_clients/docs/operations/checkpoint-inventory.csv)
+  328/333 (5 ô DT đang chạy); quy tắc ở [backup](backup.md#danh-sách-checkpoint-chính-thức--06122026-1330-07).
 - **Owner 06/12: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `chuchimnon`** (kernel đang chạy vẫn chạy, được collect).
   Danh sách `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối, vòng v3 bỏ qua. Mở lại = xóa dòng (owner quyết).
 - **5k rerun:** đã thay 23 ô (15 baseline + 8 DT); [archive](../../experiments/archive/superseded-20261205/README.md). Còn mở (RUNNING)
@@ -25,8 +30,8 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
   Event `R50_COLLECTED` → baseline: thêm dòng vào `promote-verified-baselines.py`, chạy `github-checkpoint-inventory-now.py`, promote,
   `promote-plan-ref.py`; DT: `promote-dt.py <ref>` (chạy lệnh riêng). `NEEDS_CONTINUATION` → build từ template `*-p2`/`*-r2s2` (kiểm round
   hardcode), `push.py`, `kernel_registry.py note`. Collector `runs/rerun-dec05/collect.py` (khởi động `start-collector.sh`).
-- **10k:** BERT 42/42 xong. DT (driver `remaining-dec05.py`): **PASS 9/15** — CNN-BiGRU s41/42/43, DAGSNet s41/42, mixed3 s41/42, BERT s42,
-  mixed1 s42 (`hunhtnduytn/causey-moorland1`). Còn: DAGSNet s43 `outlookcheck/plover-weir` (đã pull, chờ audit), mixed3 s43
+- **10k:** BERT 42/42 xong. DT (driver `remaining-dec05.py`): **PASS 10/15** — CNN-BiGRU s41/42/43, DAGSNet s41/42/43, mixed3 s41/42, BERT s42,
+  mixed1 s42 (`hunhtnduytn/causey-moorland1`). Còn: mixed3 s43
   `minhtrit06/betony-palazzo` (COMPLETE, chờ collect), mixed1 s41 `sunny070306/cress-savanna` + s43 `takids1909/gentian-causey` và BERT s43
   `khanhmay0304/shelduck-pergola` (RUNNING), **BERT s41** phiên 2 qua relay `heykewtiie/bittern-relayhouse/1` (QUEUED; relay dataset private
   `heykewtiie/dt10k-relay-bert-s41-r049`, script `runs/mobihet-dt-single-10k-20261202/relay-bert-s41.py`). Đủ 15 → `report-final.py --remaining`.

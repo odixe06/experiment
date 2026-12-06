@@ -1,5 +1,15 @@
 # Git / checkpoint backup
 
+## Danh sách checkpoint chính thức — 06/12/2026 13:30 (+07)
+
+[checkpoint-inventory.csv](checkpoint-inventory.csv): mỗi ô chính thức một dòng (kịch bản, phương pháp, seed, round, ref, Release,
+số file, byte, trạng thái backup, bằng chứng). Sinh lại: `python runs/rerun-dec05/github-checkpoint-inventory-now.py` rồi
+`python scripts/checkpoint_inventory.py` (ghi cả bản 10k). `VERIFIED` = mọi phần trong receipt của ô còn trên Release với đúng
+kích thước + SHA-256 (asset đổi tên 04/12 vẫn khớp theo byte); ô chỉ có bằng chứng audit 03/12 thì asset bằng chứng còn sống.
+
+- **5k: 423/423 VERIFIED** (315 baseline + 108 DT/ablation, gồm 23 ô thay bằng rerun có checkpoint 05/12).
+  BERT pFedES s42 và DAGSNet NILM s42 đang train lại; dòng hiện tại là ref cũ (đã backup), thay khi rerun đạt R50.
+
 ## GitHub Releases 5k — snapshot 29/11/2026
 
 - Owner chọn [GitHub Releases công khai của experiment](https://github.com/odixe06/experiment/releases)
