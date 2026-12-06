@@ -5,6 +5,22 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-handoff.md) (lệnh, refs, log trước đó) ·
 [trước khi chốt](../archive/continue-20261205-before-final-handoff.md) · [10k trước khi rút gọn](../../../experiment_10k_clients/docs/archive/continue-10k-20261205-before-cleanup.md).
 
+## Trạng thái 06/12 10:20 (phiên Claude, đọc trước mục 01:00)
+
+- **5k rerun:** đã thay 23 ô (15 baseline + 8 DT); [archive](../../experiments/archive/superseded-20261205/README.md). Còn mở
+  `buidinh0303/hollyhock-weir/1` (BERT pFedES s42 s2, từ R23, có thể cần s3) và `gialut/osier-weighbridge/1` (DAGSNet NILM s42 s2, R37→50).
+  Event `R50_COLLECTED` → baseline: thêm dòng vào `promote-verified-baselines.py`, chạy `github-checkpoint-inventory-now.py`, promote,
+  `promote-plan-ref.py`; DT: `promote-dt.py <ref>` (chạy lệnh riêng). `NEEDS_CONTINUATION` → build từ template `*-p2`/`*-r2s2` (kiểm round
+  hardcode), `push.py`, `kernel_registry.py note`. Collector `runs/rerun-dec05/collect.py` (khởi động `start-collector.sh`).
+- **Eval CPU 5k:** 111/296 (APFed s42 vào plan). Job: 5 collector v2/tabm, `client-production-v3.py --loop` + keeper, `join-loop.sh` (tự ghép).
+  167 kernel v2 CANCEL ở giới hạn 12 h: phần đã ghi được audit, ID thiếu planner giao lại (v3 shard nhỏ).
+- **10k:** BERT 42/42 xong. DT: driver `remaining-dec05.py`; PASS 8/15 + 12 cũ; mixed1 s42 nối `hunhtnduytn/causey-moorland1` QUEUED;
+  **BERT s41 dừng R49** → push chéo account (owner 06/12): relay dataset private `heykewtiie/dt10k-relay-bert-s41-r049` (state R49 từ
+  Release, SHA khớp) + phiên 2 `heykewtiie/bittern-relayhouse/1` (QUEUED 10:32), đã ghi vào `remaining-dec03-submissions.json` nên driver tự
+  collect. Script `runs/mobihet-dt-single-10k-20261202/relay-bert-s41.py` (stage/dataset/build). Driver khởi động lại sau upload causey-moorland1.
+- **Backup:** checkpoint 5k + 10k (kể cả lịch sử `models/` DT cũ, smoke R2) đều trên Release, local đã xóa; sim-gen mobihet đã xóa sau xác minh.
+  Git: experiment `32ffcd6`, 10k `644a349`, mobihet `eba245e` (đã push; commit không trailer).
+
 ## Cập nhật 06/12 01:00 (sau reboot, phiên Claude)
 
 - Đã chạy lại mọi job ở mục "Bật máy lại" (APFed R042 xong trước). Copper Fenwick có receipt → **đã thay số DAGSNet V2X s43**
