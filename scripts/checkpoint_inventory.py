@@ -119,10 +119,22 @@ def five():
         if rc.get("audit", {}).get("round") == 50:
             banks.setdefault(rc["ref"], {"files": []})["files"] += rc["files"]
     mob = {rc["ref"]: rc for rc in map(load, (ROOT.parent / "mobihet/runs/gen-full/release-receipts").glob("*.json")) if "ref" in rc}
+    # 05/12 reruns not yet at R50: the old run never backed up client banks (only global models/r0xx.pt in DVC), so
+    # the cell has no full checkpoint until the rerun is collected (runs/rerun-dec05/ledger.jsonl + events.jsonl).
+    W = ROOT / "runs/rerun-dec05"
+    done = {json.loads(x)["cell"] for x in (W / "events.jsonl").read_text().splitlines()
+            if x.strip() and json.loads(x)["kind"] == "R50_COLLECTED"}
+    pending = {}
+    for x in (W / "ledger.jsonl").read_text().splitlines():
+        j = json.loads(x)
+        if j["cell"] not in done and j.get("kind") == "baseline":
+            pending[cell_key(j["cell"] + "-r050")[:3]] = j["ref"]
     out = []
     for (sc, method, seed), r in sorted(rows.items()):
         ref = r["ref"]
-        if not ref and not r["evidence"]:
+        if (sc, method, seed) in pending:
+            res, ev = ("RERUN_IN_PROGRESS", "", "", ""), f"old run: global models only; rerun {pending[(sc, method, seed)]}"
+        elif not ref and not r["evidence"]:
             res, ev = ("NO_CHECKPOINT_YET", "", "", ""), "rerun in progress"
         elif ref in rerun:
             res, ev = check_receipt("5k", rerun[ref]), f"runs/rerun-dec04/receipts/{rerun[ref]['name']}.json"

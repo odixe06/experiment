@@ -21,7 +21,7 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
 - **Owner 06/12 13:00: tạm dừng eval 5k client sau DAGSNet** — `ACTIVE_SCENARIOS` trong `client-production.py` chỉ còn mixed-case2,
   tabm, dagsnet; hết job thì vòng v3 tự thoát (`CLIENT_CPU_V3_PLAN_EMPTY`). Kernel kịch bản khác đã push vẫn chạy hết và được collect.
   DAGSNet NILM s42 vào plan khi rerun đạt R50 (chạy lại vòng v3). Mở lại kịch bản khác = owner quyết.
-- **Danh sách checkpoint:** [5k](checkpoint-inventory.csv) 423/423 VERIFIED, [10k](../../../experiment_10k_clients/docs/operations/checkpoint-inventory.csv)
+- **Danh sách checkpoint:** [5k](checkpoint-inventory.csv) 421/423 VERIFIED (2 ô đang chạy lại), [10k](../../../experiment_10k_clients/docs/operations/checkpoint-inventory.csv)
   328/333 (5 ô DT đang chạy); quy tắc ở [backup](backup.md#danh-sách-checkpoint-chính-thức--06122026-1330-07).
 - **Owner 06/12: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `chuchimnon`** (kernel đang chạy vẫn chạy, được collect).
   Danh sách `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối, vòng v3 bỏ qua. Mở lại = xóa dòng (owner quyết).

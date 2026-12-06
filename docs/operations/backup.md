@@ -7,8 +7,9 @@ số file, byte, trạng thái backup, bằng chứng). Sinh lại: `python runs
 `python scripts/checkpoint_inventory.py` (ghi cả bản 10k). `VERIFIED` = mọi phần trong receipt của ô còn trên Release với đúng
 kích thước + SHA-256 (asset đổi tên 04/12 vẫn khớp theo byte); ô chỉ có bằng chứng audit 03/12 thì asset bằng chứng còn sống.
 
-- **5k: 423/423 VERIFIED** (315 baseline + 108 DT/ablation, gồm 23 ô thay bằng rerun có checkpoint 05/12).
-  BERT pFedES s42 và DAGSNet NILM s42 đang train lại; dòng hiện tại là ref cũ (đã backup), thay khi rerun đạt R50.
+- **5k: 421/423 VERIFIED** (315 baseline + 108 DT/ablation, gồm 23 ô thay bằng rerun có checkpoint 05/12).
+  2 ô `RERUN_IN_PROGRESS`: BERT pFedES s42, DAGSNet NILM s42 — run cũ chỉ còn model toàn cục `models/r0xx.pt` trong DVC, chưa
+  từng lưu bank client (`state.pt`/`state_rank1.pt`), nên phải chạy lại (owner 05/12: số chính thức = run có checkpoint).
 
 ## GitHub Releases 5k — snapshot 29/11/2026
 

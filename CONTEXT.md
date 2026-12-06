@@ -33,7 +33,7 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
   mixed-case2 + tabm trước, rồi seed 42, rồi xong gọn từng kịch bản. BERT chưa có đường eval CPU.
 - 10k: BERT 42/42 xong; DT bổ sung PASS 10/15, 5 ô đang chạy/collect.
 - Eval 5k client tạm dừng sau DAGSNet (owner 06/12 13:00): chỉ còn mixed-case2, tabm, dagsnet.
-- Checkpoint chính thức: 5k 423/423, 10k 328/333 đã xác minh trên Release ([danh sách](docs/operations/checkpoint-inventory.csv)).
+- Checkpoint chính thức: 5k 421/423 (2 ô đang chạy lại), 10k 328/333 đã xác minh trên Release ([danh sách](docs/operations/checkpoint-inventory.csv)).
 - **Chọn account/kiểm kernel bằng kernel registry** của skill kaggle-push (`kernel_registry.py slots|active|show`); không quét status hàng loạt.
   Account owner tạm dừng push: `~/.kaggle/kernel-push-locks/paused-accounts.txt`.
 - [Bàn giao chung 5k + 10k](docs/operations/continue.md).
