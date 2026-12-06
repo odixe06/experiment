@@ -7,6 +7,12 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
 
 ## Trạng thái 06/12 10:20 (phiên Claude, đọc trước mục 01:00)
 
+- **Owner 06/12 12:00 — phạm vi eval 5k mới:** chấm mọi phương pháp có model riêng từng client (view `client` + `client_proto`),
+  cả 3 seed, bỏ NC. Thứ tự `audit_plan()` (`runs/client-full-eval-dec05-cpu/client-production.py`): mixed-case2 + tabm → seed 42 các
+  kịch bản còn lại → seed 41/43, trong mỗi tầng kịch bản ít việc nhất trước. Builder baseline (`runs/client-full-eval-dec03/build-kaggle-gpu.py`)
+  nay nhận mixed (state_rank0/1 + `config.json` lấy md5 từ DVC `.dir`). `join-complete.py` ghép cả `client_proto`.
+  **Còn chặn (cần builder mới):** BERT baseline/DT (chưa có CAP/builder), DAGSNet baseline (ref live ≠ plan đóng băng), các ô DT đã thay
+  bằng rerun 05/12 (checkpoint ở receipt `runs/rerun-dec04/receipts`, không ở release mobihet).
 - **Owner 06/12 11:20: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `chuchimnon`** (06/12 thay `minhgia2026`) (kernel đang chạy vẫn chạy và
   được collect). Danh sách ở `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối push các account này, vòng
   eval v3 bỏ qua chúng khi chọn slot. Mở lại = xóa dòng trong file đó (owner quyết định).

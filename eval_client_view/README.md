@@ -2,7 +2,7 @@
 
 Mỗi model client R50 chấm trên toàn bộ test 9.347.679 dòng của 5.343 xe; chỉ các ô có model theo client.
 Đã ghép **112/296** ô. Phạm vi và cách chấm: [client-model-full-test](../docs/research/client-model-full-test.md). Sinh lại sau mỗi kết quả ghép mới: `python scripts/build_eval_client_view.py` (`--check` liệt kê ô thiếu). File `.npz` (CM từng model) là hardlink tới bản trong `runs/`, không đưa vào Git.
-Phạm vi owner 05/12: đợt eval tiếp theo chỉ view `client`, chỉ ID còn thiếu, nhóm nặng chỉ seed 42, bỏ NC; ô ngoài phạm vi đó vẫn liệt kê để thấy độ phủ, không phải việc còn nợ.
+Phạm vi owner 06/12: mọi phương pháp có model riêng từng client (view `client` và `client_proto`), cả ba seed, bỏ NC. Thứ tự: mixed-case2 và tabm trước, rồi seed 42 các kịch bản còn lại, rồi xong gọn từng kịch bản (ít việc nhất trước).
 
 | Kịch bản | Đã ghép |
 |---|---|
