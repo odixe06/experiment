@@ -124,15 +124,21 @@ def five():
     W = ROOT / "runs/rerun-dec05"
     done = {json.loads(x)["cell"] for x in (W / "events.jsonl").read_text().splitlines()
             if x.strip() and json.loads(x)["kind"] == "R50_COLLECTED"}
+    backup_failed = {json.loads(x)["ref"] for x in (W / "events.jsonl").read_text().splitlines()
+                     if x.strip() and json.loads(x).get("why") == "release backup" and json.loads(x).get("round") == 50}
     pending = {}
     for x in (W / "ledger.jsonl").read_text().splitlines():
         j = json.loads(x)
         if j["cell"] not in done and j.get("kind") == "baseline":
-            pending[cell_key(j["cell"] + "-r050")[:3]] = j["ref"]
+            key = cell_key(j["cell"] + "-r050")[:3]
+            if pending.get(key) not in backup_failed:   # latest session of the chain, unless an earlier one reached R50
+                pending[key] = j["ref"]
     out = []
     for (sc, method, seed), r in sorted(rows.items()):
         ref = r["ref"]
-        if (sc, method, seed) in pending:
+        if (sc, method, seed) in pending and pending[(sc, method, seed)] in backup_failed:
+            res, ev = ("BACKUP_PENDING", "", "", ""), f"rerun {pending[(sc, method, seed)]} at R50, numbers promoted; Release backup unfinished"
+        elif (sc, method, seed) in pending:
             res, ev = ("RERUN_IN_PROGRESS", "", "", ""), f"old run: global models only; rerun {pending[(sc, method, seed)]}"
         elif not ref and not r["evidence"]:
             res, ev = ("NO_CHECKPOINT_YET", "", "", ""), "rerun in progress"

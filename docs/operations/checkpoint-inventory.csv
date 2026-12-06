@@ -156,7 +156,7 @@ project,scenario,method,seed,round,ref,release,files,bytes,backup,evidence
 5k,dagsnet,nc,42,50,dinhan25/zinnia-forge/1,mobihet-dt-5k-20261202,2,8679429740,VERIFIED,mobihet/runs/gen-full/release-receipts
 5k,dagsnet,nc,43,50,emtrangtri/sorrel-belfry/1,mobihet-dt-5k-20261202,2,8679429740,VERIFIED,mobihet/runs/gen-full/release-receipts
 5k,dagsnet,nilm,41,50,odixe0502/fl2-nilm-s41-p2/2,checkpoints-5k-official-client-banks-20261203,2,8523613252,VERIFIED,runs/client-full-eval-dec03/receipts
-5k,dagsnet,nilm,42,50,DVC:runs/pulls/fl2-nilm-r2.dvc,,,,RERUN_IN_PROGRESS,old run: global models only; rerun gialut/osier-weighbridge/1
+5k,dagsnet,nilm,42,50,DVC:runs/pulls/fl2-nilm-r2.dvc,,,,BACKUP_PENDING,"rerun gialut/osier-weighbridge/1 at R50, numbers promoted; Release backup unfinished"
 5k,dagsnet,nilm,43,50,nguyenminhtran060113/fl2-nilm-s43-p2/2,checkpoints-5k-official-client-banks-20261203,2,8523613252,VERIFIED,runs/client-full-eval-dec03/receipts
 5k,dagsnet,perfedskd,41,50,annhtnt/fl2-perfedskd-s41/1,checkpoints-5k-official-client-banks-20261203,2,8523635204,VERIFIED,runs/client-full-eval-dec03/receipts
 5k,dagsnet,perfedskd,42,50,DVC:runs/pulls/fl2-perfedskd-r2.dvc,dvc-backup-20261129,,,VERIFIED,dvc-backup-20261129

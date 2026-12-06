@@ -8,7 +8,7 @@ số file, byte, trạng thái backup, bằng chứng). Sinh lại: `python runs
 kích thước + SHA-256 (asset đổi tên 04/12 vẫn khớp theo byte); ô chỉ có bằng chứng audit 03/12 thì asset bằng chứng còn sống.
 
 - **5k: 421/423 VERIFIED** (315 baseline + 108 DT/ablation, gồm 23 ô thay bằng rerun có checkpoint 05/12).
-  2 ô `RERUN_IN_PROGRESS`: BERT pFedES s42, DAGSNet NILM s42 — run cũ chỉ còn model toàn cục `models/r0xx.pt` trong DVC, chưa
+  BERT pFedES s42 `RERUN_IN_PROGRESS`, DAGSNet NILM s42 `BACKUP_PENDING` (rerun R50 đã thay số, backup dở) — run cũ chỉ còn model toàn cục `models/r0xx.pt` trong DVC, chưa
   từng lưu bank client (`state.pt`/`state_rank1.pt`), nên phải chạy lại (owner 05/12: số chính thức = run có checkpoint).
 
 - **Checkpoint trung gian** (cuối mỗi phiên dùng để nối, cha của chuỗi DT, lịch sử `models/` theo round):

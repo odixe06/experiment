@@ -26,14 +26,14 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 06/12/2026 12:00 (+07)
+## Trạng thái — 06/12/2026 14:10 (+07), tắt máy (job nền đã dừng, xem mục Bật máy lại của bàn giao)
 
-- Baseline 5k đủ 315/315; 23 ô đã thay bằng bản chạy có checkpoint (rerun 05/12). Còn train lại: BERT pFedES s42, DAGSNet NILM s42.
+- Baseline 5k đủ 315/315; 24 ô đã thay bằng bản chạy có checkpoint (rerun 05/12, gồm DAGSNet NILM s42). Còn train lại: BERT pFedES s42 (phiên 3).
 - Eval full-test từng model client (5k, CPU): 112/296 ô; phạm vi owner 06/12 = view `client` + `client_proto`, cả 3 seed, bỏ NC;
   mixed-case2 + tabm trước, rồi seed 42, rồi xong gọn từng kịch bản. BERT chưa có đường eval CPU.
 - 10k: BERT 42/42 xong; DT bổ sung PASS 11/15, 4 ô đang chạy.
 - Eval 5k client tạm dừng sau DAGSNet (owner 06/12 13:00): chỉ còn mixed-case2, tabm, dagsnet.
-- Checkpoint chính thức: 5k 421/423 (2 ô đang chạy lại), 10k 329/333 đã xác minh trên Release ([danh sách](docs/operations/checkpoint-inventory.csv)).
+- Checkpoint chính thức: 5k 421/423 (pFedES s42 đang chạy lại, NILM s42 backup dở), 10k 329/333 đã xác minh trên Release ([danh sách](docs/operations/checkpoint-inventory.csv)).
 - **Chọn account/kiểm kernel bằng kernel registry** của skill kaggle-push (`kernel_registry.py slots|active|show`); không quét status hàng loạt.
   Account owner tạm dừng push: `~/.kaggle/kernel-push-locks/paused-accounts.txt`.
 - [Bàn giao chung 5k + 10k](docs/operations/continue.md).

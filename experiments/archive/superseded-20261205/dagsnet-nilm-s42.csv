@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+nilm,42,client,50,0.915583,0.929072,0.915583,0.914630,0.871662,0.915583,0.915583,0.884596,0.915583,0.902018,audited,bert/runs/maintenance-20261116/dagsnet42/fl2-nilm-r2/fl2-nilm-r2
