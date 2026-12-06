@@ -106,11 +106,34 @@ Sinh bằng `scripts/release_index.py`: tách tên asset `<scale>-<kịch bản>
 - `results-10k-final`: bảng mixed/MobiHet/compute g1 (hiện chỉ có đơn model).
 - Trace đếm compute g1 (`*.count.json`) cả 2 repo.
 
-## 5. Thứ tự thực hiện và kiểm tra
+## 5. Hồ sơ mỗi run — đầy đủ, cùng một mẫu (owner 06/12: chứng minh liêm chính khoa học)
+
+Mỗi ô chính thức (kịch bản × phương pháp × seed) có một bản ghi cùng cấu trúc, ở cả 5k và 10k, kể cả ablation và mixed:
+
+```
+results/<kịch bản>/runs/<phương pháp>-s<seed>/
+  RUN.json          ref Kaggle chính xác của từng phiên (chuỗi parent → con), account, thời gian push/chạy,
+                    sha256 notebook + source manifest, config/HP, dataset + fingerprint dữ liệu, seed, round bắt đầu/kết thúc
+  rounds.jsonl      lịch sử 50 round (ghép các phiên; mỗi dòng ghi phiên nguồn)
+  metrics-r50.json  10 metric R50 theo view, đúng số trong results.csv
+  audit.json        kết quả audit (round liên tục, resume khớp parent, BN/weights, payload, kiểm F1 lại từ confusion)
+  checkpoints.json  mọi checkpoint: R50 + checkpoint giữa phiên (session end), mỗi file: release, asset, size, sha256, trạng thái VERIFIED
+  log/              log kernel đã che credential (từng phiên)
+```
+
+- Sinh bằng một script duy nhất từ nguồn đã audit: receipts, `checkpoint-inventory.csv`, `checkpoint-intermediate.csv`, pull Kaggle,
+  `experiments/*` và DVC. Một ô thiếu trường nào thì script báo **MISSING** và không tự điền.
+- Checkpoint giữa phiên: ô nào có phiên nối tiếp thì checkpoint session-end của mỗi phiên phải có trên Release.
+  Hiện có 31 bản ở 5k và 24 bản ở 10k; 1 bản 10k bị LOST: `teasel-causeway`, account mất trước khi pull, chuỗi đã chạy lại.
+  Bản nào chưa lên Release thì upload. Bản không lấy lại được thì ghi rõ lý do trong `checkpoints.json`.
+- Script kiểm toàn bộ: mỗi ô có đủ 6 mục; `metrics-r50.json` khớp `results.csv`; sha256 trong `checkpoints.json` khớp asset live trên Release.
+
+## 6. Thứ tự thực hiện và kiểm tra
 
 1. Ngay: chỉ mục release + đổi tiêu đề/notes/pre-release.
 2. Khi collector xong và số g1 đã vào bảng: `git mv` theo bảng 2–3. Sửa đường dẫn trong script (`grep` các đường dẫn cũ);
    link tài liệu dùng `docs_links.py move`.
 3. Đổi nhãn DT → MobiHet trong bảng và tài liệu. Asset release giữ tên cũ; chỉ mục ghi tên mới.
 4. Kiểm tra: `pytest tests`, `python scripts/experiments_status.py --check`, `docs_links.py check`, chạy lại report để số không đổi.
-5. Viết lại `README.md` (ngắn) + `INDEX.md`; cập nhật CONTEXT/handoff; commit + push từng repo.
+5. Sinh hồ sơ run (mục 5) cho mọi ô; upload checkpoint giữa phiên còn thiếu; kiểm đủ 6 mục.
+6. Viết lại `README.md` (ngắn) + `INDEX.md`; cập nhật CONTEXT/handoff; commit + push từng repo.
