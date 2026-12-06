@@ -25,6 +25,12 @@ Kernel đang chạy (collector):
 - 10k BERT s43 DT: owner hủy `khanhmay0304/pergola-moorland1/1`; relay `tamnp2807/shelduck-quayside/1` RUNNING (dataset
   `tamnp2807/dt10k-relay-bert-s43-r048`, script `relay-bert-s43.py`), đã vào ledger + `SUPERSEDED` của driver.
 
+**Tổ chức lại repo + Release (owner 06/12, kế hoạch `docs/operations/reorg-plan.md`):** đã xong chỉ mục asset
+(`docs/operations/releases.csv` ở cả 2 repo, `scripts/release_index.py`) + đổi tiêu đề/nhãn mọi Release
+(`scripts/release_relabel.py --apply`, tag giữ nguyên). **Chưa làm:** chuyển thư mục (đợi collector xong), đổi nhãn DT → MobiHet
+trong bảng, README + INDEX mới, release `results-5k-final`/`results-10k-final`. Hỏi owner: 4 release trống
+`kaggle-10k-recovery-20261202-013…016` (0 asset) — xóa hay giữ.
+
 **10k QUEUED (17:31, owner chọn chờ, không hủy/push lại):** `datninhz/…case3-v2x-htfl-s42-g1a4-flops/1` (push 15:49),
 `nlphk252/dt10k-g1count-a/1`, `hiulhuy/dt10k-g1count-c/1` (16:17–16:19), `tamnp2807/single10k-count-cnn-bigru-attention-g1a/1`,
 `minhtran0601/single10k-count-small-g1/1` (16:38–16:40). Collector nền tự kéo khi chạy xong.
