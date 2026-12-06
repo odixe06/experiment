@@ -26,11 +26,14 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet DT](docs/researc
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 05/12/2026 21:05 (+07), dừng phiên
+## Trạng thái — 06/12/2026 12:00 (+07)
 
-- Baseline 5k đủ 315/315; đã thay số 4 ô (BERT APFed s41/s43, DAGSNet TinyProto s41, FedTGP s41), V2X s43 chờ receipt. 21 run train/nối đang collect.
-- Eval full-test từng model client chỉ ở 5k, 200 kernel CPU đang chạy. 10k: DT bổ sung 15/15 đã push (3 PASS); BERT 0/8 metric, 2 đã push.
+- Baseline 5k đủ 315/315; 23 ô đã thay bằng bản chạy có checkpoint (rerun 05/12). Còn train lại: BERT pFedES s42, DAGSNet NILM s42.
+- Eval full-test từng model client (5k, CPU): 112/296 ô; phạm vi owner 06/12 = view `client` + `client_proto`, cả 3 seed, bỏ NC;
+  mixed-case2 + tabm trước, rồi seed 42, rồi xong gọn từng kịch bản. BERT chưa có đường eval CPU.
+- 10k: BERT 42/42 xong; DT bổ sung PASS 9/15, 6 ô đang chạy/collect.
 - **Chọn account/kiểm kernel bằng kernel registry** của skill kaggle-push (`kernel_registry.py slots|active|show`); không quét status hàng loạt.
+  Account owner tạm dừng push: `~/.kaggle/kernel-push-locks/paused-accounts.txt`.
 - [Bàn giao chung 5k + 10k](docs/operations/continue.md).
 
 ## Cần biết → mở

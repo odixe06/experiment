@@ -1,34 +1,37 @@
-# Bàn giao 5k + 10k — 05/12/2026 21:05 (+07), dừng phiên để tắt máy
+# Bàn giao 5k + 10k — cập nhật 06/12/2026 12:00 (+07); mục cũ hơn bên dưới giữ làm lịch sử
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md).
 Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-handoff.md) (lệnh, refs, log trước đó) ·
 [trước khi chốt](../archive/continue-20261205-before-final-handoff.md) · [10k trước khi rút gọn](../../../experiment_10k_clients/docs/archive/continue-10k-20261205-before-cleanup.md).
 
-## Trạng thái 06/12 10:20 (phiên Claude, đọc trước mục 01:00)
+## Trạng thái 06/12 12:00 (phiên Claude, đọc trước mục 01:00)
 
-- **Owner 06/12 12:00 — phạm vi eval 5k mới:** chấm mọi phương pháp có model riêng từng client (view `client` + `client_proto`),
-  cả 3 seed, bỏ NC. Thứ tự `audit_plan()` (`runs/client-full-eval-dec05-cpu/client-production.py`): mixed-case2 + tabm → seed 42 các
-  kịch bản còn lại → seed 41/43, trong mỗi tầng kịch bản ít việc nhất trước. Builder baseline (`runs/client-full-eval-dec03/build-kaggle-gpu.py`)
-  nay nhận mixed (state_rank0/1 + `config.json` lấy md5 từ DVC `.dir`). `join-complete.py` ghép cả `client_proto`.
-  **Còn chặn (cần builder mới):** BERT baseline/DT (chưa có CAP/builder), DAGSNet baseline (ref live ≠ plan đóng băng), các ô DT đã thay
-  bằng rerun 05/12 (checkpoint ở receipt `runs/rerun-dec04/receipts`, không ở release mobihet).
-- **Owner 06/12 11:20: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `chuchimnon`** (06/12 thay `minhgia2026`) (kernel đang chạy vẫn chạy và
-  được collect). Danh sách ở `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối push các account này, vòng
-  eval v3 bỏ qua chúng khi chọn slot. Mở lại = xóa dòng trong file đó (owner quyết định).
-- **5k rerun:** đã thay 23 ô (15 baseline + 8 DT); [archive](../../experiments/archive/superseded-20261205/README.md). Còn mở
+- **Eval CPU 5k — phạm vi owner 06/12:** chấm mọi phương pháp có model riêng từng client (view `client` + `client_proto`), cả 3 seed,
+  bỏ NC; 112/296 ô đã ghép ([eval_client_view](../../eval_client_view/README.md)). Thứ tự `audit_plan()` trong
+  `runs/client-full-eval-dec05-cpu/client-production.py`: mixed-case2 + tabm → seed 42 các kịch bản còn lại → seed 41/43; trong mỗi tầng
+  kịch bản tốn ít giờ CPU nhất trước (s/model đo 06/12: DAGSNet 952 < mixed3 1.410 < CNN-BiGRU 1.670 < mixed1 2.024, `SECONDS_PER_MODEL`).
+  - Nguồn checkpoint: layout `baseline` = DVC md5 trên release `dvc-backup-20261129` (plan live, mixed thêm `config.json` từ DVC `.dir`);
+    `dt` = release mobihet; `receipt` (mới 06/12) = receipt rerun `runs/rerun-dec04/receipts/<cell>-r050.json` hoặc receipt bank chính thức
+    `runs/client-full-eval-dec03/receipts/` (release `checkpoints-5k-official-client-banks-20261203`); builder `build-kaggle-gpu.py --receipt`.
+  - **Kiểm checkpoint 06/12:** mọi ô eval có checkpoint R50 trên Release, trừ DAGSNet NILM s42 + BERT pFedES s42 (đang train lại).
+    Còn chặn: **BERT 33 ô** (chưa có đường eval CPU, cần probe giá trước khi chạy) và NILM s42 (chưa có ref).
+  - Job: 5 collector v2/tabm, `client-production-v3.py --loop` + keeper, `join-loop.sh` (30 phút ghép + sinh view, gồm `client_proto`).
+    Vòng v3 tự khởi động lại sau lượt push đang chạy để nạp code mới. Kernel đầu tiên của layout mới (mixed baseline, `receipt`) cần soi kết quả.
+- **Owner 06/12: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `chuchimnon`** (kernel đang chạy vẫn chạy, được collect).
+  Danh sách `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối, vòng v3 bỏ qua. Mở lại = xóa dòng (owner quyết).
+- **5k rerun:** đã thay 23 ô (15 baseline + 8 DT); [archive](../../experiments/archive/superseded-20261205/README.md). Còn mở (RUNNING)
   `buidinh0303/hollyhock-weir/1` (BERT pFedES s42 s2, từ R23, có thể cần s3) và `gialut/osier-weighbridge/1` (DAGSNet NILM s42 s2, R37→50).
   Event `R50_COLLECTED` → baseline: thêm dòng vào `promote-verified-baselines.py`, chạy `github-checkpoint-inventory-now.py`, promote,
   `promote-plan-ref.py`; DT: `promote-dt.py <ref>` (chạy lệnh riêng). `NEEDS_CONTINUATION` → build từ template `*-p2`/`*-r2s2` (kiểm round
   hardcode), `push.py`, `kernel_registry.py note`. Collector `runs/rerun-dec05/collect.py` (khởi động `start-collector.sh`).
-- **Eval CPU 5k:** 111/296 (APFed s42 vào plan). Job: 5 collector v2/tabm, `client-production-v3.py --loop` + keeper, `join-loop.sh` (tự ghép).
-  167 kernel v2 CANCEL ở giới hạn 12 h: phần đã ghi được audit, ID thiếu planner giao lại (v3 shard nhỏ).
-- **10k:** BERT 42/42 xong. DT: driver `remaining-dec05.py`; PASS 8/15 + 12 cũ; mixed1 s42 nối `hunhtnduytn/causey-moorland1` QUEUED;
-  **BERT s41 dừng R49** → push chéo account (owner 06/12): relay dataset private `heykewtiie/dt10k-relay-bert-s41-r049` (state R49 từ
-  Release, SHA khớp) + phiên 2 `heykewtiie/bittern-relayhouse/1` (QUEUED 10:32), đã ghi vào `remaining-dec03-submissions.json` nên driver tự
-  collect. Script `runs/mobihet-dt-single-10k-20261202/relay-bert-s41.py` (stage/dataset/build). Driver khởi động lại sau upload causey-moorland1.
+- **10k:** BERT 42/42 xong. DT (driver `remaining-dec05.py`): **PASS 9/15** — CNN-BiGRU s41/42/43, DAGSNet s41/42, mixed3 s41/42, BERT s42,
+  mixed1 s42 (`hunhtnduytn/causey-moorland1`). Còn: DAGSNet s43 `outlookcheck/plover-weir` (đã pull, chờ audit), mixed3 s43
+  `minhtrit06/betony-palazzo` (COMPLETE, chờ collect), mixed1 s41 `sunny070306/cress-savanna` + s43 `takids1909/gentian-causey` và BERT s43
+  `khanhmay0304/shelduck-pergola` (RUNNING), **BERT s41** phiên 2 qua relay `heykewtiie/bittern-relayhouse/1` (QUEUED; relay dataset private
+  `heykewtiie/dt10k-relay-bert-s41-r049`, script `runs/mobihet-dt-single-10k-20261202/relay-bert-s41.py`). Đủ 15 → `report-final.py --remaining`.
 - **Backup:** checkpoint 5k + 10k (kể cả lịch sử `models/` DT cũ, smoke R2) đều trên Release, local đã xóa; sim-gen mobihet đã xóa sau xác minh.
-  Git: experiment `32ffcd6`, 10k `644a349`, mobihet `eba245e` (đã push; commit không trailer).
+  Git: commit không trailer, push sau mỗi thay đổi đáng kể.
 
 ## Cập nhật 06/12 01:00 (sau reboot, phiên Claude)
 
