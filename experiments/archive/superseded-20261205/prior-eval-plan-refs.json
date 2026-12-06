@@ -272,5 +272,18 @@
   "bank_paths": [],
   "source": "bert/runs/maintenance-20261116/dagsnet42/fl2-apfed-r2/fl2-apfed-r2",
   "replaced_by": "dinhan25/thimble-orchard/1"
+ },
+ {
+  "scenario": "bert",
+  "seed": 43,
+  "view": "client",
+  "method": "perfedskd",
+  "arm": "perfedskd",
+  "ref": "keocaosu/flb-perfedskd-s43-p2/1",
+  "backup": "VERIFIED",
+  "round": 50,
+  "bank_paths": [],
+  "source": "bert/runs/batch-s43/audit/flb-perfedskd-s43.json",
+  "replaced_by": "datle211206/sorrel-tidemill/1"
  }
 ]

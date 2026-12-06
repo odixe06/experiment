@@ -24,7 +24,7 @@
 | pFedES | client | 0.87380 | 0.87282 | 0.87525 | 0.87396 ± 0.00122 |
 | NILM-FL | client | 0.88317 | 0.88135 | 0.88173 | 0.88208 ± 0.00096 |
 | FedTGP | client_proto | 0.88546 | 0.88019 | 0.88210 | 0.88258 ± 0.00267 |
-| PerFed-SKD | client | 0.89536 | 0.88914 | 0.89214 | 0.89221 ± 0.00311 |
+| PerFed-SKD | client | 0.89536 | 0.88914 | 0.89191 | 0.89214 ± 0.00312 |
 | FedProto | client_proto | 0.89035 | 0.88547 | 0.88660 | 0.88748 ± 0.00255 |
 
 Không dấu = CM → 10 metric đã audit (đủ 10 cột trong [results.csv](results.csv)); ᶠ = CM cuối đã audit nhưng repo chỉ giữ macro-F1; ᵐ = marker cuối Kaggle, chưa audit CM độc lập. SD = sample SD (ddof = 1).

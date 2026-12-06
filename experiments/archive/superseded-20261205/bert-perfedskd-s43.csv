@@ -1,0 +1,2 @@
+method,seed,view,round,accuracy,precision_macro,precision_micro,precision_weighted,recall_macro,recall_micro,recall_weighted,f1_macro,f1_micro,f1_weighted,status,source
+perfedskd,43,client,50,0.911567,0.905452,0.911567,0.905638,0.886243,0.911567,0.911567,0.892140,0.911567,0.905140,audited,bert/runs/batch-s43/audit/flb-perfedskd-s43.json
