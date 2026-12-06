@@ -2,6 +2,8 @@
 
 An account waits 10 min after its previous push. The shared interval is 1 min,
 except between two verified CPU pushes under different accounts, which wait 10 s.
+Accounts listed in ~/.kaggle/kernel-push-locks/paused-accounts.txt (one username per line, # comments) are refused:
+the owner paused new pushes there; kernels already running finish and are collected as usual.
 """
 from contextlib import contextmanager
 import fcntl
@@ -16,6 +18,15 @@ import time
 PUSH_INTERVAL_SECONDS = 600
 GLOBAL_INTERVAL_SECONDS = 60
 CPU_INTERVAL_SECONDS = 10
+PAUSED = Path.home() / ".kaggle" / "kernel-push-locks" / "paused-accounts.txt"
+
+
+def paused_accounts():
+    try:
+        lines = PAUSED.read_text().splitlines()
+    except FileNotFoundError:
+        return set()
+    return {x.split("#")[0].strip().lower() for x in lines} - {""}
 
 
 def _save(path, state):
@@ -40,6 +51,8 @@ def push_slot(account, *, is_cpu=False):
     if not isinstance(account, str) or not re.fullmatch(r"[a-zA-Z0-9_-]+", account):
         raise ValueError("A verified Kaggle username is required for a kernel push")
     account = account.lower()
+    if account in paused_accounts():
+        raise ValueError(f"Kaggle pushes for {account} are paused by the owner ({PAUSED})")
     directory = Path.home() / ".kaggle" / "kernel-push-locks"
     directory.mkdir(parents=True, mode=0o700, exist_ok=True)
     boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()

@@ -42,6 +42,9 @@ reads included. Query the registry's open refs only; a run of 404s means wait fo
 4. **Name the collector.** `note <exact> --collector <job>`: one collector per exact ref. Done when `active` shows the
    ref with its collector.
 
+Paused accounts: the guard refuses any account listed in `~/.kaggle/kernel-push-locks/paused-accounts.txt` (owner decision;
+running kernels there still finish and are collected). Leave paused accounts out of slot selection.
+
 Guard spacing: an account waits **10 min** after its previous push; across accounts **10 s** between two verified CPU pushes, **1 min**
 for other pairs and recovered interrupted pushes. Status, pull and quota calls continue during the wait.
 

@@ -7,6 +7,9 @@ Lịch sử: [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-han
 
 ## Trạng thái 06/12 10:20 (phiên Claude, đọc trước mục 01:00)
 
+- **Owner 06/12 11:20: dừng push mới trên `dinhan25`, `annhannh331`, `emtrangtri`, `minhgia2026`** (kernel đang chạy vẫn chạy và
+  được collect). Danh sách ở `~/.kaggle/kernel-push-locks/paused-accounts.txt`; `push_guard.py` từ chối push các account này, vòng
+  eval v3 bỏ qua chúng khi chọn slot. Mở lại = xóa dòng trong file đó (owner quyết định).
 - **5k rerun:** đã thay 23 ô (15 baseline + 8 DT); [archive](../../experiments/archive/superseded-20261205/README.md). Còn mở
   `buidinh0303/hollyhock-weir/1` (BERT pFedES s42 s2, từ R23, có thể cần s3) và `gialut/osier-weighbridge/1` (DAGSNet NILM s42 s2, R37→50).
   Event `R50_COLLECTED` → baseline: thêm dòng vào `promote-verified-baselines.py`, chạy `github-checkpoint-inventory-now.py`, promote,
