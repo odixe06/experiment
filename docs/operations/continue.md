@@ -21,7 +21,7 @@ Kernel đang chạy (collector):
   (ledger `count-dt-g1-submissions.json`), collector `collect-count-dt-g1.py` (→ `count-dt-g1-r50.csv`, rồi publish vào
   `reports/10k-mobihet-dt-compute.csv`).
 - 5k đơn model g1: 11 kernel `runs/compute-single-g1-dec06/drive.py push` (log `push.log`, ledger `ledger.json`), rồi
-  `drive.py collect` (chưa chạy). Bảng: `scripts/compute/report.py`/`report_detail.py` (đã nhận `-g1`; DT single cần thêm vào CSV DT).
+  `drive.py collect` (chạy nền từ 17:15, log `collect.log`). Bảng: `scripts/compute/report.py`/`report_detail.py` (đã nhận `-g1`; DT single cần thêm vào CSV DT).
 - 10k BERT s43 DT: owner hủy `khanhmay0304/pergola-moorland1/1`; relay `tamnp2807/shelduck-quayside/1` RUNNING (dataset
   `tamnp2807/dt10k-relay-bert-s43-r048`, script `relay-bert-s43.py`), đã vào ledger + `SUPERSEDED` của driver.
 
@@ -31,9 +31,9 @@ mỗi file đủ R1–50, F1 macro + accuracy R50 khớp bảng (6 chữ số), 
 `runs/teammate-rounds-dec06/build_zip.py` (nguồn thêm: `dvc-restore/` khôi phục từ `dvc-backup-20261129`, `kaggle-pulls/`
 = `outlookcheck/flb-pfedes-s41-p4/2` — BERT pFedES s41 trong DVC chỉ có checkpoint). CANPerFL 50 round = FedAvg.
 
-**Release công khai (owner):** mọi Release đã public trừ **`archive-5k-orico-20261204`**: quét 15 bundle tar
+**Release công khai (owner):** mọi Release đã public (orico do owner publish 17:20): quét 15 bundle tar
 (`runs/release-publish-dec06/scan_tar_release.py`, log `scan-orico.log`): 1 hit = dòng cảnh báo wandb "Consider setting the
-WANDB_API_KEY…" (đã xem trong bundle, không có key) → sạch. Publish bị chặn quyền ở phiên Claude → **việc tay** (xem cuối).
+WANDB_API_KEY…" (đã xem trong bundle, không có key) → sạch. 
 Repo 10k `dangvanhoang1711/experiment_10k_clients` vẫn PRIVATE: đổi visibility cần owner quyết + quét lịch sử.
 
 **Truyền tải:** `scripts/release_fetch.py` tải asset Release song song 16 range (1,53 GB: 117 s ≈ 13 MB/s, trước ≈ 2,4 MB/s);
@@ -153,5 +153,4 @@ Python = `/home/odixe/Tools/miniconda3/envs/nckh/bin/python`; cwd = repo tương
 
 ## Việc tay
 
-- Publish Release `archive-5k-orico-20261204` (quét sạch 06/12 17:10):
-  `gh release edit archive-5k-orico-20261204 --repo odixe06/experiment --draft=false`
+Không có.
