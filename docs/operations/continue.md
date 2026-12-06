@@ -25,6 +25,10 @@ Kernel đang chạy (collector):
 - 10k BERT s43 DT: owner hủy `khanhmay0304/pergola-moorland1/1`; relay `tamnp2807/shelduck-quayside/1` RUNNING (dataset
   `tamnp2807/dt10k-relay-bert-s43-r048`, script `relay-bert-s43.py`), đã vào ledger + `SUPERSEDED` của driver.
 
+**10k QUEUED (17:31, owner chọn chờ, không hủy/push lại):** `datninhz/…case3-v2x-htfl-s42-g1a4-flops/1` (push 15:49),
+`nlphk252/dt10k-g1count-a/1`, `hiulhuy/dt10k-g1count-c/1` (16:17–16:19), `tamnp2807/single10k-count-cnn-bigru-attention-g1a/1`,
+`minhtran0601/single10k-count-small-g1/1` (16:38–16:40). Collector nền tự kéo khi chạy xong.
+
 **Teammate (rounds.jsonl) — xong 17:10:** trên Release công khai `checkpoints-5k-rerun-20261204`:
 `5k-single-mobihet-nb-nc-rounds.zip` (54/54), `5k-dagsnet-baseline-rounds.zip` (39/39), `5k-bert-baseline-rounds.zip` (39/39);
 mỗi file đủ R1–50, F1 macro + accuracy R50 khớp bảng (6 chữ số), sha duy nhất, `MANIFEST.json` ghi ref. Builder
