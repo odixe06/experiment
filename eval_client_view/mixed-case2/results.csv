@@ -10,7 +10,7 @@ tinyproto,tinyproto,42,client_proto,huygia1611/mix128-case2-tinyproto-s42-a1/1,,
 tinyproto,tinyproto,43,client_proto,kinhongkhctrung/mix128-case2-tinyproto-s43-a1/1,,,,,,,,,,,,,,,,,,,,
 pfedes,pfedes,41,client,nguynt298/mix128-case2-pfedes-s41-a1/1,,,,,,,,,,,,,,,,,,,,
 pfedes,pfedes,42,client,buidinh0303/mix128-case2-pfedes-s42-a1/1,,,,,,,,,,,,,,,,,,,,
-pfedes,pfedes,43,client,hoangdangnhi/mix128-case2-pfedes-s43-a1/1,,,,,,,,,,,,,,,,,,,,
+pfedes,pfedes,43,client,hoangdangnhi/mix128-case2-pfedes-s43-a1/1,0.5254168474408126,0.4787526720837879,0.5254168474408126,0.5440091395369642,0.42051898689572165,0.5254168474408126,0.5254168474408125,0.4252256497218766,0.5254168474408126,0.5116643331600528,0.3729116998066448,0.34787481764357564,0.06758806214817187,0.003877293504451465,0.5254168474408126,0.3729116998066448,9347679,fp32,pfedes-s43-client.json,runs/client-full-eval-dec04/kaggle-mixed-case2-pfedes-s43-joined.json
 v2x_htfl,v2x_htfl,41,client,hiulhuy/mix128-case2-v2x-htfl-s41-a2/1,,,,,,,,,,,,,,,,,,,,
 v2x_htfl,v2x_htfl,42,client,huygia1611/mix128-case2-v2x-htfl-s42-a2/1,,,,,,,,,,,,,,,,,,,,
 v2x_htfl,v2x_htfl,43,client,honghunhnh/mix128-case2-v2x-htfl-s43-a2/1,,,,,,,,,,,,,,,,,,,,
