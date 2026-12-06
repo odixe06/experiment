@@ -5,6 +5,34 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 Lịch sử: [chi tiết trước khi tắt máy 06/12](../archive/continue-20261206-before-shutdown.md) · [bàn giao Codex 17:20](../archive/continue-20261205-1720-codex-handoff.md) (lệnh, refs, log trước đó) ·
 [trước khi chốt](../archive/continue-20261205-before-final-handoff.md) · [10k trước khi rút gọn](../../../experiment_10k_clients/docs/archive/continue-10k-20261205-before-cleanup.md).
 
+## 06/12 16:45 — đang làm (Claude): đo lại compute chuẩn + Release công khai cho teammate
+
+**Quyết định owner 06/12:** đo lại compute mọi phương pháp cùng một cấu hình: panel 200, seed 42, 2 round eager,
+`group_rows` 64 (1 client/bước, không đệm), R50 = bootstrap + R1 + 49×R2, eval riêng. Gồm đơn model 5k + 10k (14 baseline),
+DT 5k (DT/G0/NB/NC đơn model) và DT 10k (9 kịch bản, kể cả ô DT bổ sung). Push account ít queue nhất (lịch sử registry), pull `-j 64`.
+Chạy thử local đều PASS: TabM FedAvg/CANPerFL/DT 5k g1 (đệm 0,4–0,7 %), DT MLP 10k g1 (R50 12,154 → 2,099 TFLOP: bản cũ đệm 6,5×).
+
+Kernel đang chạy (collector):
+- 5k mixed arm: `anduyvo06/kestrel-count-c1a/1`, `huygia1611/heron-count-c1b/1` → `runs/compute-mixed-g1-dec04/collect-only.sh`.
+- 10k V2X g1a4: `hiulhuy/mix128-10k-case1-v2x-htfl-s42-g1a4-flops/1`, `datninhz/…case3…g1a4-flops/1` →
+  `runs/mixed-10k-compute-g1-dec05/build_push_collect.py` (xong: `publish.py` + `scripts/experiments_status.py`, cwd 10k).
+- 10k DT g1: `nlphk252/dt10k-g1count-a/1` (DAGSNet|BERT), `trietbackup/dt10k-g1count-b/1` (CNN-BiGRU|mixed2,tabm,sae,mlp),
+  `hiulhuy/dt10k-g1count-c/1` (mixed1|mixed3); builder `runs/mobihet-dt-single-10k-20261202/build-count-dt-g1.py`
+  (ledger `count-dt-g1-submissions.json`). **Chưa có collector**: viết pull `/kaggle/working/compute/*-dt-g1.count.json` + publish vào
+  `reports/10k-mobihet-dt-compute.csv`.
+- 5k đơn model g1: 11 kernel `runs/compute-single-g1-dec06/drive.py push` (log `push.log`, ledger `ledger.json`), rồi
+  `drive.py collect` (chưa chạy). Bảng: `scripts/compute/report.py`/`report_detail.py` (đã nhận `-g1`; DT single cần thêm vào CSV DT).
+- **Chưa push:** 10k đơn model g1 (7 kernel: `scripts/compute/push_single_10k_count.py --group-rows 64 --job-timeout 39600
+  --ledger runs/single-10k-cost-g1/submissions.json`, heavy chia 2 kernel/backbone, small gộp 1).
+- 10k BERT s43 DT: owner hủy `khanhmay0304/pergola-moorland1/1`; relay `tamnp2807/shelduck-quayside/1` RUNNING (dataset
+  `tamnp2807/dt10k-relay-bert-s43-r048`, script `relay-bert-s43.py`), đã vào ledger + `SUPERSEDED` của driver.
+
+**Teammate (rounds.jsonl):** NB case1 s42/s43 có trên `checkpoints-5k-rerun-20261204` (đã **công khai** 16:45, quét text sạch).
+ZIP 54 file DT/NB/NC đơn model: `runs/teammate-rounds-dec06/5k-single-mobihet-nb-nc-rounds.zip` (54/54 khớp F1 R50) — chưa upload.
+Baseline DAGSNet/BERT: chỉ 7 + 9 có local; còn lại khôi phục từ DVC `dvc-backup-20261129` (`build_zip.py baseline`, plan lỗi tải
+`pack-0259.tar.zst`, cần kiểm). **Owner: công khai mọi Release** — trước mỗi Release quét credential (bài học 30/11 W&B);
+còn nháp: archive-ssd-20261205 (2 repo), archive-5k-orico-20261204 (tar ORICO, rủi ro cao), official-client-banks, kaggle-5k-recovery.
+
 ## Phiên 06/12 chiều (Claude, sau khi bật máy) — job nền đang chạy
 
 - Đã bật lại theo mục *Bật máy lại*: `finish-nilm-s42.sh` (đang upload rank1 part002 + `models.tar` song song), collector rerun 5k
