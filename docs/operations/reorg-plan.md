@@ -1,0 +1,116 @@
+# Kế hoạch tổ chức lại repo + GitHub Release (owner 06/12)
+
+Quyết định owner 06/12:
+- Cấu trúc **theo loại nội dung**: kết quả chính thức, ablation, compute, eval 5k client, code, archive.
+- Cái gì không phải kết quả chính thức sau cùng thì đưa vào `archive/`.
+- Release: **giữ tag** (link teammate vẫn chạy), chỉ đổi tiêu đề/nhãn, release notes và thêm file chỉ mục. Không tải lại.
+  Release mới chỉ tạo cho phần còn thiếu.
+- **Tên phương pháp chính thức: MobiHet.** "DT" chỉ là tên phiên bản (MobiHet v-DT). Arm ablation: G0, NB, NC.
+  Các bản MobiHet cũ (L4/LA, A1–A4, lite, gen…) vào archive.
+- Phạm vi: `experiment` (5k) và `experiment_10k_clients` (10k), cùng một khung thư mục.
+- Thời điểm: kế hoạch + chỉ mục release làm ngay. **Chuyển thư mục sau khi các collector nền ghi xong**
+  (compute 5k/10k g1, eval CPU). Các job này đang ghi vào `runs/`, `experiments/*/compute*.csv` và `eval_client_view/`.
+
+## 1. Khung thư mục đích (giống nhau ở 5k và 10k)
+
+```
+README.md            ngắn: dự án, cấu trúc, đọc gì trước (viết lại sau cùng)
+INDEX.md             chỉ mục: mỗi câu hỏi → file trả lời (kết quả, compute, eval, release, code)
+CONTEXT.md LESSONS.md AGENTS.md
+core/ methods/       code FL (giữ nguyên chỗ: builder notebook import theo đường dẫn này)
+results/             KẾT QUẢ CHÍNH THỨC SAU CÙNG
+  README.md          bảng tổng hợp (sinh bằng script)
+  <kịch bản>/        dagsnet bert cnn-bigru tabm sae mlp mixed-case1 mixed-case2 mixed-case3
+    results.csv      14 baseline + MobiHet (3 seed, R50)
+    README.md
+  mobihet/           MobiHet (phiên bản DT): results.csv, communication.csv
+ablation/            MobiHet ablation G0/NB/NC: results.csv, doc
+compute/
+  src/               đo FLOP: op_counter, run_queue, build_kaggle_count, report*, total_compute (← scripts/compute/)
+  results/           <kịch bản>/compute.csv + compute-detail.csv, mobihet-compute.csv (chỉ g1 = cấu hình chung)
+  README.md          cấu hình đo chung (panel 200, seed 42, 2 round eager, group_rows 64, R50 = bootstrap+R1+49×R2)
+eval_client/
+  src/               eval_client_models, build_eval_client_view, audit_client_eval, cache_client_eval,
+                     build_client_eval_cpu_probe, compare_client_eval_cpu, run_client_eval_gpu
+  results/           <kịch bản>/results.csv (← eval_client_view/)
+scripts/             build/launch/audit/backup còn dùng (gom thư mục con: train/ audit/ release/ data/)
+docs/                research/ operations/ methods/ (tài liệu sống)
+knowledge/           dữ kiện bất biến
+archive/             MỌI THỨ KHÔNG CHÍNH THỨC: experiments/archive, docs/archive, compute g4096,
+                     MobiHet cũ, script one-off (launch_*, repair, probe), mixed-model-v1 trung gian…
+runs/ notebooks/     scratch cục bộ (gitignored), không đổi
+```
+
+## 2. Bản đồ chuyển — 5k (`experiment`)
+
+| Hiện tại | Đích | Ghi chú |
+|---|---|---|
+| `experiments/<kịch bản>/results.csv`, `README.md` | `results/<kịch bản>/` | |
+| `experiments/<kịch bản>/compute.csv`, `compute-detail.csv` | `compute/results/<kịch bản>/` | chỉ số g1; bản g4096 → `archive/compute-g4096/` |
+| `experiments/mobihet-dt-results.csv` | `results/mobihet/results.csv` + `ablation/results.csv` | tách arm DT (= MobiHet) và G0/NB/NC; cột `arm` DT → `MobiHet` |
+| `experiments/mobihet-dt-communication.csv` | `results/mobihet/communication.csv` | |
+| `experiments/mobihet-dt-compute-5k.csv` | `compute/results/mobihet-compute.csv` | sau khi có g1 |
+| `experiments/scenarios.json` | `results/scenarios.json` | script đọc đường dẫn này: sửa cùng commit |
+| `experiments/mixed-model-v1/` | `results/mixed-model-v1/` | định nghĩa gán model mixed (dữ kiện, không phải kết quả trung gian) — kiểm lại khi chuyển |
+| `experiments/archive/*` | `archive/results/*` | |
+| `eval_client_view/<kịch bản>/` | `eval_client/results/<kịch bản>/` | |
+| `scripts/compute/*` | `compute/src/` | |
+| `scripts/{eval_client_models,build_eval_client_view,audit_client_eval,cache_client_eval,build_client_eval_cpu_probe,compare_client_eval_cpu,run_client_eval_gpu}.py` | `eval_client/src/` | |
+| `scripts/{launch_*,run_p21_recovery,*_repair*,build_*_l4*,audit_l4,audit_mixed_l4,run_mixed_l4,build_mixed_l4}.py` | `archive/scripts/` | one-off/MobiHet cũ: xác nhận không builder chính thức nào import |
+| `methods/mobihet_{l4,mixed_l4,lite,lossless,next,refine,rstudy,wstudy,study*,sim,teacher,budget,external_diagnostic}.py` | `archive/methods/` | chỉ khi không file chính thức nào import (kiểm đồ thị import trước) |
+| `docs/archive/*` | `archive/docs/*` | |
+| `docs/research/mobihet-dt.md` | `docs/research/mobihet.md` | tiêu đề "MobiHet (phiên bản DT)" |
+| `docs/research/mobihet-ablation.md` | `ablation/README.md` | |
+| `docs/research/compute.md` | `compute/README.md` | |
+| `docs/research/client-model-full-test.md` | `eval_client/README.md` | |
+
+## 3. Bản đồ chuyển — 10k (`experiment_10k_clients`)
+
+| Hiện tại | Đích |
+|---|---|
+| `experiments/<kịch bản>/` | `results/<kịch bản>/` |
+| `reports/10k-single-model-results.md`, `10k-mixed-10k-results.csv` | `results/` |
+| `reports/10k-mobihet-dt-results.csv`, `-communication.csv` | `results/mobihet/` (cột arm DT → MobiHet), G0/NB/NC → `ablation/` |
+| `reports/10k-*-compute*.csv` | `compute/results/` (chỉ g1; bản g4096 → `archive/compute-g4096/`) |
+| `reports/*-communication*.csv` | `results/communication/` |
+| `reports/mixed-10k-confusion/`, `10k-final-artifacts*/` | `results/artifacts/` |
+| `reports/archive/`, `experiments/archive/`, `docs/archive/` | `archive/…` |
+| `scripts/compute/*` | `compute/src/` |
+| `scripts/{build_mobihet_*_val,build_mobihet_v4*,diagnose_*,check_*,launch_*,inspect_*,probe_*,p1_identifiability}.py` | `archive/scripts/` |
+
+## 4. GitHub Release — phân nhóm (tag giữ nguyên)
+
+Nhóm: **FINAL** = checkpoint/bảng của ô chính thức; **FINAL+HISTORY** = có ô chính thức lẫn lịch sử
+(không tách được vì đóng gói chung); **DATA**; **ARCHIVE** = trung gian/phục hồi/bản cũ (đánh dấu pre-release).
+
+| Repo | Tag | Nhóm | Tiêu đề mới |
+|---|---|---|---|
+| 5k | `checkpoints-5k-official-client-banks-20261203` | FINAL | `[FINAL] 5k — checkpoint baseline chính thức (client bank)` |
+| 5k | `checkpoints-5k-rerun-20261204` | FINAL | `[FINAL] 5k — checkpoint chạy lại/nối tiếp + gói rounds.jsonl` |
+| 5k | `mobihet-dt-5k-20261202` | FINAL | `[FINAL] 5k — MobiHet (phiên bản DT) + ablation G0/NB/NC` |
+| 5k | `dvc-backup-20261129` | FINAL+HISTORY | `[FINAL+HISTORY] 5k — backup DVC (287 ô chính thức nằm ở đây)` |
+| 5k | `archive-5k-orico-20261204`, `archive-ssd-20261205`, `kaggle-5k-recovery-20261203-001` | ARCHIVE | `[ARCHIVE] …` |
+| 10k | `checkpoints-10k-{dagsnet,bert,cnn-bigru-attention,tabm,sae,mlp,mixed}-v1`, `-official-supplement-20261203` | FINAL | `[FINAL] 10k — checkpoint <backbone>` |
+| 10k | `checkpoints-10k-mobihet-dt-v1` | FINAL | `[FINAL] 10k — MobiHet (phiên bản DT) + ablation` |
+| 10k | `checkpoints-10k-mobihet-v1` | ARCHIVE | MobiHet bản cũ (trước DT) |
+| 10k | `results-10k-single-v1` | FINAL | `[FINAL] 10k — bảng kết quả đơn model` |
+| 10k | `data-10k-20261205` | DATA | |
+| 10k | `archive-10k-orico-20261204`, `kaggle-10k-recovery-20261202-*` | ARCHIVE | |
+
+Chỉ mục từng asset: `docs/operations/releases.csv` (repo, tag, asset, size, nhóm, kịch bản, phương pháp, seed, round).
+Sinh bằng `scripts/release_index.py`: tách tên asset `<scale>-<kịch bản>-<phương pháp>-s<seed>-r<round>-…`,
+đối chiếu `checkpoint-inventory.csv` (ô chính thức) và `checkpoint-intermediate.csv`. Tên asset `dt` hiển thị là MobiHet.
+
+**Còn thiếu / sẽ tạo** (sau khi compute g1 xong):
+- `results-5k-final`: bảng kết quả, compute g1, eval client, ZIP rounds.jsonl (baseline + MobiHet + ablation).
+- `results-10k-final`: bảng mixed/MobiHet/compute g1 (hiện chỉ có đơn model).
+- Trace đếm compute g1 (`*.count.json`) cả 2 repo.
+
+## 5. Thứ tự thực hiện và kiểm tra
+
+1. Ngay: chỉ mục release + đổi tiêu đề/notes/pre-release.
+2. Khi collector xong và số g1 đã vào bảng: `git mv` theo bảng 2–3. Sửa đường dẫn trong script (`grep` các đường dẫn cũ);
+   link tài liệu dùng `docs_links.py move`.
+3. Đổi nhãn DT → MobiHet trong bảng và tài liệu. Asset release giữ tên cũ; chỉ mục ghi tên mới.
+4. Kiểm tra: `pytest tests`, `python scripts/experiments_status.py --check`, `docs_links.py check`, chạy lại report để số không đổi.
+5. Viết lại `README.md` (ngắn) + `INDEX.md`; cập nhật CONTEXT/handoff; commit + push từng repo.
