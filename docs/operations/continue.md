@@ -18,20 +18,28 @@ Kernel đang chạy (collector):
   `runs/mixed-10k-compute-g1-dec05/build_push_collect.py` (xong: `publish.py` + `scripts/experiments_status.py`, cwd 10k).
 - 10k DT g1: `nlphk252/dt10k-g1count-a/1` (DAGSNet|BERT), `trietbackup/dt10k-g1count-b/1` (CNN-BiGRU|mixed2,tabm,sae,mlp),
   `hiulhuy/dt10k-g1count-c/1` (mixed1|mixed3); builder `runs/mobihet-dt-single-10k-20261202/build-count-dt-g1.py`
-  (ledger `count-dt-g1-submissions.json`). **Chưa có collector**: viết pull `/kaggle/working/compute/*-dt-g1.count.json` + publish vào
-  `reports/10k-mobihet-dt-compute.csv`.
+  (ledger `count-dt-g1-submissions.json`), collector `collect-count-dt-g1.py` (→ `count-dt-g1-r50.csv`, rồi publish vào
+  `reports/10k-mobihet-dt-compute.csv`).
 - 5k đơn model g1: 11 kernel `runs/compute-single-g1-dec06/drive.py push` (log `push.log`, ledger `ledger.json`), rồi
   `drive.py collect` (chưa chạy). Bảng: `scripts/compute/report.py`/`report_detail.py` (đã nhận `-g1`; DT single cần thêm vào CSV DT).
-- **Chưa push:** 10k đơn model g1 (7 kernel: `scripts/compute/push_single_10k_count.py --group-rows 64 --job-timeout 39600
-  --ledger runs/single-10k-cost-g1/submissions.json`, heavy chia 2 kernel/backbone, small gộp 1).
 - 10k BERT s43 DT: owner hủy `khanhmay0304/pergola-moorland1/1`; relay `tamnp2807/shelduck-quayside/1` RUNNING (dataset
   `tamnp2807/dt10k-relay-bert-s43-r048`, script `relay-bert-s43.py`), đã vào ledger + `SUPERSEDED` của driver.
 
-**Teammate (rounds.jsonl):** NB case1 s42/s43 có trên `checkpoints-5k-rerun-20261204` (đã **công khai** 16:45, quét text sạch).
-ZIP 54 file DT/NB/NC đơn model: `runs/teammate-rounds-dec06/5k-single-mobihet-nb-nc-rounds.zip` (54/54 khớp F1 R50) — chưa upload.
-Baseline DAGSNet/BERT: chỉ 7 + 9 có local; còn lại khôi phục từ DVC `dvc-backup-20261129` (`build_zip.py baseline`, plan lỗi tải
-`pack-0259.tar.zst`, cần kiểm). **Owner: công khai mọi Release** — trước mỗi Release quét credential (bài học 30/11 W&B);
-còn nháp: archive-ssd-20261205 (2 repo), archive-5k-orico-20261204 (tar ORICO, rủi ro cao), official-client-banks, kaggle-5k-recovery.
+**Teammate (rounds.jsonl) — xong 17:10:** trên Release công khai `checkpoints-5k-rerun-20261204`:
+`5k-single-mobihet-nb-nc-rounds.zip` (54/54), `5k-dagsnet-baseline-rounds.zip` (39/39), `5k-bert-baseline-rounds.zip` (39/39);
+mỗi file đủ R1–50, F1 macro + accuracy R50 khớp bảng (6 chữ số), sha duy nhất, `MANIFEST.json` ghi ref. Builder
+`runs/teammate-rounds-dec06/build_zip.py` (nguồn thêm: `dvc-restore/` khôi phục từ `dvc-backup-20261129`, `kaggle-pulls/`
+= `outlookcheck/flb-pfedes-s41-p4/2` — BERT pFedES s41 trong DVC chỉ có checkpoint). CANPerFL 50 round = FedAvg.
+
+**Release công khai (owner):** mọi Release đã public trừ **`archive-5k-orico-20261204`**: quét 15 bundle tar
+(`runs/release-publish-dec06/scan_tar_release.py`, log `scan-orico.log`): 1 hit = dòng cảnh báo wandb "Consider setting the
+WANDB_API_KEY…" (đã xem trong bundle, không có key) → sạch. Publish bị chặn quyền ở phiên Claude → **việc tay** (xem cuối).
+Repo 10k `dangvanhoang1711/experiment_10k_clients` vẫn PRIVATE: đổi visibility cần owner quyết + quét lịch sử.
+
+**Truyền tải:** `scripts/release_fetch.py` tải asset Release song song 16 range (1,53 GB: 117 s ≈ 13 MB/s, trước ≈ 2,4 MB/s);
+`scripts/restore_release_backup.py` và `scan_tar_release.py` dùng nó. 10k đơn model g1: đã push, collector
+`scripts/compute/collect_single_10k_count.py --loop 1200 --run runs/single-10k-cost-g1 --report-args "--group-rows 64 --expect 84
+--out reports/10k-single-model-compute-g1.csv"` (cwd 10k, log `runs/single-10k-cost-g1/collect.log`).
 
 ## Phiên 06/12 chiều (Claude, sau khi bật máy) — job nền đang chạy
 
@@ -145,4 +153,5 @@ Python = `/home/odixe/Tools/miniconda3/envs/nckh/bin/python`; cwd = repo tương
 
 ## Việc tay
 
-Không có.
+- Publish Release `archive-5k-orico-20261204` (quét sạch 06/12 17:10):
+  `gh release edit archive-5k-orico-20261204 --repo odixe06/experiment --draft=false`

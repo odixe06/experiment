@@ -284,3 +284,8 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   QuickXorHash) với object chính thức; quota OneDrive (`rclone about`) cập nhật chậm vài phút sau khi xóa.
   **Không coi `.tmp` không trùng là rác:** 22 object chính thức bị 0 byte và `.tmp` là bản đúng duy nhất. Tải `.tmp`, tính MD5 (= tên
   object DVC): object có đủ kích thước → xóa `.tmp`; object rỗng/thiếu → đổi tên `.tmp` thành object.
+
+- **06/12 — Release asset tải song song + quét tar nhiều part.** `gh release download` một luồng ≈ 2,4 MB/s; `scripts/release_fetch.py`
+  (16 range HTTP, ghi theo offset) ≈ 13 MB/s, digest khớp. Bundle tách part tên `X.partNNN.tar.zst`: gom part bằng
+  `re.sub(r"\.part\d+(?=\.tar)", "", name)` rồi `cat` theo thứ tự trước `zstd` — giải nén từng part riêng báo "unsupported format".
+  Pattern `wandb_api_key` trần khớp cả dòng cảnh báo của wandb ("Consider setting the WANDB_API_KEY…"): xem ngữ cảnh (che hex) trước khi kết luận.

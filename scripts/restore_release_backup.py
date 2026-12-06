@@ -15,6 +15,12 @@ import subprocess
 import tarfile
 import tempfile
 
+sys_path_dir = os.path.dirname(os.path.abspath(__file__))
+import sys
+if sys_path_dir not in sys.path:
+    sys.path.insert(0, sys_path_dir)
+from release_fetch import fetch  # noqa: E402
+
 
 REPOSITORY = "odixe06/experiment"
 RELEASE = "dvc-backup-20261129"
@@ -49,6 +55,10 @@ def asset_reader(path):
 class ReleaseBackup:
     def __init__(self, repo, tag, output, workers):
         self.release = ["gh", "release", "download", tag, "--repo", repo]
+        self.repo = repo
+        listing = subprocess.run(["gh", "api", "--paginate", f"repos/{repo}/releases/tags/{tag}", "-q", ".assets[]|[.name,.id,.size]|@tsv"],
+                                 capture_output=True, text=True, check=True).stdout.split("\n")
+        self.assets = {r.split("\t")[0]: (r.split("\t")[1], int(r.split("\t")[2])) for r in listing if r}
         self.output = output
         self.workers = workers
         self.output.mkdir(parents=True, exist_ok=True)
@@ -68,6 +78,9 @@ class ReleaseBackup:
     def download(self, name, directory):
         if Path(name).name != name:
             raise ValueError(f"Invalid asset name: {name}")
+        if name in self.assets:   # parallel range download (owner 06/12: multi-threaded transfers)
+            asset_id, size = self.assets[name]
+            return fetch(self.repo, asset_id, directory / name, parts=16, size=size)
         subprocess.run([*self.release, "--pattern", name, "--dir", str(directory)], check=True)
         return directory / name
 

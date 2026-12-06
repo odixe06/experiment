@@ -37,6 +37,7 @@ def main():
     mode.add_argument("--ablation", action="store_true", help="run_queue.py --ablation jobs")
     mode.add_argument("--dt-ablation", action="store_true", help="run_queue.py --dt-ablation jobs")
     mode.add_argument("--mixed-g1", action="store_true", help="run_queue.py --mixed-g1 jobs (one client per step)")
+    mode.add_argument("--single-g1", action="store_true", help="run_queue.py --single-g1 jobs (single-model, one client per step)")
     ap.add_argument("--job-timeout", type=int, default=5400, help="seconds per run_queue job (COUNT_TIMEOUT)")
     ap.add_argument("--fold-counts", default=os.environ.get("V4_CACHE", "cache") + "/fold_counts.npy")
     a = ap.parse_args()
@@ -56,7 +57,7 @@ def main():
                                    *ROOT.glob("bert/scripts/*.py"), *ROOT.glob("bert/knowledge/*.json"),
                                    *ROOT.glob("experiments/mixed-model-v1/*"), ROOT / "experiments/scenarios.json"])
         # DT queue imports the root methods before switching to the frozen BERT runner.
-        if not a.dt_ablation and all(prefix.startswith("bert-") for prefix in jobs):
+        if not (a.dt_ablation or a.single_g1) and all(prefix.startswith("bert-") for prefix in jobs):   # single-g1 imports root DT hp
             common = {"core/__init__.py", "core/data.py", "scripts/build_l4_fl.py", "scripts/run_local_guarded.py"}
             files = [file for file in files if file.relative_to(ROOT).parts[0] in ("bert", "knowledge") or
                      file.relative_to(ROOT).as_posix() in common or file.parent == ROOT / "scripts/compute"]
@@ -96,7 +97,7 @@ for name in jobs:
     assert result["status"] == "done" and result["panel"] == 200, name
     assert result["rows"]["panel_ids_sha256"] == hashlib.sha256(ids.astype(np.int64).tobytes()).hexdigest(), name
     assert {"bootstrap", "r1.train", "r2.train"} <= {row["phase"] for row in result["ops"]}, name
-''' if a.dt_ablation or a.mixed_g1 else ""
+''' if a.dt_ablation or a.mixed_g1 or a.single_g1 else ""
     cells = [f'''import base64, hashlib, io, os, subprocess, sys, time, zlib
 from pathlib import Path
 import numpy as np, torch
@@ -125,7 +126,7 @@ half = [jobs[0::2], jobs[1::2]]
 env = dict(os.environ, V4_NPY=str(npy), V4_CACHE=str(cache), PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2",
            MOBIHET_RECOVERY_DIR=str(out / "recovery"), COUNT_TIMEOUT="{a.job_timeout}")
 procs = [subprocess.Popen([sys.executable, "scripts/compute/run_queue.py", "--only", ",".join(h), "--out", str(out),
-                          *{["--mixed-g1"] if a.mixed_g1 else ["--dt-ablation"] if a.dt_ablation else ["--ablation"] if a.ablation else []!r}], cwd=src,
+                          *{["--mixed-g1"] if a.mixed_g1 else ["--single-g1"] if a.single_g1 else ["--dt-ablation"] if a.dt_ablation else ["--ablation"] if a.ablation else []!r}], cwd=src,
                           env=dict(env, CUDA_VISIBLE_DEVICES=str(g)), stdout=open(out / f"worker{{g}}.log", "w"), stderr=subprocess.STDOUT)
          for g, h in enumerate(half) if h]
 rc = [p.wait() for p in procs]

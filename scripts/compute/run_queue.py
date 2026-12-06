@@ -139,11 +139,39 @@ def mixed_g1_jobs():
                                                           else [])], []
 
 
+def single_g1_jobs():
+    """Single-model scenarios re-counted like the mixed g1 recount (owner 06/12/2026: one measurement configuration for every
+    method): group_rows 64 = the batch, so a grouped step holds one client's batch and executed rows equal the method's own rows
+    (no cross-client padding; the 4096 packing executed 3.77x the real rows on this panel). Same panel, seed 42, 2 rounds and
+    50-round schedule as before; the 14 baselines and the four MobiHet DT arms (methods/mobihet_dtabl.HP, production hp
+    MOBIHET_HP with its group_rows 4096 overridden to 64). DT keeps --compile like the production runner (count mode is eager)."""
+    sys.path.insert(0, str(ROOT))
+    from methods.mobihet_dtabl import HP
+    from scripts.build_l4_fl import MOBIHET_HP
+    G = ["group_rows=64", "seed=42"]
+    for scen, bb in {"dags-base": "dagsnet", **BACKBONES}.items():
+        for m in BASE:
+            yield f"{scen}-{m}-g1", ROOT, ["scripts/run_fl.py", "--backbone", bb, "--method", m, "--rounds", "50",
+                                           "--stop-after", "2"], G
+    for m in BASE:
+        yield f"bert-{m}-g1", ROOT / "bert", ["scripts/run_fl.py", "--method", m, "--rounds", "50", "--stop-after", "2"], G
+    bert = bert_source("bert-dtabl-source", ("mobihet_dtabl.py", "mobihet_gen.py")) if any(
+        p.startswith("bert-dtabl") for p in ONLY) else None
+    for arm, settings in HP.items():
+        sets = [*MOBIHET_HP, "seed=42", *settings, "group_rows=64"]
+        if bert is not None and (bert / "scripts/run_t3.py").is_file():
+            yield f"bert-dtabl-{arm}-g1", bert, ["scripts/run_t3.py", "--method", "mobihet_dtabl", "--rounds", "50",
+                                                 "--until", "2", "--compile"], [*sets, "eval_rows=8192"]
+        for scen, bb in {"dags-base": "dagsnet", **BACKBONES}.items():
+            yield f"{scen}-dtabl-{arm}-g1", ROOT, ["scripts/run_fl.py", "--backbone", bb, "--method", "mobihet_dtabl",
+                                                   "--rounds", "50", "--stop-after", "2", "--compile"], sets
+
+
 def run(name, repo, base, sets):
     res, log, out = OUT / f"{name}.count.json", OUT / f"{name}.count.log", OUT / name
     if res.exists() and json.loads(res.read_text()).get("status") in ("done", "oom"):
         return "skip"
-    if name.endswith("-canperfl"):                                    # FedAvg r1-50 measured as <scen>-fedavg; here the
+    if name.removesuffix("-g1").endswith("-canperfl"):                # FedAvg r1-50 measured as <scen>-fedavg; here the
         init = OUT / f"{name}-init"                                   # 10 fine-tune epochs start from a relabelled r1 state
         proxy = init / "fedavg-r50-proxy.pt"
         if not proxy.exists():
@@ -177,7 +205,8 @@ def run(name, repo, base, sets):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(ROOT))
-    queue = (mixed_g1_jobs if "--mixed-g1" in ARGS else dt_ablation_jobs if "--dt-ablation" in ARGS
+    queue = (mixed_g1_jobs if "--mixed-g1" in ARGS else single_g1_jobs if "--single-g1" in ARGS
+             else dt_ablation_jobs if "--dt-ablation" in ARGS
              else ablation_jobs if "--ablation" in ARGS else jobs)
     for name, repo, base, sets in queue():
         if name.startswith(ONLY):
