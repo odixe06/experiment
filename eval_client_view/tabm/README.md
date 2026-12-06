@@ -1,13 +1,13 @@
 # Eval client view — tabm (5k)
 
-**29/36** ô chính thức đã ghép đủ 5.343 model × 9.347.679 dòng test. Macro-F1 gộp từ CM của mọi model client; `p10` = phân vị 10 của macro-F1 theo client. Sinh bằng `python scripts/build_eval_client_view.py`; số đầy đủ ở [results.csv](results.csv).
+**30/36** ô chính thức đã ghép đủ 5.343 model × 9.347.679 dòng test. Macro-F1 gộp từ CM của mọi model client; `p10` = phân vị 10 của macro-F1 theo client. Sinh bằng `python scripts/build_eval_client_view.py`; số đầy đủ ở [results.csv](results.csv).
 
 | Phương pháp | View | s41 F1 macro | s42 F1 macro | s43 F1 macro | p10 client (s41/s42/s43) |
 |---|---|---|---|---|---|
 | fedproto | client_proto | 0.42310 | 0.42726 | chờ | 0.141 / 0.164 / — |
 | fedtgp | client_proto | 0.41571 | chờ | 0.41389 | 0.066 / — / 0.071 |
 | tinyproto | client_proto | 0.38286 | 0.37170 | chờ | 0.094 / 0.092 / — |
-| pfedes | client | 0.45663 | 0.46967 | chờ | 0.101 / 0.108 / — |
+| pfedes | client | 0.45663 | 0.46967 | 0.45995 | 0.101 / 0.108 / 0.106 |
 | v2x_htfl | client | 0.44639 | 0.42220 | 0.43258 | 0.125 / 0.118 / 0.128 |
 | apfed | client | 0.84286 | 0.84768 | 0.84336 | 0.839 / 0.844 / 0.839 |
 | nilm | client | 0.47927 | 0.48669 | 0.48067 | 0.101 / 0.108 / 0.106 |
