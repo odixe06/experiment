@@ -48,7 +48,7 @@ project,scenario,method,seed,round,ref,release,files,bytes,backup,evidence
 5k,bert,perfedskd,42,50,DVC:bert/artifacts/baseline-pulls.dvc,dvc-backup-20261129,,,VERIFIED,dvc-backup-20261129
 5k,bert,perfedskd,43,50,datle211206/sorrel-tidemill/1,checkpoints-5k-rerun-20261204,4,1665674747,VERIFIED,runs/rerun-dec04/receipts/5k-bert-perfedskd-s43-r050.json
 5k,bert,pfedes,41,50,DVC:artifacts/checkpoints-local-2026-11-26.dvc ; DVC:artifacts/checkpoints-local-2026-11-26.dvc ; DVC:artifacts/checkpoints-local-2026-11-26.dvc,dvc-backup-20261129,,,VERIFIED,dvc-backup-20261129
-5k,bert,pfedes,42,50,DVC:bert/artifacts/baseline-pulls.dvc,,,,RERUN_IN_PROGRESS,old run: global models only; rerun buidinh0303/hollyhock-weir/1
+5k,bert,pfedes,42,50,DVC:bert/artifacts/baseline-pulls.dvc,,,,RERUN_IN_PROGRESS,old run: global models only; rerun buidinh0303/quillwort-sluice/1
 5k,bert,pfedes,43,50,DVC:bert/artifacts/baseline-pulls.dvc,dvc-backup-20261129,,,VERIFIED,dvc-backup-20261129
 5k,bert,tinyproto,41,50,DVC:bert/artifacts/baseline-pulls.dvc,dvc-backup-20261129,,,VERIFIED,dvc-backup-20261129
 5k,bert,tinyproto,42,50,annhtnt/yarrow-millpond/1,checkpoints-5k-rerun-20261204,4,1676122972,VERIFIED,runs/rerun-dec04/receipts/5k-bert-tinyproto-s42-r050.json

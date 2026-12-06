@@ -4,6 +4,7 @@ project,name,ref,round,kind,release,files,bytes,backup,evidence
 5k,5k-bert-fedtgp-s41-r046,catbaochau/maple-cairn/1,46,session end,checkpoints-5k-rerun-20261204,4,1665157798,VERIFIED,runs/rerun-dec04/receipts/5k-bert-fedtgp-s41-r046.json
 5k,5k-bert-perfedskd-s43-r039,datle211206/tidal-orchid/1,39,session end,checkpoints-5k-rerun-20261204,4,1665661704,VERIFIED,runs/rerun-dec04/receipts/5k-bert-perfedskd-s43-r039.json
 5k,5k-bert-pfedes-s42-r023,buidinh0303/fennel-dock/1,23,session end,checkpoints-5k-rerun-20261204,4,1664997989,VERIFIED,runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r023.json
+5k,5k-bert-pfedes-s42-r047,buidinh0303/hollyhock-weir/1,47,session end,checkpoints-5k-rerun-20261204,4,1665024741,VERIFIED,runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r047.json
 5k,5k-bert-tinyproto-s42-r041,annhtnt/cobalt-wren/1,41,session end,checkpoints-5k-rerun-20261204,4,1676102059,VERIFIED,runs/rerun-dec04/receipts/5k-bert-tinyproto-s42-r041.json
 5k,5k-bert-v2x-htfl-s41-r044,anduyvo06/lilac-quarry/1,44,session end,checkpoints-5k-rerun-20261204,4,1755994867,VERIFIED,runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s41-r044.json
 5k,5k-bert-v2x-htfl-s43-r047,annhannh331/basalt-heron/1,47,session end,checkpoints-5k-rerun-20261204,4,1756001741,VERIFIED,runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s43-r047.json

@@ -12,7 +12,7 @@ kích thước + SHA-256 (asset đổi tên 04/12 vẫn khớp theo byte); ô ch
   từng lưu bank client (`state.pt`/`state_rank1.pt`), nên phải chạy lại (owner 05/12: số chính thức = run có checkpoint).
 
 - **Checkpoint trung gian** (cuối mỗi phiên dùng để nối, cha của chuỗi DT, lịch sử `models/` theo round):
-  [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **30/30 VERIFIED**. Collector `runs/rerun-dec05/collect.py` tự đưa
+  [checkpoint-intermediate.csv](checkpoint-intermediate.csv) — **31/31 VERIFIED**. Collector `runs/rerun-dec05/collect.py` tự đưa
   state cuối phiên lên Release khi báo `NEEDS_CONTINUATION` (receipt `runs/rerun-dec04/receipts/<cell>-rNNN.json`) trước khi push nối.
   DAGSNet APFed s42 `dinhan25/willow-forge/1` bị SIGKILL lúc ghi state R50 nên không có state; lịch sử `models/` đã lưu.
 
