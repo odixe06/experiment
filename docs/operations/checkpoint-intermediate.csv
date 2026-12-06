@@ -1,0 +1,31 @@
+project,name,ref,round,kind,release,files,bytes,backup,evidence
+5k,5k-bert-apfed-s41-r042,khanhmay0304/flb-apfed-s41-p2/1,42,session end,checkpoints-5k-rerun-20261204,4,2487053121,VERIFIED,runs/rerun-dec04/receipts/5k-bert-apfed-s41-r042.json
+5k,5k-bert-apfed-s43-r042,chuchimnon/flb-apfed-s43-p2/1,42,session end,checkpoints-5k-rerun-20261204,4,2487052951,VERIFIED,runs/rerun-dec04/receipts/5k-bert-apfed-s43-r042.json
+5k,5k-bert-fedtgp-s41-r046,catbaochau/maple-cairn/1,46,session end,checkpoints-5k-rerun-20261204,4,1665157798,VERIFIED,runs/rerun-dec04/receipts/5k-bert-fedtgp-s41-r046.json
+5k,5k-bert-perfedskd-s43-r039,datle211206/tidal-orchid/1,39,session end,checkpoints-5k-rerun-20261204,4,1665661704,VERIFIED,runs/rerun-dec04/receipts/5k-bert-perfedskd-s43-r039.json
+5k,5k-bert-pfedes-s42-r023,buidinh0303/fennel-dock/1,23,session end,checkpoints-5k-rerun-20261204,4,1664997989,VERIFIED,runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r023.json
+5k,5k-bert-tinyproto-s42-r041,annhtnt/cobalt-wren/1,41,session end,checkpoints-5k-rerun-20261204,4,1676102059,VERIFIED,runs/rerun-dec04/receipts/5k-bert-tinyproto-s42-r041.json
+5k,5k-bert-v2x-htfl-s41-r044,anduyvo06/lilac-quarry/1,44,session end,checkpoints-5k-rerun-20261204,4,1755994867,VERIFIED,runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s41-r044.json
+5k,5k-bert-v2x-htfl-s43-r047,annhannh331/basalt-heron/1,47,session end,checkpoints-5k-rerun-20261204,4,1756001741,VERIFIED,runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s43-r047.json
+5k,5k-dagsnet-apfed-s42-willow-forge-r050-history,dinhan25/willow-forge/1,50,history,checkpoints-5k-rerun-20261204,1,1824163840,VERIFIED,runs/rerun-dec04/receipts/5k-dagsnet-apfed-s42-willow-forge-r050-history.json
+5k,5k-dagsnet-fedtgp-s41-r050-history,anduyvo06/thistle-gantry/1,50,history,checkpoints-5k-rerun-20261204,1,1745233920,VERIFIED,runs/rerun-dec04/receipts/5k-dagsnet-fedtgp-s41-r050-history.json
+5k,5k-dagsnet-nilm-s42-r037,gialut/harbor-sedge/1,37,session end,checkpoints-5k-rerun-20261204,4,8523690621,VERIFIED,runs/rerun-dec04/receipts/5k-dagsnet-nilm-s42-r037.json
+5k,5k-dagsnet-tinyproto-s41-r050-history,minhgia2026/garnet-spillway/1,50,history,checkpoints-5k-rerun-20261204,1,1747384320,VERIFIED,runs/rerun-dec04/receipts/5k-dagsnet-tinyproto-s41-r050-history.json
+5k,5k-dagsnet-v2x-htfl-s43-r050-history,huynhkyy/copper-fenwick/1,50,history,checkpoints-5k-rerun-20261204,1,1745233920,VERIFIED,runs/rerun-dec04/receipts/5k-dagsnet-v2x-htfl-s43-r050-history.json
+5k,annhannh331--yarrowleaf-barn--1,annhannh331/yarrowleaf-barn/1,48,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/annhannh331--yarrowleaf-barn--1.json
+5k,annhtnt--nutmeg-abbey--1,annhtnt/nutmeg-abbey/1,34,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/annhtnt--nutmeg-abbey--1.json
+5k,buidinh0303--snowdrop-quonset--1,buidinh0303/snowdrop-quonset/1,49,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/buidinh0303--snowdrop-quonset--1.json
+5k,dinhan25--hemlock-mews--1,dinhan25/hemlock-mews/1,43,DT parent/trial,mobihet-dt-5k-20261202,2,1816302988,VERIFIED,mobihet/runs/gen-full/release-receipts/dinhan25--hemlock-mews--1.json
+5k,dinhan25--rosemary-pagoda--1,dinhan25/rosemary-pagoda/1,33,DT parent/trial,mobihet-dt-5k-20261202,2,1816302988,VERIFIED,mobihet/runs/gen-full/release-receipts/dinhan25--rosemary-pagoda--1.json
+5k,heykewtiie--damask-grange--1,heykewtiie/damask-grange/1,34,DT parent/trial,mobihet-dt-5k-20261202,2,1816302988,VERIFIED,mobihet/runs/gen-full/release-receipts/heykewtiie--damask-grange--1.json
+5k,hiulhuy--saffronia-minaret--1,hiulhuy/saffronia-minaret/1,35,DT parent/trial,mobihet-dt-5k-20261202,2,1816302988,VERIFIED,mobihet/runs/gen-full/release-receipts/hiulhuy--saffronia-minaret--1.json
+5k,khanhmay0304--ginseng-hermitage--1,khanhmay0304/ginseng-hermitage/1,47,DT parent/trial,mobihet-dt-5k-20261202,2,3157815146,VERIFIED,mobihet/runs/gen-full/release-receipts/khanhmay0304--ginseng-hermitage--1.json
+5k,minhtriethihi--ironwood-croft--1,minhtriethihi/ironwood-croft/1,48,DT parent/trial,mobihet-dt-5k-20261202,2,3157815146,VERIFIED,mobihet/runs/gen-full/release-receipts/minhtriethihi--ironwood-croft--1.json
+5k,nguyenminhtran060113--oakmoss-turret--1,nguyenminhtran060113/oakmoss-turret/1,33,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/nguyenminhtran060113--oakmoss-turret--1.json
+5k,nguyenminhtran060113--summit-bastion--1,nguyenminhtran060113/summit-bastion/1,38,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/nguyenminhtran060113--summit-bastion--1.json
+5k,odixe0502--goldenrod-cabin--1,odixe0502/goldenrod-cabin/1,48,DT parent/trial,mobihet-dt-5k-20261202,2,3157815146,VERIFIED,mobihet/runs/gen-full/release-receipts/odixe0502--goldenrod-cabin--1.json
+5k,takids1909--bergamot-rotunda--1,takids1909/bergamot-rotunda/1,33,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/takids1909--bergamot-rotunda--1.json
+5k,takids1909--glimmer-cairnfield--1,takids1909/glimmer-cairnfield/1,37,DT parent/trial,mobihet-dt-5k-20261202,2,4682844794,VERIFIED,mobihet/runs/gen-full/release-receipts/takids1909--glimmer-cairnfield--1.json
+5k,5k-bert-dt-nb-s42-r035-parent-saffronia-minaret,,35,parent (ORICO archive),archive-5k-orico-20261204,2,1816302988,VERIFIED,"live asset, archive 04/12"
+5k,5k-bert-dt-nb-s43-r033-parent-rosemary-pagoda,,33,parent (ORICO archive),archive-5k-orico-20261204,2,1816302988,VERIFIED,"live asset, archive 04/12"
+5k,5k-bert-dt-nb-s43-r043-parent-hemlock-mews,,43,parent (ORICO archive),archive-5k-orico-20261204,2,1816302988,VERIFIED,"live asset, archive 04/12"

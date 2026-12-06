@@ -180,19 +180,77 @@ def ten():
     return out + [seen[k] for k in sorted(seen)]
 
 
-def write(path, rows):
+IFIELDS = ["project", "name", "ref", "round", "kind", "release", "files", "bytes", "backup", "evidence"]
+
+
+def intermediate(official_refs):
+    """Session-end / parent checkpoints used (or kept) to continue a chain, plus per-round model histories."""
+    out = []
+    for p in sorted((ROOT / "runs/rerun-dec04/receipts").glob("5k-*.json")):
+        if p.name.endswith("-r050.json") or "v4npy" in p.name:
+            continue
+        rc = load(p)
+        res = check_receipt("5k", dict(rc, files=rc["files"])) if "history" not in p.name else check_receipt(
+            "5k", dict(rc, files=[dict(f, path="history-" + f["path"]) for f in rc["files"]]))
+        m = re.search(r"-r(\d+)", p.stem)
+        out.append(dict(zip(IFIELDS, ["5k", p.stem, rc["ref"], int(m.group(1)), "history" if "history" in p.name else "session end",
+                                       res[1], res[2], res[3], res[0], f"runs/rerun-dec04/receipts/{p.name}"])))
+    for p in sorted((ROOT.parent / "mobihet/runs/gen-full/release-receipts").glob("*.json")):
+        rc = load(p)
+        if "ref" not in rc or rc["ref"] in official_refs:
+            continue
+        res = check_mobihet(rc)
+        out.append(dict(zip(IFIELDS, ["5k", p.stem, rc["ref"], rc.get("round", ""), "DT parent/trial", res[1], res[2], res[3],
+                                       res[0], f"mobihet/runs/gen-full/release-receipts/{p.name}"])))
+    for p in sorted((DT10 / "release-receipts-dec05").glob("10k-*.json")):
+        if re.search(r"-r050\.json$", p.name) or "smoke" in p.name:
+            continue
+        rc = load(p)
+        if "files" not in rc:
+            continue
+        files = [dict(f, path="history-" + f["path"]) for f in rc["files"]] if "history" in p.name else rc["files"]
+        res = check_receipt("10k", dict(rc, files=files))
+        m = re.search(r"-r(\d+)", p.stem)
+        out.append(dict(zip(IFIELDS, ["10k", p.stem, rc["ref"], int(m.group(1)), "history" if "history" in p.name else "session end",
+                                       res[1], res[2], res[3], res[0], f"runs/mobihet-dt-single-10k-20261202/release-receipts-dec05/{p.name}"])))
+    for scope in ("5k", "10k"):   # parents archived 04/12 from ORICO (asset names carry "-parent-")
+        groups = {}
+        for (s, name), live in ASSETS.items():
+            if s == scope and "-parent-" in name and "archive" in live[0]:
+                groups.setdefault(re.sub(r"-state(_rank\d)?\.pt.*$", "", name), []).append((name, live))
+        for g, items in sorted(groups.items()):
+            m = re.search(r"-r(\d+)-", g)
+            out.append(dict(zip(IFIELDS, [scope, g, "", int(m.group(1)) if m else "", "parent (ORICO archive)", items[0][1][0],
+                                           len({re.sub(r"\.(zst|part\d+).*$", "", n) for n, _ in items}),
+                                           sum(x[1][1] for x in items), "VERIFIED", "live asset, archive 04/12"])))
+    out.append(dict(zip(IFIELDS, ["10k", "10k-mixed-case1-dt-s42-r043", "khunglongtrex/teasel-causeway/1", 43, "session end",
+                                   "", "", "", "LOST", "account dropped before pull; chain replaced by yarrow-causey -> causey-moorland1"])))
+    return out
+
+
+def write(path, rows, fields=FIELDS):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
 
 
 if __name__ == "__main__":
     from collections import Counter
+    official = set()
     for name, rows, base in (("5k", five(), ROOT), ("10k", ten(), TEN)):
         write(base / "docs/operations/checkpoint-inventory.csv", rows)
+        official |= {r["ref"] for r in rows}
         print(name, len(rows), dict(Counter(r["backup"] for r in rows)))
         for r in rows:
             if r["backup"] != "VERIFIED":
                 print("  ", r["backup"], r["scenario"], r["method"], r["seed"], r["ref"], r["evidence"])
+    inter = intermediate(official)
+    for scope, base in (("5k", ROOT), ("10k", TEN)):
+        rows = [r for r in inter if r["project"] == scope]
+        write(base / "docs/operations/checkpoint-intermediate.csv", rows, IFIELDS)
+        print(scope, "intermediate", len(rows), dict(Counter(r["backup"] for r in rows)))
+        for r in rows:
+            if r["backup"] != "VERIFIED":
+                print("  ", r["backup"], r["name"], r["ref"], r["evidence"])
