@@ -36,6 +36,10 @@ thì đếm trên Kaggle T4 (cùng counter ⇒ cùng số op).
 - Panel 200 xe (fold train 1.476.064 dòng, chọn theo 10 tầng kích thước, seed 7), 2 round eager, round 2 = trạng thái ổn định;
   **`group_rows` yêu cầu 4.096** (owner 20/11). Mixed áp cap riêng 256 cho nhóm BERT trong cả baseline và L4. Một số trace BERT lịch sử đếm ở 2.048 rồi quy đổi theo số dòng executed. Engine grouped đệm client theo nhóm ⇒ số dòng executed > dòng thật;
   cùng engine cho mọi phương pháp của một kịch bản nên tỷ lệ × FedAvg so sánh được.
+- **Mixed đếm lại g1 (owner 04/12, vào bảng 06/12):** mỗi bước grouped chỉ một client (`group_rows` 64 = batch), dòng
+  executed chỉ hơn dòng thật 0,48 % (bản 4.096 cũ: 6,6–19×). Trace `runs/compute-mixed-g1-dec04/pulls/` (`report.py`/`report_detail.py`
+  nhận hậu tố `-g1`). Đối chiếu từng op: chi phí/dòng mixed = model gốc + adapter (projection → 128, classifier 128 → 16), khớp giải tích.
+  Các kịch bản đơn model vẫn đếm ở 4.096 (đệm 3,77×): tỷ lệ × FedAvg đúng, tổng Tops tuyệt đối bị thổi theo đệm.
 - **Tổng FL** = bootstrap + 50 × (train + ngoài train). CANPerFL = tổng FedAvg + 10 epoch fine-tune (đếm bằng state FedAvg 1 round gắn nhãn
   r50; FLOP/epoch không phụ thuộc trọng số).
 - Job OOM trên GPU local 4 GB (FeatureBERT, mixed, DAGSNet NILM, nửa CNN-BiGRU) đếm trên Kaggle T4 cùng harness ở 4.096
@@ -62,14 +66,14 @@ Tổng FL 50 round, đơn vị: **× FedAvg cùng kịch bản** (đơn model); 
 | FD-IDS | 1.325 | 1.319 | 1.335 | 1.380 | 1.394 | 1.321 | N/A | N/A | N/A |
 | APFed_LDwCBN | 1.993 | 2.000 | 1.981 | 1.919 | 1.948 | 1.999 | N/A | N/A | N/A |
 | LwFedNIDS | 0.107 | 0.154 | 0.278 | 0.512 | 0.244 | 0.108 | N/A | N/A | N/A |
-| V2X-HtFL | 1.139 | 1.102 | 1.206 | 3.853 | 1.394 | 1.107 | 11653.0 | 187.8 | 7243.0 |
+| V2X-HtFL | 1.139 | 1.102 | 1.206 | 3.853 | 1.394 | 1.107 | 2843.8 | 26.8 | 1295.6 |
 | CANPerFL | 1.200 | 1.200 | 1.200 | 1.200 | 1.200 | 1.200 | N/A | N/A | N/A |
-| TinyProto | 1.102 | 1.101 | 1.108 | 1.144 | 1.130 | 1.101 | 11596.5 | 100.3 | 7157.9 |
-| pFedES | 2.638 | 2.751 | 2.892 | 3.642 | 3.383 | 2.675 | 28754.3 | 115.3 | 18042.4 |
+| TinyProto | 1.102 | 1.101 | 1.108 | 1.144 | 1.130 | 1.101 | 2835.7 | 13.8 | 1284.6 |
+| pFedES | 2.638 | 2.751 | 2.892 | 3.642 | 3.383 | 2.675 | 5571.9 | 12.7 | 2531.4 |
 | NILM-FL | 2.000 | 2.000 | 2.010 | 2.008 | 2.005 | 2.000 | N/A | N/A | N/A |
-| FedTGP | 1.103 | 1.101 | 1.110 | 1.178 | 1.134 | 1.101 | 11596.9 | 100.7 | 7158.3 |
+| FedTGP | 1.103 | 1.101 | 1.110 | 1.178 | 1.134 | 1.101 | 2836.2 | 14.2 | 1285.0 |
 | PerFed-SKD | 1.426 | 1.419 | 1.433 | 1.480 | 1.505 | 1.422 | N/A | N/A | N/A |
-| FedProto | 1.000 | 1.000 | 1.006 | 1.033 | 1.010 | 1.000 | 10831.8 | 96.4 | 6818.6 |
+| FedProto | 1.000 | 1.000 | 1.006 | 1.033 | 1.010 | 1.000 | 2071.0 | 9.8 | 945.2 |
 | *FedAvg tổng (Tops)* | 3944.8 | 11785.5 | 29.4 | 7.5 | 11.1 | 7219.4 |  |  |  |
 
 <!-- compute:end -->

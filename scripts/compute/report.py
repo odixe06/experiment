@@ -27,6 +27,7 @@ def scen_method(name):
     # archived (../mobihet/archive/l4-la-20261124/) and skipped here.
     if name.endswith("-mobihet_l4") or name.startswith("bert-mh") or name.startswith("dags-mh") or name == "dags-fedavg" or name.endswith("-init"):
         return None, None
+    name = name.removesuffix("-g1")   # 06/12: mixed recount, 1 client per group (no padding), runs/compute-mixed-g1-dec04
     m = re.match(r"(dags-base|bert|tabm|sae|mlp|cnn-bigru|mixed-case[123])-(.+)$", name)
     if not m:
         return None, None
@@ -96,7 +97,17 @@ for scen, rs in rows.items():
                         r.get("executed_rows", ""), r.get("useful_rows", ""), r["source"]])
     summary[scen] = rs
 
-# generated block of docs/research/compute.md: x FedAvg (single-model) / total Top (mixed)
+# generated block of docs/research/compute.md: x FedAvg (single-model) / total Top (mixed).
+# Scenarios without traces in this run are read back from their compute.csv, so a run over some count dirs only (e.g. the mixed g1 recount) keeps the other scenarios.
+for s in SPEC["scenarios"]:
+    path = ROOT / "experiments" / s / "compute.csv"
+    if s not in summary and path.exists():
+        with open(path, newline="", encoding="utf-8") as f:
+            summary[s] = {r["method"]: dict(status=r["status"], total=float(r["total_tops"]) * T if r["total_tops"] else None)
+                          for r in csv.DictReader(f)}
+        fed = summary[s].get("fedavg", {}).get("total")
+        for r in summary[s].values():   # x_fedavg in the CSV is rounded to 4 decimals; 6 significant digits of the totals keep 3
+            r["x_fedavg"] = r["total"] / fed if fed and r["total"] else None
 doc = ROOT / "docs/research/compute.md"
 scens = [s for s in SPEC["scenarios"] if s in summary]
 L = ["<!-- compute:begin (scripts/compute/report.py) -->", "",
@@ -115,7 +126,7 @@ for m in SPEC["methods"][1:]:
         else:
             cells.append(f"{r['x_fedavg']:.3f}" if r.get("x_fedavg") else "")
     L.append(f"| {SPEC['names'][m]} | " + " | ".join(cells) + " |")
-fedrow = [f"{(summary[s]['fedavg']['bootstrap'] + 50 * (summary[s]['fedavg']['train'] + summary[s]['fedavg']['other'])) / T:.1f}"
+fedrow = [f"{summary[s]['fedavg']['total'] / T:.1f}"
           if summary[s].get("fedavg", {}).get("status") == "done" else "" for s in scens]
 L += ["| *FedAvg tổng (Tops)* | " + " | ".join(fedrow) + " |", "", "<!-- compute:end -->"]
 text = doc.read_text(encoding="utf-8")

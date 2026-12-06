@@ -34,7 +34,7 @@ COMPLEXITY = {
 }
 SIDES = ("client", "server", "other", "unattributed", "bootstrap", "preprocessing", "evaluation")
 CONVENTIONS = ("formula", "arithmetic_estimate", "element_work")
-PREFIX = re.compile(r"(dags-base|bert|tabm|sae|mlp|cnn-bigru|mixed-case[123])-(.+)\.count\.json$")
+PREFIX = re.compile(r"(dags-base|bert|tabm|sae|mlp|cnn-bigru|mixed-case[123])-(.+?)(?:-g1)?\.count\.json$")  # -g1: mixed recount 06/12
 
 @contextmanager
 def atomic_csv(path):
@@ -85,7 +85,9 @@ def trace(path):
         if not any(r["phase"] == phase and "/backward" in r["scope"] and r["convention"] == "formula"
                    and r["operations"] for r in value["detail"]):
             raise ValueError(f"{path}: no formula FLOPs in training backward")
-    if value["panel"] != 200 or value["rows"]["group_rows_requested"] != 4096:
+    # 06/12: the mixed g1 recount packs one client per group (requested 64 rows, no padding between clients).
+    packing = 64 if path.name.endswith("-g1.count.json") else 4096
+    if value["panel"] != 200 or value["rows"]["group_rows_requested"] != packing:
         raise ValueError(f"{path}: wrong comparison panel or packing")
     return value, values
 

@@ -40,8 +40,9 @@ chiếu đến R50 từ preprocessing + bootstrap + R1 + 49 × R2, bỏ eval và
 
 - DAGSNet, FeatureBERT và CNN-BiGRU có G0 khoảng 1,09× DT, NB khoảng 2,18–2,19× DT.
 - Ba mixed case có G0 khoảng 0,51–0,53× DT, NB khoảng 1,00–1,07× DT. **Bỏ (owner 04/12):** số mixed này đếm dòng executed
-  có padding giữa client (DT/NC 13–19,4× dòng thật, G0 6,6–9,4×). Đang đếm lại cả 5 baseline và 4 arm với 1 client/nhóm trên Kaggle:
-  `minhgia2026/fernbrake-count-c1/1`, `huynhkyy/dovecote-count-c2/1`, `anduyvo06/marram-count-c3/1`.
+  có padding giữa client (DT/NC 13–19,4× dòng thật, G0 6,6–9,4×). Đếm lại với 1 client/nhóm trên Kaggle (`fernbrake`, `dovecote`,
+  `marram`): 15 baseline đã vào bảng compute (06/12); arm đủ ở case2, case3 thiếu NC, case1 thiếu cả 4 (timeout 5.400 s/job).
+  06/12 đếm bù `anduyvo06/kestrel-count-c1a/1` (case1 DT, G0 + case3 NC) và `huygia1611/heron-count-c1b/1` (case1 NB, NC), timeout 11 h.
 - NC làm tròn 1,00× DT ở cả sáu kịch bản. Sáu gói trace và CSV đã được xác minh trên [GitHub Release draft](https://github.com/odixe06/experiment/releases/tag/untagged-a1fd98443308cec74429).
 
 ## Performance R50 (Macro-F1 ± SD)

@@ -20,6 +20,15 @@ Lịch sử: [chi tiết trước khi tắt máy 06/12](../archive/continue-2026
 - **10k DT PASS 12/15:** thêm BERT s41 relay `minhtriethihi/bittern-quayside/1` R50. Phiên nối mixed1 s43 đã push
   `takids1909/gentian-moorland1/1` (RUNNING, từ R42; driver sửa slug trùng `causey-moorland1` với mixed1 s42). BERT s43
   `khanhmay0304/shelduck-pergola/1` dừng R48 (state trên Release) → driver tự push nối vòng sau (≥15 phút). Còn chạy: mixed1 s41 `sunny070306/savanna-moorland1/1`.
+- **Compute mixed g1 (06/12):** 5k: 15 baseline g1 đã vào `experiments/mixed-case*/compute*.csv` + bảng `compute.md`.
+  Đếm bù 5 arm DT (timeout 5.400 s cũ): `anduyvo06/kestrel-count-c1a/1` (case1 DT + G0, case3 NC) và `huygia1611/heron-count-c1b/1`
+  (case1 NB + NC), collector `runs/compute-mixed-g1-dec04/collect-only.sh` (pull về `pulls/<slug>`). Xong → cập nhật
+  `experiments/mobihet-dt-compute-5k.csv` + đoạn compute trong `mobihet-ablation.md` từ trace g1 (case2 đã đủ, CSV tạm `mixed-case2-g1-r50.csv`).
+  10k: 13/15 baseline g1 đã thay trong `reports/10k-mixed-10k-compute.csv` (bản cũ ở `reports/archive/`). V2X-HtFL case1 lỗi gate AMP vì
+  build từ source a3 → build lại từ source a4 (loss scale 1024): `hiulhuy/...case1-v2x-htfl-s42-g1a4-flops/1`, case3 cùng lý do
+  `datninhz/...case3-v2x-htfl-s42-g1a4-flops/1`; collector `runs/mixed-10k-compute-g1-dec05/build_push_collect.py`, xong thì
+  `python runs/mixed-10k-compute-g1-dec05/publish.py && python scripts/experiments_status.py` (cwd 10k). Chọn account theo lịch sử
+  queue registry (push → RUNNING đầu tiên).
 - `kernel_registry.py active --refresh` chết vì `TimeoutExpired` một account (`_query`); `active` (cache) đọc được.
 
 ## Trạng thái 06/12 14:00 (phiên Claude, trước khi tắt máy)
