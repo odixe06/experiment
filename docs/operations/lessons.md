@@ -289,3 +289,9 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   (16 range HTTP, ghi theo offset) ≈ 13 MB/s, digest khớp. Bundle tách part tên `X.partNNN.tar.zst`: gom part bằng
   `re.sub(r"\.part\d+(?=\.tar)", "", name)` rồi `cat` theo thứ tự trước `zstd` — giải nén từng part riêng báo "unsupported format".
   Pattern `wandb_api_key` trần khớp cả dòng cảnh báo của wandb ("Consider setting the WANDB_API_KEY…"): xem ngữ cảnh (che hex) trước khi kết luận.
+
+- **06/12 — `heron-count-c1b/1` ERROR nhưng số đếm đúng.** Cell verify cuối notebook đếm (build_kaggle_count `--mixed-g1`) tìm
+  `<job>.count.json`, queue mixed-g1 ghi `<job>-g1.count.json` → FileNotFoundError sau khi 2 job đã `rc 0`. Trace NB/NC:
+  status done, panel 200, panel sha trùng mọi trace mixed-case1 g1, `group_rows 64`, đệm 0,24 %. ERROR của notebook đếm:
+  đọc log tới cell lỗi trước khi coi là hỏng. Builder đã sửa (verify nhận cả hậu tố `-g1`); `kestrel-count-c1a/1` (build cũ) sẽ
+  ERROR cùng cách — kiểm trace như trên rồi dùng.

@@ -92,8 +92,9 @@ print("embedded source", len(blob), "files, sha256", "{src_sha}"[:16])'''
 subprocess.run(["git", "-C", str(src), "checkout", "-q", "{sha}"], check=True)
 print(subprocess.run(["git", "-C", str(src), "log", "-1", "--format=%H %s"], capture_output=True, text=True).stdout)'''
     verify = '''import json
-for name in jobs:
-    result = json.loads((out / f"{name}.count.json").read_text())
+for name in jobs:   # mixed-g1 queue writes <job>-g1.count.json (heron-count-c1b/1 ERROR 06/12: counts fine, check looked for <job>)
+    path = out / f"{name}.count.json"
+    result = json.loads((path if path.exists() else out / f"{name}-g1.count.json").read_text())
     assert result["status"] == "done" and result["panel"] == 200, name
     assert result["rows"]["panel_ids_sha256"] == hashlib.sha256(ids.astype(np.int64).tobytes()).hexdigest(), name
     assert {"bootstrap", "r1.train", "r2.train"} <= {row["phase"] for row in result["ops"]}, name

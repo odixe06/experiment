@@ -13,7 +13,8 @@ DT 5k (DT/G0/NB/NC đơn model) và DT 10k (9 kịch bản, kể cả ô DT bổ
 Chạy thử local đều PASS: TabM FedAvg/CANPerFL/DT 5k g1 (đệm 0,4–0,7 %), DT MLP 10k g1 (R50 12,154 → 2,099 TFLOP: bản cũ đệm 6,5×).
 
 Kernel đang chạy (collector):
-- 5k mixed arm: `anduyvo06/kestrel-count-c1a/1`, `huygia1611/heron-count-c1b/1` → `runs/compute-mixed-g1-dec04/collect-only.sh`.
+- 5k mixed arm: `huygia1611/heron-count-c1b/1` ERROR ở cell verify (tên thiếu `-g1`), trace NB/NC mixed-case1 hợp lệ, đã kéo về
+  `runs/compute-mixed-g1-dec04/pulls/`; `anduyvo06/kestrel-count-c1a/1` RUNNING (sẽ ERROR cùng lỗi, trace dùng được) → `collect-only.sh`.
 - 10k V2X g1a4: `hiulhuy/mix128-10k-case1-v2x-htfl-s42-g1a4-flops/1`, `datninhz/…case3…g1a4-flops/1` →
   `runs/mixed-10k-compute-g1-dec05/build_push_collect.py` (xong: `publish.py` + `scripts/experiments_status.py`, cwd 10k).
 - 10k DT g1: `nlphk252/dt10k-g1count-a/1` (DAGSNet|BERT), `trietbackup/dt10k-g1count-b/1` (CNN-BiGRU|mixed2,tabm,sae,mlp),
