@@ -71,3 +71,17 @@ for other pairs and recovered interrupted pushes. Status, pull and quota calls c
 - Compare kernels of the same window and accelerator first, and whether the long queue is a second slot. Keep one accepted
   version; queue time alone never justifies cancel, re-push or an account change. A support report carries the exact ref,
   accelerator, push time, status timeline and comparable runs.
+
+## Cancel a kernel
+
+Cancel only on the owner's decision, after the replacement (if any) is accepted. Neither API nor MCP can cancel a CLI-pushed
+kernel: `cancel_notebook_session` needs a `kernelSessionId` that no read returns. Delete the kernel instead (verified 07/12/2026 on
+a QUEUED kernel; quota unchanged):
+
+1. Check that it holds no output or checkpoint you must keep: deletion removes every version.
+2. `kaggle_as.py <owner> -- kaggle kernels delete -y <owner>/<slug>` → `deleted successfully`.
+3. Verify: `kaggle kernels status` now answers `Permission 'kernels.get' was denied`; GPU quota (`kaggle_quota.py --users <owner>`)
+   matches the value before the push.
+4. Close the ref in the registry so `slots` stops counting it: append
+   `{"at": ..., "exact": "<owner>/<slug>/<v>", "kind": "status", "status": "CANCELLED", "note": "<why>"}` to `events.jsonl`.
+   Move the ref to the project ledger's archive with the replacing exact ref.
