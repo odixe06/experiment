@@ -6,7 +6,7 @@ thì đếm trên Kaggle T4 (cùng counter ⇒ cùng số op).
 
 ## Đọc bảng
 
-- `compute.csv` dùng quy ước g1 cho FeatureBERT, TabM và ba mixed case. Các bảng đơn backbone còn lại đang dùng phép đo lịch sử. `compute-detail.csv` lưu FLOP công thức, phần số học ước tính, công việc phần tử, attribution, nguồn và trạng thái kiểm chứng.
+- `compute.csv` dùng quy ước g1 (`group_rows` 64) cho **cả 9 kịch bản** (chốt 08/12; CNN-BiGRU NILM-FL cuối cùng từ `levanloc1806/willow-ferry/1`). `compute-detail.csv` lưu FLOP công thức, phần số học ước tính, công việc phần tử, attribution, nguồn và trạng thái kiểm chứng.
 - Tổng chi tiết dùng FLOP công thức cộng ước tính số học, đơn vị 10¹². Cột `total_element_work_tops` ghi sao chép, index, sắp xếp, RNG và các op không nằm trong nhóm số học có công thức. Đọc `unattributed` để thấy phần chưa có biên client/server rõ. Các nhãn đều gán theo hoạt động đang chạy.
 - Phép đo mới ghi ATen dispatch theo pha, scope, thiết bị và tên op. Tích lũy mỗi dispatch vào đúng một scope. Trình lập bảng kiểm tổng trace chi tiết bằng tổng coarse cho từng pha và thiết bị. TorchDispatchMode và scope được đưa vào từng luồng Lockstep. CUDA autograd dùng nhãn được chụp ở lệnh backward.
 - Scope con bao gồm forward model, backward, optimizer, teacher, KD, proxy, prototype, server training, model aggregation, global statistics, synthetic data và codec khi có biên riêng trong code. Backward chung của NILM-FL được giữ trong nhóm private/proxy joint. Phép toán chuẩn bị checkpoint, hoạt động NumPy/zlib và network nằm ngoài công thức FLOP. Tensor ops preprocessing đi vào cột riêng. Evaluation báo riêng và được loại khỏi tổng huấn luyện.
@@ -39,7 +39,7 @@ thì đếm trên Kaggle T4 (cùng counter ⇒ cùng số op).
 - **Mixed đếm lại g1 (owner 04/12, vào bảng 06/12):** mỗi bước grouped chỉ một client (`group_rows` 64 = batch), dòng
   executed chỉ hơn dòng thật 0,48 % (bản 4.096 cũ: 6,6–19×). Trace `runs/compute-mixed-g1-dec04/pulls/` (`report.py`/`report_detail.py`
   nhận hậu tố `-g1`). Đối chiếu từng op: chi phí/dòng mixed = model gốc + adapter (projection → 128, classifier 128 → 16), khớp giải tích.
-  FeatureBERT và TabM đã có đủ 14 baseline g1. DAGSNet, CNN-BiGRU, SAE và MLP còn chờ trace g1. [Bảng g4096 đã thay](../../archive/compute-g4096/).
+  Đơn model đếm lại cùng cấu hình (owner 06/12, `runs/compute-single-g1-dec06/`): đủ 14 baseline g1 cho cả 6 backbone (08/12). [Bảng g4096 đã thay](../../archive/compute-g4096/).
 - **Tổng FL** = bootstrap + 50 × (train + ngoài train). CANPerFL = tổng FedAvg + 10 epoch fine-tune (đếm bằng state FedAvg 1 round gắn nhãn
   r50; FLOP/epoch không phụ thuộc trọng số).
 - Job OOM trên GPU local 4 GB (FeatureBERT, mixed, DAGSNet NILM, nửa CNN-BiGRU) đếm trên Kaggle T4 cùng harness ở 4.096
@@ -63,18 +63,18 @@ Tổng FL 50 round, đơn vị: **× FedAvg cùng kịch bản** (đơn model); 
 | FedAvg | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | N/A | N/A | N/A |
 | FedProx | 1.001 | 1.000 | 1.003 | 1.014 | 1.009 | 1.000 | N/A | N/A | N/A |
 | AFPHA_EDL_CMSO | 1.001 | 1.000 | 1.003 | 1.015 | 1.009 | 1.000 | N/A | N/A | N/A |
-| FD-IDS | 1.326 | 1.320 | 1.339 | 1.393 | 1.413 | 1.321 | N/A | N/A | N/A |
-| APFed_LDwCBN | 1.975 | 1.980 | 1.967 | 1.922 | 1.945 | 1.999 | N/A | N/A | N/A |
-| LwFedNIDS | 0.104 | 0.144 | 0.270 | 0.507 | 0.241 | 0.108 | N/A | N/A | N/A |
-| V2X-HtFL | 1.434 | 1.382 | 1.520 | 5.223 | 1.824 | 1.107 | 2791.3 | 26.1 | 1271.1 |
+| FD-IDS | 1.326 | 1.320 | 1.339 | 1.393 | 1.413 | 1.327 | N/A | N/A | N/A |
+| APFed_LDwCBN | 1.975 | 1.980 | 1.967 | 1.922 | 1.945 | 1.979 | N/A | N/A | N/A |
+| LwFedNIDS | 0.104 | 0.144 | 0.270 | 0.507 | 0.241 | 0.103 | N/A | N/A | N/A |
+| V2X-HtFL | 1.434 | 1.382 | 1.520 | 5.223 | 1.824 | 1.395 | 2791.3 | 26.1 | 1271.1 |
 | CANPerFL | 1.200 | 1.200 | 1.200 | 1.200 | 1.200 | 1.200 | N/A | N/A | N/A |
-| TinyProto | 1.386 | 1.381 | 1.394 | 1.470 | 1.481 | 1.101 | 2778.7 | 13.3 | 1258.4 |
-| pFedES | 2.646 | 2.753 | 2.901 | 3.745 | 3.449 | 2.675 | 5450.4 | 12.2 | 2474.2 |
+| TinyProto | 1.386 | 1.381 | 1.394 | 1.470 | 1.481 | 1.388 | 2778.7 | 13.3 | 1258.4 |
+| pFedES | 2.646 | 2.753 | 2.901 | 3.745 | 3.449 | 2.670 | 5450.4 | 12.2 | 2474.2 |
 | NILM-FL | 2.000 | 2.000 | 2.011 | 2.012 | 2.008 | 2.000 | N/A | N/A | N/A |
-| FedTGP | 1.388 | 1.381 | 1.401 | 1.610 | 1.500 | 1.101 | 2779.1 | 13.7 | 1258.8 |
-| PerFed-SKD | 1.705 | 1.694 | 1.718 | 1.809 | 1.869 | 1.422 | N/A | N/A | N/A |
+| FedTGP | 1.388 | 1.381 | 1.401 | 1.610 | 1.500 | 1.389 | 2779.1 | 13.7 | 1258.8 |
+| PerFed-SKD | 1.705 | 1.694 | 1.718 | 1.809 | 1.869 | 1.709 | N/A | N/A | N/A |
 | FedProto | 1.000 | 1.000 | 1.005 | 1.027 | 1.007 | 1.000 | 2025.1 | 9.4 | 923.7 |
-| *FedAvg tổng (Tops)* | 1028.5 | 3114.6 | 7.6 | 1.8 | 2.8 | 7219.4 |  |  |  |
+| *FedAvg tổng (Tops)* | 1028.5 | 3114.6 | 7.6 | 1.8 | 2.8 | 1873.8 |  |  |  |
 
 <!-- compute:end -->
 

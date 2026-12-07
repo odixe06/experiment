@@ -37,8 +37,15 @@ NC = DT về compute (chỉ khác byte). DT đo trực tiếp khớp ước tín
 **Compute g1 trên 2×T4 (06/12)** dùng panel 200 xe, seed 42, `group_rows` 64. Tổng TFLOP = bootstrap + R1 + 49 × R2,
 gồm FLOP công thức và ước tính số học. [CSV theo exact ref](../experiments/mobihet-dt-compute-5k.csv).
 
-- Đã audit đủ 4 arm cho FeatureBERT, TabM, SAE, MLP và ba mixed case (7/9 kịch bản). Trong mixed, NB gấp 1,98–2,08× DT, NC làm tròn 1,00× DT.
-- DAGSNet (`dagsnet-g1count-a` RUNNING) và CNN-BiGRU (`bigru-g1count-a/b/c` RUNNING) trong CSV hiện còn số g4096. [CSV g4096 đã lưu](../archive/compute-g4096/mobihet-dt-compute-5k.csv).
+- Đã audit đủ 4 arm cho **9/9 kịch bản** (6 backbone đơn + ba mixed case; chốt 08/12). Trong mixed, NB gấp 1,98–2,08× DT, NC làm tròn 1,00× DT.
+  [CSV g4096 cũ đã thay](../archive/compute-g4096/mobihet-dt-compute-5k.csv).
+
+| arm (× FedAvg g1) | DAGSNet | FeatureBERT | TabM | SAE | MLP | CNN-BiGRU |
+|---|---|---|---|---|---|---|
+| DT | 0,974× | 0,973× | 1,014× | 1,131× | 1,076× | 0,973× |
+| G0 | 1,000× | 1,000× | 1,007× | 1,007× | 1,005× | 1,000× |
+| NB | 2,014× | 2,022× | 2,098× | 2,302× | 2,206× | 2,021× |
+| NC | 0,974× | 0,973× | 1,015× | 1,135× | 1,078× | 0,973× |
 - Mixed case1 DT/G0 và case3 NC lấy từ `anduyvo06/kestrel-count-c1a/1`. Mixed case1 NB/NC lấy từ `huygia1611/heron-count-c1b/1`.
   Hai notebook báo lỗi cell verify do tên file thiếu hậu tố. Audit trace đã kiểm lại panel, nguồn, packing và tổng op theo pha.
 

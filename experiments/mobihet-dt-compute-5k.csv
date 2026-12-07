@@ -3,10 +3,10 @@ bert,DT,42,200,3031.500034903173,levanloc1806/bert-g1count-c/1
 bert,G0,42,200,3114.58985463655,levanloc1806/bert-g1count-c/1
 bert,NB,42,200,6297.520055423931,levanloc1806/bert-g1count-c/1
 bert,NC,42,200,3031.507720712497,levanloc1806/bert-g1count-c/1
-cnn-bigru,DT,42,200,6434.983974381039,anduyvo06/cobalt-trestle/1
-cnn-bigru,G0,42,200,7027.314970015166,anduyvo06/cobalt-trestle/1
-cnn-bigru,NB,42,200,14103.375934906671,anduyvo06/cobalt-trestle/1
-cnn-bigru,NC,42,200,6434.991660190363,anduyvo06/cobalt-trestle/1
+cnn-bigru,DT,42,200,1824.073553984623,huynhkyy/bigru-g1count-c/1
+cnn-bigru,G0,42,200,1873.8272805303,huynhkyy/bigru-g1count-c/1
+cnn-bigru,NB,42,200,3786.394133114131,huynhkyy/bigru-g1count-c/1
+cnn-bigru,NC,42,200,1824.081239793947,huynhkyy/bigru-g1count-c/1
 dagsnet,DT,42,200,1001.621371613323,trtai0111/dagsnet-g1count-c/1
 dagsnet,G0,42,200,1028.4570720228,trtai0111/dagsnet-g1count-c/1
 dagsnet,NB,42,200,2071.308447975331,trtai0111/dagsnet-g1count-c/1
