@@ -20,11 +20,11 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
   `eval_client/{src,results}`, `ablation/`, `archive/`. 179 bảng trùng SHA-256 trước/sau; sinh lại không đổi byte.
 - **Hồ sơ run đồng nhất (owner 08/12)** — mọi run đúng 5 file `RUN.json`, `metrics-r50.json`, `audit.json`, `checkpoints.json`,
   `rounds.jsonl` (chỉ khác số checkpoint full state); `log/` bỏ; `rounds.jsonl` commit vào Git. 5k **423/423** (405 FL + 18 Centralized mới),
-  10k **324/324**. Round cuối khớp bảng 746/747; ngoại lệ 10k BERT V2X-HTFL s42 (`PROXY_SAME_SEED_HISTORY`, lịch sử kernel chính thức mất).
+  10k **324/324**. Round cuối khớp bảng 747/747.
   - Vì sao trước đây lệch: builder chỉ có ZIP round của DAGSNet/BERT/MobiHet (5k 132/405); `rounds.jsonl` + `log/` bị gitignore; Centralized bị bỏ qua.
   - 5k: 273 lịch sử thiếu lấy từ pull local + DVC `artifacts/5k-final-checkpoints/*` (khôi phục pack 0258–0260 của `dvc-backup-20261129`,
     MD5 khớp) → `scripts/build_rest_rounds_zip.py`; Centralized 50 epoch → `scripts/build_centralized_rounds_zip.py` (DAGSNet s42 = DVC `fl2-central-w1`).
-  - 10k: ZIP cũ gắn nhầm nguồn 4 ô (mixed-case2 FedProto s43 lấy file case1; TinyProto s41 lấy bản `-a3`; BERT pFedES s42/s43 proxy) →
+  - 10k: ZIP cũ gắn nhầm nguồn (mixed-case2 FedProto s43 lấy file case1; TinyProto s41 lấy bản `-a3`; BERT pFedES s42/s43, V2X-HTFL s42) →
     `scripts/fix_rounds_zips_dec08.py` (repo 10k): file chính thức local + `round_history` trong manifest checkpoint Release.
 - Checkpoint 423/423 VERIFIED (không đổi).
 
@@ -54,7 +54,7 @@ Thư mục Drive `1AHt-h76DmJIgqMSqgzP2pvSXqT2FZ0jR` (25 Google Sheets; đọc/g
   hàng bảng cao 18 (tiêu đề hai dòng 32); bỏ cột Heterogeneity ở mixed; bỏ hàng/cột nguồn. Centralized để riêng, không xếp hạng.
 - **Per-round 18 file — sinh lại 08/12:** 57 khối (5k 26, 10k 31: ô rerun/thay ref) ghi lại từ `rounds.jsonl` dossier; mọi tiêu đề khối
   chuẩn hóa `<kịch bản> | <phương pháp> | seed | R1–R50 (CANPerFL + FT1–FT10, Centralized E1–E50) | view | số client`, bỏ nguồn.
-  Xuất lại từ Drive: 747/747 khối khớp dossier từng round và 10 metric; R50 khớp bảng (bảng mixed 5k làm tròn 5 chữ số), trừ 10k BERT V2X-HTFL s42 (proxy).
+  Xuất lại từ Drive: 747/747 khối khớp dossier từng round và 10 metric; R50 khớp bảng (bảng mixed 5k làm tròn 5 chữ số).
 - Repo: Centralized compute khôi phục, tách khỏi xếp hạng (`3071077`).
 
 ## Quyết định chờ owner

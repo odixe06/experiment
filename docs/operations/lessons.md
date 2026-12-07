@@ -4,7 +4,7 @@
   bản `-a3` cũ thay replay) mà vẫn ghi `EXACT`. Chọn nguồn theo đường dẫn chứa slug ref chính thức trước, rồi bắt buộc đủ round và
   mọi metric chung khớp bảng tới nửa đơn vị chữ số cuối; bảng ghi `0.958000` (4 chữ số đệm 0) tính dung sai theo số chữ số thật.
 - 08/12 lịch sử round của run resume trên account cộng tác viên đã mất vẫn còn trong `round_history` của manifest checkpoint
-  (`10k-bert-checkpoint-manifest-*.json` trên Release); `state.pt` không lưu lịch sử. Tìm ở manifest trước khi ghi proxy.
+  (`10k-bert-checkpoint-manifest-*.json` trên Release); `state.pt` không lưu lịch sử. Tìm ở manifest trước khi kết luận lịch sử đã mất.
 
 - 08/12 sửa Google Sheets bằng openpyxl rồi `files.update` (Drive API, upload xlsx, giữ file ID): `delete_rows` không viết lại tham chiếu
   công thức (`=E5+…`, `=C5/$C$6`) → xóa một hàng ghi chú phía trên bảng Compute 10k làm tổng/tỷ lệ lệch hàng trên Drive (~2 phút, đã sửa).

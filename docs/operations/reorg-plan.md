@@ -171,10 +171,8 @@ results/<kịch bản>/runs/<phương pháp>-s<seed>/
 - Checkpoint giữa phiên: ô nào có phiên nối tiếp thì checkpoint session-end của mỗi phiên phải có trên Release.
   Hiện có 31 bản ở 5k và 24 bản ở 10k; 1 bản 10k bị LOST: `teasel-causeway`, account mất trước khi pull, chuỗi đã chạy lại.
   Bản nào chưa lên Release thì upload. Bản không lấy lại được thì ghi rõ lý do trong `checkpoints.json`.
-- Trạng thái 08/12: 5k **423/423** (405 FL + 18 Centralized), 10k **324/324**; round cuối khớp bảng 746/747,
-  ngoại lệ 10k BERT V2X-HTFL s42 (`PROXY_SAME_SEED_HISTORY`: kernel chính thức thuộc account cộng tác viên đã mất, manifest
-  checkpoint không có `round_history`). Nguồn: `scripts/build_rest_rounds_zip.py`, `scripts/build_centralized_rounds_zip.py`
-  (5k), `scripts/fix_rounds_zips_dec08.py` (10k).
+- Trạng thái 08/12: 5k **423/423** (405 FL + 18 Centralized), 10k **324/324**; round cuối khớp bảng 747/747.
+  Nguồn: `scripts/build_rest_rounds_zip.py`, `scripts/build_centralized_rounds_zip.py` (5k), `scripts/fix_rounds_zips_dec08.py` (10k).
 - Script kiểm toàn bộ: mỗi ô có đủ 5 mục; `metrics-r50.json` khớp `results.csv`; sha256 trong `checkpoints.json` khớp asset live trên Release.
 
 ## 6. Thứ tự thực hiện và kiểm tra
