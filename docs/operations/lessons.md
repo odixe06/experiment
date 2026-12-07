@@ -1,5 +1,8 @@
 # Bài học vận hành MobiHet
 
+- 08/12 sửa Google Sheets bằng openpyxl rồi `files.update` (Drive API, upload xlsx, giữ file ID): `delete_rows` không viết lại tham chiếu
+  công thức (`=E5+…`, `=C5/$C$6`) → xóa một hàng ghi chú phía trên bảng Compute 10k làm tổng/tỷ lệ lệch hàng trên Drive (~2 phút, đã sửa).
+  Chỉ xóa hàng dưới mọi hàng công thức; xuất lại sau khi tải lên và chạy bộ đối chiếu số. Sheets API tắt ở project OAuth của rclone.
 - 08/12 `release_index.py --repo <10k>` chạy với `--root` mặc định (repo 5k) đã gắn nhãn theo inventory 5k: 550 asset chính thức 10k
   thành `SUPERSEDED` (commit 10k `283ffcf`), sau đó dossier sinh lại sẽ mất nhãn FINAL. Luôn truyền `--root` là checkout của đúng repo;
   script giờ từ chối khi tên repo và thư mục lệch nhau. So số đếm category với bản index trước khi commit.
