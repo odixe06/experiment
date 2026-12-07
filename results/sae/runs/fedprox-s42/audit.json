@@ -4,10 +4,8 @@
   "method": "fedprox",
   "seed": 42,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::sae-fedprox-s42/hoangdang1711--sae-fl-fedprox-s42-a2--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

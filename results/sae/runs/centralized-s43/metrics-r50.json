@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "centralized",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.922312,
+      "precision_macro": 0.931947,
+      "precision_micro": 0.922312,
+      "precision_weighted": 0.912341,
+      "recall_macro": 0.888026,
+      "recall_micro": 0.922312,
+      "recall_weighted": 0.922312,
+      "f1_macro": 0.891441,
+      "f1_micro": 0.922312,
+      "f1_weighted": 0.900299
+    }
+  }
+}

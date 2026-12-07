@@ -4,10 +4,8 @@
   "method": "apfed",
   "seed": 42,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-METRICS",
+  "rounds_history_source": "5k-rest-rounds.zip::cnn-bigru-apfed-s42/phamquang0606--cnn-bigru-attention-fl-apfed-s42-a2-r2--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

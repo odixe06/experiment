@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "centralized",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.932166,
+      "precision_macro": 0.953281,
+      "precision_micro": 0.932166,
+      "precision_weighted": 0.929897,
+      "recall_macro": 0.903719,
+      "recall_micro": 0.932166,
+      "recall_weighted": 0.932166,
+      "f1_macro": 0.910295,
+      "f1_micro": 0.932166,
+      "f1_weighted": 0.914881
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "centralized",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "cnn-bigru",
+    "method": "centralized",
+    "seed": "42",
+    "round": "50",
+    "ref": "qwerasdf3004/veremi-central-cnn-bigru-attention-e50/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129/cnn-bigru-attention-seed42-v1.zip"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

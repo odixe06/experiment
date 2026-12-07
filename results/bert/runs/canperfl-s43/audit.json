@@ -4,10 +4,8 @@
   "method": "canperfl",
   "seed": 43,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::bert-canperfl-s43/DVC_bert--artifacts--baseline-pulls.dvc/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

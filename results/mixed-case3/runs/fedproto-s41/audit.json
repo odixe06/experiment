@@ -4,10 +4,8 @@
   "method": "fedproto",
   "seed": 41,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::mixed-case3-fedproto-s41/dangthiet--mix128-case3-fedproto-s41-a1-r15--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

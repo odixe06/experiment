@@ -4,10 +4,8 @@
   "method": "mobihet_nb",
   "seed": 41,
   "table_status": "PASS",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::mixed-case2-mobihet_nb-s41/lcsinh--noble-col--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

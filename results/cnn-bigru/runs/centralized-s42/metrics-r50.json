@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "centralized",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.94995,
+      "precision_macro": 0.96112,
+      "precision_micro": 0.94995,
+      "precision_weighted": 0.94698,
+      "recall_macro": 0.94216,
+      "recall_micro": 0.94995,
+      "recall_weighted": 0.94995,
+      "f1_macro": 0.94903,
+      "f1_micro": 0.94995,
+      "f1_weighted": 0.94592
+    }
+  }
+}

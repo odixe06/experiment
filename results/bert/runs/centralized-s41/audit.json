@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "centralized",
+  "seed": 41,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT-EPOCH50",
+  "rounds_history_source": "5k-centralized-rounds.zip::bert-centralized-s41/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

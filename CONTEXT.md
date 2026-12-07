@@ -30,7 +30,7 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT
 
 - **10k — HOÀN TẤT 100%** (repo `experiment_10k_clients`): 297/297 baseline + 27/27 MobiHet DT, checkpoint 333/333, FLOP g1 84/84 + 15/15 + 9/9,
   payload 90/90, hồ sơ run 324/324, Release `results-10k-final`. Reorg đợt 3 xong.
-- **5k:** điểm cuối, biểu đồ 50 round, payload, NB/NC, checkpoint 423/423 VERIFIED, hồ sơ run 405/405 — XONG.
+- **5k:** điểm cuối, biểu đồ 50 round, payload, NB/NC, checkpoint 423/423 VERIFIED, hồ sơ run 423/423 (405 FL + 18 Centralized; 5 file như nhau, `rounds.jsonl` trong Git) — XONG.
   **FLOP g1 9/9 kịch bản** (trace cuối `levanloc1806/willow-ferry/1`, 08/12); MobiHet/ablation g1 đủ 6 backbone + 3 mixed.
   **Reorg đợt 3 xong** (08/12): `results/`, `compute/{src,results}`, `eval_client/{src,results}`, `ablation/`, `archive/`.
 - **Owner 08/12: không push kernel mới.** Eval CPU 5k client **130/297** ô (đủ phạm vi `mlp`, `sae`, `tabm`, `mixed-case2`; ô thiếu = NC ngoài phạm vi).

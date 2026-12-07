@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "centralized",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "centralized",
+    "seed": "41",
+    "round": "50",
+    "ref": "tuntrnhvminh/exp-central-bert-s41-p7/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129/exp-central-bert-s41-p7.tar.zst"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

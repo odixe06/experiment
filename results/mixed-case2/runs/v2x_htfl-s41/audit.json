@@ -4,10 +4,8 @@
   "method": "v2x_htfl",
   "seed": 41,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::mixed-case2-v2x_htfl-s41/hiulhuy--mix128-case2-v2x-htfl-s41-a2--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

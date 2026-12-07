@@ -4,10 +4,8 @@
   "method": "fedproto",
   "seed": 41,
   "table_status": "audited",
-  "rounds_history_status": "MISSING",
-  "rounds_history_source": "MISSING",
+  "rounds_history_status": "EXACT-REF",
+  "rounds_history_source": "5k-rest-rounds.zip::mixed-case1-fedproto-s41/hiulhuy--mix128-case1-fedproto-s41-a1--1/rounds.jsonl",
   "metrics_match_table": true,
-  "missing_fields": [
-    "rounds.jsonl"
-  ]
+  "missing_fields": []
 }

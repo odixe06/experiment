@@ -6,8 +6,9 @@ Layout per official run:
         metrics-r50.json  (10 metrics per view matching official results.csv)
         audit.json        (audit status, rounds verification, missing_fields)
         checkpoints.json  (final + intermediate checkpoints from inventory & releases.csv)
-        rounds.jsonl      (gitignored; populated from verified round-history ZIPs when present)
-        log/              (gitignored; directory for redacted per-session logs)
+        rounds.jsonl      (every round / epoch, from verified round-history ZIPs; tracked in Git since 08/12)
+
+Every official run has exactly these five files (owner 08/12: one structure for all runs, Centralized included; log/ dropped).
 
 Usage:
     python scripts/build_run_dossiers.py [--verify]
@@ -147,8 +148,6 @@ def collect_official_runs(scale: str):
             continue
         for r in csv.DictReader(p.open()):
             m = norm_method(r["method"])
-            if m == "centralized":
-                continue
             s = int(r["seed"])
             v = r["view"]
             if (scen, m, s, v) in supp:
@@ -220,7 +219,6 @@ def main():
     for (scen, method, seed), info in sorted(runs.items()):
         run_dir = ROOT / "results" / scen / "runs" / f"{method}-s{seed}"
         run_dir.mkdir(parents=True, exist_ok=True)
-        (run_dir / "log").mkdir(exist_ok=True)
 
         inv_row = inv.get((scen, method, seed))
         inter_rows = inter.get((scen, method, seed), [])
@@ -295,7 +293,8 @@ def main():
         if args.verify:
             for req in ("RUN.json", "metrics-r50.json", "audit.json", "checkpoints.json"):
                 assert (run_dir / req).is_file(), f"Missing {req} in {run_dir}"
-            assert (run_dir / "log").is_dir()
+            assert (run_dir / "rounds.jsonl").is_file(), f"Missing rounds.jsonl in {run_dir}"
+            assert not (run_dir / "log").exists(), f"Stale log/ in {run_dir}"
             loaded_m = json.loads((run_dir / "metrics-r50.json").read_text())
             for v, vals in info["views"].items():
                 for c, val in vals.items():

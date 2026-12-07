@@ -6,8 +6,8 @@ odixe06/experiment,5k-eval-result,False,5k-eval-client.zip,368640373,FINAL,,,,,"
 odixe06/experiment,5k-eval-result,False,5k-mobihet-ablation-compute-g1.csv,2382,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
 odixe06/experiment,5k-eval-result,False,5k-mobihet-results.csv,7623,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
 odixe06/experiment,5k-eval-result,False,5k-results-tables.zip,98586,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
-odixe06/experiment,5k-eval-result,False,5k-run-dossiers.zip,3609330,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
-odixe06/experiment,5k-eval-result,False,MANIFEST.json,1268,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-run-dossiers.zip,16592759,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,MANIFEST.json,1428,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-ablation.part000.tar.zst,1655295299,ARCHIVE,,,,,archive / recovery
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-archive.part000.tar.zst,1800000000,ARCHIVE,,,,,archive / recovery
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-archive.part001.tar.zst,1800000000,ARCHIVE,,,,,archive / recovery
@@ -368,6 +368,7 @@ odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-bert-v4npy-train_X.npy
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-bert-v4npy-train_Y.npy,37361401,DATA,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-bert-v4npy-train_ids.npy,42872,DATA,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-bert-v4npy-train_off.npy,42880,DATA,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
+odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-centralized-rounds.zip,81120,FINAL,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-dagsnet-apfed-s42-r050-config.json,622,FINAL,dagsnet,apfed,42,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-dagsnet-apfed-s42-r050-models.tar,1824163840,FINAL,dagsnet,apfed,42,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-dagsnet-apfed-s42-r050-rounds.jsonl,107609,FINAL,dagsnet,apfed,42,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
@@ -486,6 +487,7 @@ odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-mixed-case3-dt-g0-s43-
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-mixed-case3-dt-g0-s43-r050-rounds.jsonl,477773,FINAL,mixed-case3,MobiHet-G0,43,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-mixed-case3-dt-g0-s43-r050-state_rank0.pt,1504588749,FINAL,mixed-case3,MobiHet-G0,43,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-mixed-case3-dt-g0-s43-r050-state_rank1.pt,1503775949,FINAL,mixed-case3,MobiHet-G0,43,50,5k rerun/continuation checkpoints + rounds.jsonl bundles
+odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-rest-rounds.zip,12963789,FINAL,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,checkpoints-5k-rerun-20261204,False,5k-single-mobihet-nb-nc-rounds.zip,1100461,FINAL,,,,,5k rerun/continuation checkpoints + rounds.jsonl bundles
 odixe06/experiment,dvc-backup-20261129,False,backup-manifest.json,4585166,FINAL+HISTORY,,,,,DVC backup packs: official cells and history
 odixe06/experiment,dvc-backup-20261129,False,bert-p7-manifest.json,1030,FINAL+HISTORY,,,,,DVC backup packs: official cells and history

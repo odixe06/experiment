@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "centralized",
+  "seed": 42,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT-EPOCH50",
+  "rounds_history_source": "5k-centralized-rounds.zip::mlp-centralized-s42/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

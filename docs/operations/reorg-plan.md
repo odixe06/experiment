@@ -153,17 +153,17 @@ Sinh bằng `scripts/release_index.py`: tách tên asset `<scale>-<kịch bản>
 
 ## 5. Hồ sơ mỗi run — đầy đủ, cùng một mẫu (owner 06/12: chứng minh liêm chính khoa học)
 
-Mỗi ô chính thức (kịch bản × phương pháp × seed) có một bản ghi cùng cấu trúc, ở cả 5k và 10k, kể cả ablation và mixed:
+Mỗi ô chính thức (kịch bản × phương pháp × seed) có một bản ghi cùng cấu trúc, ở cả 5k và 10k, kể cả ablation, mixed và
+Centralized 5k (owner 08/12: mọi run đủ 5 file như nhau, chỉ khác số checkpoint full state; bỏ `log/`; `rounds.jsonl` commit vào Git):
 
 ```
 results/<kịch bản>/runs/<phương pháp>-s<seed>/
   RUN.json          ref Kaggle chính xác của từng phiên (chuỗi parent → con), account, thời gian push/chạy,
                     sha256 notebook + source manifest, config/HP, dataset + fingerprint dữ liệu, seed, round bắt đầu/kết thúc
-  rounds.jsonl      lịch sử 50 round (ghép các phiên; mỗi dòng ghi phiên nguồn)
+  rounds.jsonl      lịch sử mọi round (CANPerFL: 10 round fine-tune; Centralized: 50 epoch); round cuối khớp metrics-r50.json
   metrics-r50.json  10 metric R50 theo view, đúng số trong results.csv
   audit.json        kết quả audit (round liên tục, resume khớp parent, BN/weights, payload, kiểm F1 lại từ confusion)
   checkpoints.json  mọi checkpoint: R50 + checkpoint giữa phiên (session end), mỗi file: release, asset, size, sha256, trạng thái VERIFIED
-  log/              log kernel đã che credential (từng phiên)
 ```
 
 - Sinh bằng một script duy nhất từ nguồn đã audit: receipts, `checkpoint-inventory.csv`, `checkpoint-intermediate.csv`, pull Kaggle,
@@ -171,7 +171,11 @@ results/<kịch bản>/runs/<phương pháp>-s<seed>/
 - Checkpoint giữa phiên: ô nào có phiên nối tiếp thì checkpoint session-end của mỗi phiên phải có trên Release.
   Hiện có 31 bản ở 5k và 24 bản ở 10k; 1 bản 10k bị LOST: `teasel-causeway`, account mất trước khi pull, chuỗi đã chạy lại.
   Bản nào chưa lên Release thì upload. Bản không lấy lại được thì ghi rõ lý do trong `checkpoints.json`.
-- Script kiểm toàn bộ: mỗi ô có đủ 6 mục; `metrics-r50.json` khớp `results.csv`; sha256 trong `checkpoints.json` khớp asset live trên Release.
+- Trạng thái 08/12: 5k **423/423** (405 FL + 18 Centralized), 10k **324/324**; round cuối khớp bảng 746/747,
+  ngoại lệ 10k BERT V2X-HTFL s42 (`PROXY_SAME_SEED_HISTORY`: kernel chính thức thuộc account cộng tác viên đã mất, manifest
+  checkpoint không có `round_history`). Nguồn: `scripts/build_rest_rounds_zip.py`, `scripts/build_centralized_rounds_zip.py`
+  (5k), `scripts/fix_rounds_zips_dec08.py` (10k).
+- Script kiểm toàn bộ: mỗi ô có đủ 5 mục; `metrics-r50.json` khớp `results.csv`; sha256 trong `checkpoints.json` khớp asset live trên Release.
 
 ## 6. Thứ tự thực hiện và kiểm tra
 
@@ -180,5 +184,5 @@ results/<kịch bản>/runs/<phương pháp>-s<seed>/
    link tài liệu dùng `docs_links.py move`.
 3. Đổi nhãn DT → MobiHet trong bảng và tài liệu. Asset release giữ tên cũ; chỉ mục ghi tên mới.
 4. Kiểm tra: `pytest tests`, `python scripts/experiments_status.py --check`, `docs_links.py check`, chạy lại report để số không đổi.
-5. Sinh hồ sơ run (mục 5) cho mọi ô; upload checkpoint giữa phiên còn thiếu; kiểm đủ 6 mục.
+5. Sinh hồ sơ run (mục 5) cho mọi ô; upload checkpoint giữa phiên còn thiếu; kiểm đủ 5 mục.
 6. Viết lại `README.md` (ngắn) + `INDEX.md`; cập nhật CONTEXT/handoff; commit + push từng repo.

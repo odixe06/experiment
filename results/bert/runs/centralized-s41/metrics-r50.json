@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "centralized",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.952405,
+      "precision_macro": 0.960226,
+      "precision_micro": 0.952405,
+      "precision_weighted": 0.949573,
+      "recall_macro": 0.949107,
+      "recall_micro": 0.952405,
+      "recall_weighted": 0.952405,
+      "f1_macro": 0.953442,
+      "f1_micro": 0.952405,
+      "f1_weighted": 0.94978
+    }
+  }
+}
