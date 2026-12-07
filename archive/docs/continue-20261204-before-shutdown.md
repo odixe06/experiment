@@ -10,7 +10,7 @@ Collector, backup và push đã bật lại dưới tên `*-dec04*` trong `~/.co
 
 - **Eval client 5k**: thêm 19 hàng PASS đủ 5.343 model (MLP FedTGP s42/s43, NILM s42, PerFed-SKD s41/s42; SAE FedTGP s43, NILM s41/s42/s43, V2X s41/s43; TabM APFed s41, FedProto s41/s42, NILM s41, PerFed-SKD s41/s43, pFedES s41/s42). Joined ở `runs/client-full-eval-dec03/kaggle-<kịch bản>-<pp>-s<seed>-joined.json`.
 - Đang chạy/chờ collector: TabM FedProto s43 `khunglongtrex/satinflower-dyke/1`, PerFed-SKD s42 `chuchuotdaubep/thistle-boathouse/1` (hai account token DEAD, chưa pull được); continuation APFed s42 `gialut/heron-weighbridge/1`, s43 `tamnp2807/copper-millrace/1`, FedTGP s41/s42/s43 (log `push-tabm-continuations-dec04b.log`). Chưa push: TabM NILM s42/s43, pFedES s43, TinyProto ×3, V2X ×3 (`tabm-wave2-dec04.json`, slot bận vì count mixed).
-- **Nặng**: DAGSNet ~72–99 GPU-s/model eager (≈ 50 h quota/hàng), CNN-BiGRU tương tự; compile FP32 giảm ~1,8×. Partial: DAGSNet FedProto s42 976/5.343, CNN APFed s42 272, s43 240, CNN FedProto s41 560. CNN FedProto s42/s43 lỗi TAR/zstd cũ → cần push lại bằng builder mới. CNN APFed s41 chưa từng push (hai intent lỗi DNS, đã đối chiếu ở `reconciled-intents/`). BERT và mixed chưa có builder. **Chờ owner chốt** cách làm backbone nặng. [Số đo](../../docs/research/client-model-full-test.md#chi-phí-và-tối-ưu-gpu--04122026).
+- **Nặng**: DAGSNet ~72–99 GPU-s/model eager (≈ 50 h quota/hàng), CNN-BiGRU tương tự; compile FP32 giảm ~1,8×. Partial: DAGSNet FedProto s42 976/5.343, CNN APFed s42 272, s43 240, CNN FedProto s41 560. CNN FedProto s42/s43 lỗi TAR/zstd cũ → cần push lại bằng builder mới. CNN APFed s41 chưa từng push (hai intent lỗi DNS, đã đối chiếu ở `reconciled-intents/`). BERT và mixed chưa có builder. **Chờ owner chốt** cách làm backbone nặng. [Số đo](../../eval_client/README.md#chi-phí-và-tối-ưu-gpu--04122026).
 - **TPU**: pilot `cedar-azimuth/1` COMPLETE trên TPU nhưng BF16 mặc định gây lệch; đã ép `highest`. Probe `odixe0502/glacier-tamarack/1` QUEUED, collector `experiment-tpu-device-probe-dec04`. Owner: GPU là production.
 - **Compute mixed**: số executed cũ bị bỏ. Đếm lại 1 client/nhóm (5 baseline + 4 arm) trên Kaggle: `minhgia2026/fernbrake-count-c1/1`, `huynhkyy/dovecote-count-c2/1`, `anduyvo06/marram-count-c3/1`, collector `experiment-compute-mixed-g1-kaggle-dec04b` → `runs/compute-mixed-g1-dec04/pulls/`. Sau khi về: chiếu R50 = preprocessing + bootstrap + R1 + 49×R2 (bỏ eval), thay bảng mixed trong `mobihet-ablation.md`, `compute.md` và `experiments/mobihet-dt-compute-5k.csv`.
 - **Communication**: tính lại 108/108 hàng từ log gốc, khớp CSV. Không đổi số.
@@ -40,7 +40,7 @@ của từng client. CANPerFL dùng model toàn cục ở R50, checkpoint cá nh
 Ưu tiên eval 5k trên Kaggle, tạm dừng GPU local theo yêu cầu owner. Giữ pilot TPU hiện có. Đã audit full-test **37/297 hàng R50**. Danh sách gồm 189 baseline và 108 DT/ablation.
 DAGSNet TinyProto s42 đã xác minh ref `anhtruong1909/fl2-tinyproto-r4/1`, listing output trả 403.
 DAGSNet APFed s42 dừng sau khi ghi metric R50, rank 0 bị SIGKILL lúc ghi checkpoint. DAGSNet NILM s42 có log nối
-`fl2-nilm-r2s2` v1, owner bị che trong archive. [Quy trình và lệnh chạy](../../docs/research/client-model-full-test.md) ·
+`fl2-nilm-r2s2` v1, owner bị che trong archive. [Quy trình và lệnh chạy](../../eval_client/README.md) ·
 [Danh sách hiện tại](../../runs/client-full-eval-dec03/official-plan-live-dec03.json).
 
 | Luồng | Job và trạng thái tại mốc kiểm |
@@ -95,10 +95,10 @@ DAGSNet APFed s42 dừng sau khi ghi metric R50, rank 0 bị SIGKILL lúc ghi ch
 ## Train, nối phiên và audit
 
 - **5k đạt 108/108 ô R50** trong CSV, gồm 27/27 DT và 81/81 G0/NB/NC.
-  `mobihet-dt-full-matrix-dec03-reboot` hoàn tất lúc 20:17:11 +07. Đã đối chiếu từng hàng với biên nhận audit của đúng kernel/version. [CSV](../../experiments/mobihet-dt-results.csv) ·
+  `mobihet-dt-full-matrix-dec03-reboot` hoàn tất lúc 20:17:11 +07. Đã đối chiếu từng hàng với biên nhận audit của đúng kernel/version. [CSV](../results/superseded-20261208/mobihet-dt-results-all-arms.csv) ·
   [Log ma trận](../../../mobihet/runs/gen-full/finish-matrix-dec03-reboot.log) · [Log collect](../../../mobihet/runs/gen-full/watch.log).
-- Baseline 5k đủ seed. FLOP DT/G0/NB/NC chốt **24/24 trace** trên 5k. [Bảng baseline](../../experiments/README.md) ·
-  [CSV FLOP](../../experiments/mobihet-dt-compute-5k.csv) · [CSV communication](../../experiments/mobihet-dt-communication.csv).
+- Baseline 5k đủ seed. FLOP DT/G0/NB/NC chốt **24/24 trace** trên 5k. [Bảng baseline](../../results/README.md) ·
+  [CSV FLOP](../../compute/results/mobihet-compute.csv) · [CSV communication](../results/superseded-20261208/mobihet-dt-communication-all-arms.csv).
 - Đã audit PASS R50 mixed case2 NB s43 `thuyanh316/kingcup-archway/1`, DAGSNet NC s43 `emtrangtri/sorrel-belfry/1`,
   mixed case3 NC s42 `catbaochau/wagtail-dovecote/1`, BERT NB s43 `minhtriethihi/nectar-islet/1` và BERT G0 s43 `huygia1611/quartz-larkspur/1`.
   Ba kernel bị thay thế đã được loại khỏi bảng chính thức theo ledger.

@@ -12,13 +12,13 @@ ORICO đang mount tại `/run/media/odixe/ORICO`. [CONTEXT](../../CONTEXT.md) ·
 2. MobiHet đủ **27/27** hàng R50. `trietbackup/mixmh-case1-s41/1` PASS, macro-F1 0,895531.
    Ma trận chính đủ **339/342** endpoint, gồm Mixed128 **45/45** và FL của TabM/SAE/MLP/CNN-BiGRU **168/168**.
    Centralized BERT seed 41/42/43 mới audit P4 tới E27/E24/E25. Giữ P5 chờ owner.
-   [Kết quả](../../experiments/README.md) · [MobiHet](mobihet-pre-dt/mobihet.md) · [Ablation](../results/mobihet-ablation/README.md)
+   [Kết quả](../../results/README.md) · [MobiHet](mobihet-pre-dt/mobihet.md) · [Ablation](../results/mobihet-ablation/README.md)
 3. Ablation đã audit **51/81** ô R50. Đợt 20:14 phân bổ thêm notebook ngắn cho `tamnp2807`,
    `trietbackup`, `chuchuotdaubep` và `heykewtiie`. `khunglongtrex/mlp-mhabl-a2-s41` vào lượt kế tiếp.
    Dispatcher vẫn kiểm slot và quota live, các cấu hình chưa đủ quota tiếp tục chờ reset API 28/11.
 4. Khi đủ artifact đã audit, cập nhật byte, compute và bảng kết quả bằng `artifacts/communication-budget/scripts/mobihet_update.py`,
    `scripts/compute/report_detail.py`, `scripts/compute/report.py` và `scripts/experiments_status.py`, rồi cập nhật
-   [MobiHet](mobihet-pre-dt/mobihet.md) và [compute](../../docs/research/compute.md).
+   [MobiHet](mobihet-pre-dt/mobihet.md) và [compute](../../compute/README.md).
    L4 có LA và ablation L4 đời trước lưu ở `../mobihet/archive/l4-la-20261124/`.
 
 ## Job nền

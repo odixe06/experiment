@@ -36,7 +36,7 @@
 - 04/12: refresh token của chuchuotdaubep, dinhan20t, khunglongtrex, telannass, yellowbalm **DEAD** (`kaggle_account.py health`). Owner 04/12: bỏ hẳn 5 account này (mất quyền truy cập). Chạy `health` trước khi phân account cho wave.
 - 03/12 eval client toàn test 5k. Cache test FP16 và số dòng train theo client một lần mỗi host. Mở mmap chung cho các
   shard model, rồi giữ test trên thiết bị khi HBM đủ. Đo riêng thời gian mở mapping, quét cả mảng, chuyển HBM và suy luận.
-  [Biên nhận và quy trình](../research/client-model-full-test.md).
+  [Biên nhận và quy trình](../../eval_client/README.md).
 - 03/12 image Kaggle 2×T4 đã cấp đủ GPU nhưng thiếu lệnh `zstd`. Notebook eval dừng ở bước khôi phục pack Release.
   Khôi phục bằng Python `zstandard`, cài riêng gói đã pin khi image thiếu. Kiểm hàm giải nén từ notebook sinh ra trên
   archive có checksum, với PATH không có `zstd`. [Log kernel](../../runs/client-full-eval-dec03/kaggle-gpu-output-s41/fennel-bellcourt.log).
@@ -267,7 +267,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   `setsid nohup … &`; kiểm `ps` trước khi bật để không chạy trùng (mỗi collector giữ flock riêng).
 - **28/11/2026 — worker 10k (`kaggle_mixed_10k.py run`) giữ `worker.lock` độc quyền:** collect-loop và worker không chạy song song; một loop
   (`runs/mixed-10k/mobihet-20261128/loop.sh`) chạy tuần tự collect → auto-continue → dispatch. Builder 10k từ chối phiên nối khi `source_hashes`
-  khác parent, nên không sửa `core/`, `methods/`, `scripts/run_mixed_fl.py`, `scripts/compute/` khi còn run cần nối.
+  khác parent, nên không sửa `core/`, `methods/`, `scripts/run_mixed_fl.py`, `compute/src/` khi còn run cần nối.
 - **28/11/2026 — `dvc add --to-remote` vào mount rclone OneDrive (`--vfs-cache-mode=full`) giữ mọi object chưa upload trong
   `~/.cache/rclone/vfs/onedrive` trên SSD.** `--vfs-cache-max-size=10G` chỉ dọn file đã upload; backup 5k ghi nhanh hơn tốc độ upload,
   cache lên 54 GiB, ổ gốc còn 16 GB và `backup.py` báo `DVC_BLOCKED RuntimeError` (check_space ROOT). Theo dõi `du ~/.cache/rclone`

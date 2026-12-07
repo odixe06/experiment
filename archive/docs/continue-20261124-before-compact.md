@@ -18,13 +18,13 @@ Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](mobihet-pre-dt/mobihet.md), [
   `mobihet` (arm none) vào `experiments/<kịch bản>/results.csv`. Count kernel ⇒ `runs/compute-detailed-v3/kaggle/<slug>` +
   `scripts/compute/report_ablation.py`. Dừng trước r50 / audit FAIL ⇒ `handoff.jsonl` (`wait_handoff.py`).
 - **Sau khi đủ:** `python3 artifacts/communication-budget/scripts/mobihet_update.py`, `python scripts/compute/report_detail.py`,
-  `python scripts/compute/report.py`, `python scripts/experiments_status.py`; cập nhật [compute](../../docs/research/compute.md) (bảng L4 →
+  `python scripts/compute/report.py`, `python scripts/experiments_status.py`; cập nhật [compute](../../compute/README.md) (bảng L4 →
   MobiHet), [MobiHet](mobihet-pre-dt/mobihet.md). Local đếm TabM/SAE/MLP/mixed-case2 (`scripts/compute/run_queue.py --only …-mobihet`, `--ablation`).
 - Dừng: `kill -TERM -$(cat runs/ablation-mh/slot-queue.pid)` / `watch-collect.pid`. Theo dõi: `tail -f runs/ablation-mh/{slot-queue,watch-collect}.log`.
 - Việc tay: 6 account lỗi token (`chiencosieuhang`, `abbafan`, `gaming3`, `goilaaiudi`, `hoangdang20t`, `trietbackup`).
 
 
-Dùng `/home/odixe/project/experiment` trên nhánh `main`. Trạng thái phiên Claude e360305d đã nhập vào lịch sử Git và artifacts bên dưới. Protocol, seed 41/42/43, HP L4 và cosine 50 giữ nguyên. [Context](../../CONTEXT.md) · [Protocol](../../docs/research/protocol.md) · [Compute](../../docs/research/compute.md)
+Dùng `/home/odixe/project/experiment` trên nhánh `main`. Trạng thái phiên Claude e360305d đã nhập vào lịch sử Git và artifacts bên dưới. Protocol, seed 41/42/43, HP L4 và cosine 50 giữ nguyên. [Context](../../CONTEXT.md) · [Protocol](../../docs/research/protocol.md) · [Compute](../../compute/README.md)
 
 ## Ablation MobiHet L4
 
@@ -40,15 +40,15 @@ Lỗi đọc trạng thái chưa xác định được outcome. Phiên nối Cas
 
 ## Cập nhật lúc 04:28 +07
 
-- Mixed L4 Case3 đủ 3/3 seed ở R50. Phiên seed 43 H2 khớp history và CM R1–R49 với parent. Audit đủ 50 CM, 10 metric gộp và theo backbone, SHA-256 checkpoint hai rank. Biên bản `runs/round-metrics/audit/mixed-l4-case3-s43-r50-independent.json`. [Bảng case3](../../experiments/mixed-case3/results.csv)
-- Mixed L4 Case1 đủ 3/3 seed R50. Audit 50 CM và SHA-256 hai shard checkpoint mỗi seed. History và CM của seed 41/42/43 khớp parent tới R49/R44/R47. [Bảng case1](../../experiments/mixed-case1/results.csv)
+- Mixed L4 Case3 đủ 3/3 seed ở R50. Phiên seed 43 H2 khớp history và CM R1–R49 với parent. Audit đủ 50 CM, 10 metric gộp và theo backbone, SHA-256 checkpoint hai rank. Biên bản `runs/round-metrics/audit/mixed-l4-case3-s43-r50-independent.json`. [Bảng case3](../../results/mixed-case3/results.csv)
+- Mixed L4 Case1 đủ 3/3 seed R50. Audit 50 CM và SHA-256 hai shard checkpoint mỗi seed. History và CM của seed 41/42/43 khớp parent tới R49/R44/R47. [Bảng case1](../../results/mixed-case1/results.csv)
 - Centralized BERT P2 đã audit PASS cả ba seed tại E17/E16/E17 (41/42/43). Kiểm lại 50 CM, metrics CSV, dự đoán epoch cuối, weights và optimizer/scaler. Biên bản độc lập ở `runs/round-metrics/audit/central-bert-p2-independent.json`.
 - BERT seed 41 P3 audit E21. Kiểm lại dự đoán → CM, 10 metric từng epoch, checkpoint và prefix E1–E17 với P2. Chọn `dinhan20t` có slot trống và quota 7,67 giờ cho phiên nối dài hơn. Dataset riêng tư `dinhan20t/exp-central-bert-s41-e21-state` ready và khớp 151 tên, kích thước file. P4 nối từ E22 với cache NPY, budget 7,50 giờ. Receipts `runs/recovery-20261120/after-boot/bert-s41-e21-*.json`.
 - BERT seed 42 P3 audit E19. Kiểm lại dự đoán → CM và đủ 10 metric E1–E19, checkpoint, source thực thi và prefix E1–E16 với P2. Owner cũ còn 1,26 giờ, sát 72–73 phút mỗi epoch. Dataset riêng tư `dinhan25/exp-central-bert-s42-e19-state` đã ready và khớp 137 tên, kích thước file. P4 nối từ E20, budget 7,05 giờ với cache NPY. Receipts `runs/recovery-20261120/after-boot/bert-s42-e19-*.json`.
 - BERT seed 43 P3 audit E19, prefix E1–E17 khớp P2. Owner cũ còn 1,03 giờ, dưới thời gian một epoch đo được. Dataset riêng tư `hoangdang20t/exp-central-bert-s43-e19-state` đã ready, 137 tên và kích cỡ khớp ZIP, cấu hình và checkpoint đã kiểm SHA-256. P4 tiếp tục từ E20. Receipts `runs/recovery-20261120/after-boot/bert-s43-e19-*.json`.
 - Codex `9b576f7` bổ sung đủ sáu history Mixed128. Kiểm độc lập 300 round, đủ 10 metric cho mọi view gộp và theo backbone, 30.000 giá trị hữu hạn. R50 khớp CM và CSV; case3 khớp prefix parent, case2 khớp macro-F1 log. ZIP trên ORICO, receipt `runs/round-metrics/audit/mixed-history-codex-verification.json`.
 - Đã nhập Codex `aceefc7`. ZIP CNN-LSTM-feature trên ORICO khớp SHA-256 của LFS và 258 mục trong manifest. Cả 50 epoch khớp prediction → CM → 10 metric. Đã chuẩn hóa run lịch sử ở `runs/round-metrics/legacy/cnn-lstm-feature/centralized/s42/`. [Hồ sơ backup](backup.md#github-centralized-cnn-lstm-feature-supplement--20112026)
-- Mixed L4 case2 đủ 3/3 seed tại R50. [Chỉ mục kết quả](../../experiments/README.md)
+- Mixed L4 case2 đủ 3/3 seed tại R50. [Chỉ mục kết quả](../../results/README.md)
 - Đã gỡ hai symlink tên checkout cũ. Source BERT nằm trong `bert/`, DAGSNet ở gốc repo. Năm script MobiHet local dùng đường dẫn mới. [Hồ sơ backup](backup.md)
 
 | Phiên nối | Mốc parent audit PASS | Budget | Trạng thái |
@@ -107,7 +107,7 @@ Import hai commit Codex `5d2648b` và `66c1e9c` qua merge `3281ad6`. Khôi phụ
 
 Khôi phục đủ 10 metric và exact ref cho 168 cấu hình FL của TabM, SAE, MLP và CNN-BiGRU từ bản sao Kaggle. Hai ZIP có đủ config, history và CM cuối. Audit tính lại 10 metric cho cả 168 run, khớp CSV và support từng xe/lớp. Đã nâng 132 dòng từ `marker_metrics` lên `audited`. [Bảng bốn backbone](../../docs/research/backbones/four-backbone-seed-results-live.md)
 
-**339 dòng endpoint có đủ 10 metric và nhãn `audited`**. Ba ô endpoint còn thiếu thuộc Centralized BERT. [Chỉ mục kết quả](../../experiments/README.md)
+**339 dòng endpoint có đủ 10 metric và nhãn `audited`**. Ba ô endpoint còn thiếu thuộc Centralized BERT. [Chỉ mục kết quả](../../results/README.md)
 
 ## Lịch sử từng round và epoch
 
@@ -129,7 +129,7 @@ Kiểm local trên main buổi tối. Suite portable 46 PASS (thêm 4 subtest), 
 
 ## Compute
 
-Đủ 9 bảng lịch sử và 9 bảng `compute-detail.csv`. Cả **114/114 hàng** có SHA-256 khớp trace. BERT lịch sử ước tính scaling 2.048 → 4.096, trace mới đếm trực tiếp. Tổng FL 50 round ngoại suy từ hai round eager trên panel 200 xe. Mixed dùng FedProto cùng case. [Quy ước, số liệu và cách tái lập](../../docs/research/compute.md)
+Đủ 9 bảng lịch sử và 9 bảng `compute-detail.csv`. Cả **114/114 hàng** có SHA-256 khớp trace. BERT lịch sử ước tính scaling 2.048 → 4.096, trace mới đếm trực tiếp. Tổng FL 50 round ngoại suy từ hai round eager trên panel 200 xe. Mixed dùng FedProto cùng case. [Quy ước, số liệu và cách tái lập](../../compute/README.md)
 
 - `experiment-flops-small-20261120` PASS lúc 14:39 +07. Đủ trace cho TabM, SAE, MLP (16 hàng mỗi backbone) và mixed case2 (6 hàng). Kiểm lại SHA-256 của 57 trace đã công bố. Sinh lại cả 9 bảng và `activity.csv` cho kết quả khớp từng byte. Log và receipt nằm trong `runs/compute-detailed-v3/{local-matrix.log,local-matrix-verification.json}`.
 - Hai kernel của `hoangdang20t` bổ sung đủ 27 trace. Audit SHA-256 notebook exact version, manifest source, log, panel, backward, packing và reconciliation coarse/detail. Receipt độc lập `runs/recovery-20261120/after-boot/flop-independent.json`. Receipt thu bốn kernel `runs/compute-detailed-v3/kaggle/collection.json`.

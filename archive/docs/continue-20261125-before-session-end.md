@@ -19,7 +19,7 @@ Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](mobihet-pre-dt/mobihet.md), [
   Đọc exact ref từ `active.txt` và `slot-queue.json`. Kết quả r50 PASS cập nhật CSV kịch bản. Trace FLOP phải đủ file theo plan
   và khớp SHA nguồn. Phiên partial/audit FAIL ghi `handoff.jsonl`, waiter đánh thức phiên Codex để xử lý.
 - **Sau khi đủ:** `python3 artifacts/communication-budget/scripts/mobihet_update.py`, `python scripts/compute/report_detail.py`,
-  `python scripts/compute/report.py`, `python scripts/experiments_status.py`; cập nhật [compute](../../docs/research/compute.md) (bảng L4 →
+  `python scripts/compute/report.py`, `python scripts/experiments_status.py`; cập nhật [compute](../../compute/README.md) (bảng L4 →
   MobiHet), [MobiHet](mobihet-pre-dt/mobihet.md). Local đếm TabM/SAE/MLP/mixed-case2 (`scripts/compute/run_queue.py --only …-mobihet`, `--ablation`).
 - Theo dõi: `tail -n 200 -F -- runs/ablation-mh/{slot-queue,watch-collect,codex-handoff}.log`.
 - **Tài khoản, 25/11:** quota xác minh 26/34 sau khi thử lại qua endpoint dự phòng. Owner yêu cầu gỡ cấu hình vận hành và
@@ -62,7 +62,7 @@ Owner 24/11: MobiHet = L4 `la_mode=off` ([MobiHet](mobihet-pre-dt/mobihet.md), [
 - Git: `main` = `7375539` khớp `origin/main` local lúc bàn giao. Hook Git LFS đã gỡ khỏi `.git/hooks` (owner 24/11: DVC thay LFS; bản cũ ở
   `.git/lfs-hooks-removed-20261124/`). `.gitattributes` vẫn khai báo `artifacts/*.zip` LFS cho các ZIP lịch sử.
 
-Dùng `/home/odixe/project/experiment` trên nhánh `main`. Trạng thái phiên Claude e360305d đã nhập vào lịch sử Git và artifacts bên dưới. Protocol, seed 41/42/43, HP L4 và cosine 50 giữ nguyên. [Context](../../CONTEXT.md) · [Protocol](../../docs/research/protocol.md) · [Compute](../../docs/research/compute.md)
+Dùng `/home/odixe/project/experiment` trên nhánh `main`. Trạng thái phiên Claude e360305d đã nhập vào lịch sử Git và artifacts bên dưới. Protocol, seed 41/42/43, HP L4 và cosine 50 giữ nguyên. [Context](../../CONTEXT.md) · [Protocol](../../docs/research/protocol.md) · [Compute](../../compute/README.md)
 
 ## Mixed128 baseline
 
@@ -80,7 +80,7 @@ Import hai commit Codex `5d2648b` và `66c1e9c` qua merge `3281ad6`. Khôi phụ
 
 Khôi phục đủ 10 metric và exact ref cho 168 cấu hình FL của TabM, SAE, MLP và CNN-BiGRU từ bản sao Kaggle. Hai ZIP có đủ config, history và CM cuối. Audit tính lại 10 metric cho cả 168 run, khớp CSV và support từng xe/lớp. Đã nâng 132 dòng từ `marker_metrics` lên `audited`. [Bảng bốn backbone](../../docs/research/backbones/four-backbone-seed-results-live.md)
 
-**339 dòng endpoint có đủ 10 metric và nhãn `audited`**. Ba ô endpoint còn thiếu thuộc Centralized BERT. [Chỉ mục kết quả](../../experiments/README.md)
+**339 dòng endpoint có đủ 10 metric và nhãn `audited`**. Ba ô endpoint còn thiếu thuộc Centralized BERT. [Chỉ mục kết quả](../../results/README.md)
 
 ## Lịch sử từng round và epoch
 
@@ -102,7 +102,7 @@ Kiểm local trên main buổi tối. Suite portable 46 PASS (thêm 4 subtest), 
 
 ## Compute
 
-Đủ 9 bảng lịch sử và 9 bảng `compute-detail.csv`. Cả **114/114 hàng** có SHA-256 khớp trace. BERT lịch sử ước tính scaling 2.048 → 4.096, trace mới đếm trực tiếp. Tổng FL 50 round ngoại suy từ hai round eager trên panel 200 xe. Mixed dùng FedProto cùng case. [Quy ước, số liệu và cách tái lập](../../docs/research/compute.md)
+Đủ 9 bảng lịch sử và 9 bảng `compute-detail.csv`. Cả **114/114 hàng** có SHA-256 khớp trace. BERT lịch sử ước tính scaling 2.048 → 4.096, trace mới đếm trực tiếp. Tổng FL 50 round ngoại suy từ hai round eager trên panel 200 xe. Mixed dùng FedProto cùng case. [Quy ước, số liệu và cách tái lập](../../compute/README.md)
 
 - `experiment-flops-small-20261120` PASS lúc 14:39 +07. Đủ trace cho TabM, SAE, MLP (16 hàng mỗi backbone) và mixed case2 (6 hàng). Kiểm lại SHA-256 của 57 trace đã công bố. Sinh lại cả 9 bảng và `activity.csv` cho kết quả khớp từng byte. Log và receipt nằm trong `runs/compute-detailed-v3/{local-matrix.log,local-matrix-verification.json}`.
 - Hai kernel của `hoangdang20t` bổ sung đủ 27 trace. Audit SHA-256 notebook exact version, manifest source, log, panel, backward, packing và reconciliation coarse/detail. Receipt độc lập `runs/recovery-20261120/after-boot/flop-independent.json`. Receipt thu bốn kernel `runs/compute-detailed-v3/kaggle/collection.json`.

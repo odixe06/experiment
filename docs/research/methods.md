@@ -1,6 +1,6 @@
 # Danh mục phương pháp — 14 baseline + centralized (+ MobiHet ở repo ../mobihet)
 
-Owner 20/11/2026: **SCAFFOLD bỏ hẳn** (seed 41/43 NaN r15; code ở lịch sử Git trước commit gộp repo). Bảng dưới là trạng thái DAGSNet 30/10; trạng thái mọi kịch bản: [experiments](../../experiments/README.md).
+Owner 20/11/2026: **SCAFFOLD bỏ hẳn** (seed 41/43 NaN r15; code ở lịch sử Git trước commit gộp repo). Bảng dưới là trạng thái DAGSNet 30/10; trạng thái mọi kịch bản: [experiments](../../results/README.md).
 
 Nguồn: [bảng owner](https://docs.google.com/spreadsheets/d/1v2tfkEUUfD9wUbOUp4m8ID-H_WK_hgERiC8jq4MSCLU/edit?gid=0) — owner 29/10 chọn
 nhóm "Chọn" = 1 và 2 (bỏ FedCAPS, OptiFLIDS, GRU_FedAvg, FedDF). Cấu hình chung: [protocol](protocol.md). Bài báo: [papers/](../../papers/README.md).

@@ -1,6 +1,6 @@
 # Macro-F1 cuối theo model và seed — live
 
-Đủ 10 metric cho 168 cấu hình từ backup Kaggle. Đã tính lại 36 cấu hình TabM từ final confusion matrix. 132 cấu hình còn lại có đủ 10 metric trong marker cuối và qua kiểm seed, phiên bản, completion và smoke. Xem cột trạng thái và ref chính xác trong [TabM](../../../experiments/tabm/results.csv), [SAE](../../../experiments/sae/results.csv), [MLP](../../../experiments/mlp/results.csv) và [CNN-BiGRU](../../../experiments/cnn-bigru/results.csv).
+Đủ 10 metric cho 168 cấu hình từ backup Kaggle. Đã tính lại 36 cấu hình TabM từ final confusion matrix. 132 cấu hình còn lại có đủ 10 metric trong marker cuối và qua kiểm seed, phiên bản, completion và smoke. Xem cột trạng thái và ref chính xác trong [TabM](../../../results/tabm/results.csv), [SAE](../../../results/sae/results.csv), [MLP](../../../results/mlp/results.csv) và [CNN-BiGRU](../../../results/cnn-bigru/results.csv).
 
 TabM TinyProto dùng aligned-v2 với μ=0,00015. SAE dùng aligned-v2 CE-only/prototype93. TabM và MLP V2X-HtFL dùng fp32proj-a4.
 

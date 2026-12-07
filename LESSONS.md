@@ -31,9 +31,9 @@
   Khi owner yêu cầu view `client`, lọc theo view ở plan chính thức trước khi phân ID và đối chiếu view trong notebook lẫn CM receipt.
   Artifact `client_proto` giữ riêng, không tính vào coverage `client`.
 
-- 04/12 FLOP mixed. Engine grouped chạy mọi client của nhóm đủ số step của client lớn nhất, nên dòng executed gồm cả padding giữa client. Panel 200 mixed có 53–86 xe mỗi backbone: baseline pad 6,6–9,6× dòng thật, DT/NC pad 13–19,4× vì `compact` cắt theo liều rộng nhất nhóm (thật + synthetic). Kết quả cũ cho DT mixed ≈ 1,9× G0, ngược với backbone đơn (DT ≈ 0,92× G0). Đếm lại 1 client/nhóm (`group_rows=64` = batch): executed lệch useful 0,5% (làm tròn slot 8 dòng). So arm và phương pháp chỉ trên cùng packing. [Trace cũ](runs/compute-dtabl-kaggle-20261202/pulls/) · `scripts/compute/run_queue.py --mixed-g1`.
+- 04/12 FLOP mixed. Engine grouped chạy mọi client của nhóm đủ số step của client lớn nhất, nên dòng executed gồm cả padding giữa client. Panel 200 mixed có 53–86 xe mỗi backbone: baseline pad 6,6–9,6× dòng thật, DT/NC pad 13–19,4× vì `compact` cắt theo liều rộng nhất nhóm (thật + synthetic). Kết quả cũ cho DT mixed ≈ 1,9× G0, ngược với backbone đơn (DT ≈ 0,92× G0). Đếm lại 1 client/nhóm (`group_rows=64` = batch): executed lệch useful 0,5% (làm tròn slot 8 dòng). So arm và phương pháp chỉ trên cùng packing. [Trace cũ](runs/compute-dtabl-kaggle-20261202/pulls/) · `compute/src/run_queue.py --mixed-g1`.
 
-- 04/12 eval client DAGSNet. Sweep tile phẳng (~124k cặp/s) nghĩa là nghẽn trong kernel, không ở launch. FP32 `torch.compile` gộp `cat` cửa sổ + elementwise, nhanh 1,8×, lệch 2,8e-7 dự đoán trên 150 triệu cặp. FP16 autocast lệch 0,13% dự đoán, loại. Matmul f32 của XLA trên TPU mặc định một lượt BF16: đặt `highest` trước mọi so sánh. [Runbook](docs/research/client-model-full-test.md#chi-phí-và-tối-ưu-gpu--04122026).
+- 04/12 eval client DAGSNet. Sweep tile phẳng (~124k cặp/s) nghĩa là nghẽn trong kernel, không ở launch. FP32 `torch.compile` gộp `cat` cửa sổ + elementwise, nhanh 1,8×, lệch 2,8e-7 dự đoán trên 150 triệu cặp. FP16 autocast lệch 0,13% dự đoán, loại. Matmul f32 của XLA trên TPU mặc định một lượt BF16: đặt `highest` trước mọi so sánh. [Runbook](eval_client/README.md#chi-phí-và-tối-ưu-gpu--04122026).
 
 - 03/12 eval client toàn test. Trên RTX 3050, MLP pFedES s41 dùng tile 128 × 4.096 với cache FP32 đạt
   40,93 triệu cặp/s trên panel nhưng khoảng 23,2 triệu cặp/s trên shard 128 model đủ test. Khi chọn tile production,
@@ -236,7 +236,7 @@
 
 ## Compute (20/11/2026)
 
-- Harness `scripts/compute/total_compute.py` móc `importlib.import_module("methods.<m>")`; runner import thẳng (`from methods.mixed
+- Harness `compute/src/total_compute.py` móc `importlib.import_module("methods.<m>")`; runner import thẳng (`from methods.mixed
   import Method` trong `run_mixed_fl.py`) không qua hook ⇒ phải wrap trước khi chạy script, không thì không có pha bootstrap/round/eval.
 - Bỏ time-mode thì count phải chạy đúng `group_rows` production (4096 đơn model, 8192 mixed): report chỉ quy đổi được count ở
   group nhỏ (BERT eager OOM) về dòng executed của engine khi có time run cùng cấu hình. OOM local ⇒ đếm trên Kaggle T4, không hạ group.

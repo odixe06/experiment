@@ -41,7 +41,7 @@ def main():
     ap.add_argument("--method", choices=METHODS, required=True)
     ap.add_argument("--seed", type=int, choices=(41, 42, 43), required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"experiments/mixed-model-v1")
+    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"results/mixed-model-v1")
     ap.add_argument("--smoke-clients", type=int, default=0)
     ap.add_argument("--smoke-rows", type=int, default=0, help="Diagnostic only: cap each client's train/test rows")
     ap.add_argument("--stop-after", type=int, default=50)

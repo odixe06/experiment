@@ -51,4 +51,4 @@ SD là sample SD. [MobiHet DT hiện hành](../../../docs/research/mobihet.md).
   do `artifacts/communication-budget/scripts/mobihet_update.py` sinh lại từ chính các run MobiHet.
 - **Compute:** đếm op cùng harness với baseline (panel 200, group_rows 4.096, r1 + 49 × r2). Bỏ LA không đổi shape tensor nào,
   vì phép cộng shift vẫn chạy với shift 0. Trace `<prefix>-mobihet` chạy lại cho cả 9 kịch bản bằng `scripts/compute/run_queue.py`.
-  Số ở [compute](../../../docs/research/compute.md).
+  Số ở [compute](../../../compute/README.md).

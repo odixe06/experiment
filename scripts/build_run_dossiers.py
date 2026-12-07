@@ -140,9 +140,9 @@ def collect_official_runs(scale: str):
             key = (norm_scen(r["backbone"]), norm_method(r["method"]), int(r["seed"]), r["view"])
             supp[key] = r
 
-    # 1. Baseline scenarios from experiments/<scen>/results.csv
+    # 1. Baseline scenarios from results/<scen>/results.csv
     for scen in SCENARIOS:
-        p = ROOT / f"experiments/{scen}/results.csv"
+        p = ROOT / f"results/{scen}/results.csv"
         if not p.exists():
             continue
         for r in csv.DictReader(p.open()):

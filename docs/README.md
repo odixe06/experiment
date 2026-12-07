@@ -1,17 +1,17 @@
 # Bản đồ tài liệu
 
 Tài liệu nghiên cứu và vận hành nằm dưới `docs/`. Dữ kiện bất biến ở [knowledge/](../knowledge/README.md), dossier bài báo ở
-[papers/](../papers/README.md), số liệu theo kịch bản ở [experiments/](../experiments/README.md). [Chỉ mục dự án](../INDEX.md).
+[papers/](../papers/README.md), số liệu theo kịch bản ở [results/](../results/README.md). [Chỉ mục dự án](../INDEX.md).
 
 ## Chung mọi kịch bản
 
 | tài liệu | nội dung |
 |---|---|
 | [research/protocol.md](research/protocol.md) | cấu hình chung: client = xe, 50 round, 1 epoch, batch 64, AdamW cosine, cách chấm, 10 metric |
-| [research/client-model-full-test.md](research/client-model-full-test.md) | đánh giá riêng từng model client R50 trên toàn test, kiểm TPU/GPU; kết quả chính thức gom ở [eval_client_view/](../eval_client_view/README.md) |
+| [eval_client/README.md](../eval_client/README.md) | đánh giá riêng từng model client R50 trên toàn test, kiểm TPU/GPU; kết quả chính thức gom ở [eval_client/results/](../eval_client/results/README.md) |
 | [research/methods.md](research/methods.md) | 14 phương pháp FL + centralized, bài gốc, view headline |
 | [research/aligned-fl-v2.md](research/aligned-fl-v2.md) | căn chỉnh protocol cho các backbone ngoài DAGSNet |
-| [research/compute.md](research/compute.md) | chi phí tính toán (FLOP) mọi kịch bản, cách đo |
+| [research/compute.md](../compute/README.md) | chi phí tính toán (FLOP) mọi kịch bản, cách đo |
 | [research/cost.md](research/cost.md) | byte truyền / chi phí đo trên toy (DAGSNet) |
 | [methods/](methods/) | ghi chú riêng: [global-baselines](methods/global-baselines.md), [tinyproto](methods/tinyproto.md) |
 

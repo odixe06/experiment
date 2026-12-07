@@ -14,7 +14,7 @@ selection and compact execution unchanged.
 Module globals that L4 swaps during a round (core.local.local_epoch wrappers of budget/sim/refine, core.local._round_steps
 step telemetry) are saved and restored per thread at every switch, so each group sees only its own wrappers and its own
 optimizer-step counts (per-backbone health gate). TorchDispatchModes of the calling thread (the FLOP counter of
-scripts/compute) are entered in every group thread, so its ops are counted; its dynamo/inductor config (thread-local:
+compute/src) are entered in every group thread, so its ops are counted; its dynamo/inductor config (thread-local:
 recompile_limit) is copied in. The one rank-only collective of L4 is its round-1 compile guard (a count
 over GPU ranks); GroupL4 marks it.
 """

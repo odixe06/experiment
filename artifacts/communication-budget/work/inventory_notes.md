@@ -8,7 +8,7 @@
 - Canonical = session with the largest contiguous last round (ties: source matches results.csv `source` or round-metrics provenance sha256, then repo > ORICO > zip, then has config.json). Canonical rounds are exactly 1..R from that single session, so no round is counted twice. If no session were contiguous the rounds would be stitched (flag `canonical-stitched`).
 - Other sessions: exact-duplicate (same rounds.jsonl sha256) or content-duplicate -> duplicate_of; prefix-session (earlier hop of the same chain, identical on overlap) -> continuation-session; DIVERGES (different content on overlapping rounds) -> independent re-run, listed, not used.
 - rounds_completed = max round with a committed record in canonical rounds.jsonl; status complete if R >= expected round (results.csv `round`, i.e. 50, or 10 for CANPerFL), else partial.
-- Mixed clients_per_backbone: from cfg.clients ids looked up in experiments/mixed-model-v1/caseN.csv (sha256 of the csv equals cfg.assignment_sha256 where verified). Sessions without config.json get the manifest counts flagged as assumed.
+- Mixed clients_per_backbone: from cfg.clients ids looked up in results/mixed-model-v1/caseN.csv (sha256 of the csv equals cfg.assignment_sha256 where verified). Sessions without config.json get the manifest counts flagged as assumed.
 - results.csv expected cells: (scenario, method, seed) rows of each experiments/*/results.csv (all 'audited'). Centralized cells are excluded from missing_runs (comm_applicable=no): 15 cells.
 
 ## Sanity checks

@@ -83,7 +83,7 @@ Repo 10k `dangvanhoang1711/experiment_10k_clients` vẫn PRIVATE: đổi visibil
 ## Trạng thái 06/12 14:00 (phiên Claude, trước khi tắt máy)
 
 - **Eval CPU 5k — phạm vi owner 06/12:** chấm mọi phương pháp có model riêng từng client (view `client` + `client_proto`), cả 3 seed,
-  bỏ NC; 112/296 ô đã ghép ([eval_client_view](../../eval_client_view/README.md)). Thứ tự `audit_plan()` trong
+  bỏ NC; 112/296 ô đã ghép ([eval_client_view](../../eval_client/results/README.md)). Thứ tự `audit_plan()` trong
   `runs/client-full-eval-dec05-cpu/client-production.py`: mixed-case2 + tabm → seed 42 các kịch bản còn lại → seed 41/43; trong mỗi tầng
   kịch bản tốn ít giờ CPU nhất trước (s/model đo 06/12: DAGSNet 952 < mixed3 1.410 < CNN-BiGRU 1.670 < mixed1 2.024, `SECONDS_PER_MODEL`).
   - Nguồn checkpoint: layout `baseline` = DVC md5 trên release `dvc-backup-20261129` (plan live, mixed thêm `config.json` từ DVC `.dir`);

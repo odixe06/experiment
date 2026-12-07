@@ -50,7 +50,7 @@ def audit(job):
         assert cfg['smoke_rows']==0 and len(cfg['clients'])==5343
         assert cfg['assignment_sha256']==manifest['assignment_sha256']
         history=json.loads((dest/slug/'round_r050.json').read_text());assert history['round']==50
-        mapping=load_assignment(ROOT/'experiments/mixed-model-v1',job['case'])
+        mapping=load_assignment(ROOT/'results/mixed-model-v1',job['case'])
         row['views']={};row['by_model']={}
         with np.load(dest/slug/'cms_r050.npz') as arr:
             ids=arr['ids'];assert len(ids)==5343 and set(ids)==set(mapping)

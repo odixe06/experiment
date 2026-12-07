@@ -28,7 +28,7 @@ MODELS = ["tabm", "sae", "mlp"]
 
 
 def build(cls, arm=None):
-    mapping = load_assignment(ROOT / "experiments/mixed-model-v1", "case2")
+    mapping = load_assignment(ROOT / "results/mixed-model-v1", "case2")
     torch.manual_seed(0)
     env = fl.Env(mlp_config(), l4_hp(42, ["km2_frac=1.0", "eval_rows=4096", *(HP[arm] if arm else [])]), clients=PANEL,
                  cache=CACHE)

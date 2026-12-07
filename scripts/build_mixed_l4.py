@@ -1,7 +1,7 @@
 """Build one private 2xT4 notebook: MobiHet (L4 without LA, MOBIHET_HP) on one mixed-model case (scripts/run_mixed_l4.py), one seed.
 
 Embedded source as scripts/build_l4_fl.py; data from a verified or freshly built v4 NPY cache; frozen assignment
-experiments/mixed-model-v1. --stop-after 2 is the pilot: same run directory and cosine horizon (50), so a later session
+results/mixed-model-v1. --stop-after 2 is the pilot: same run directory and cosine horizon (50), so a later session
 continues it from checkpoint r2 with --parent. A session > 1 copies the parent's run directory from /kaggle/input
 (checkpoint.json + checkpoint-rNNN + history) before run_mixed_l4.py resumes it; the config hash refuses any source change.
 --ablation <arm> (owner 24/11/2026, docs/research/mobihet-ablation.md): scripts/run_mixed_ablation.py (run_mixed_l4.py with
@@ -62,7 +62,7 @@ def main():
            f"mixmh-{args.case}-s{args.seed}")                           # arm none = MobiHet (scripts/audit_ablation.py)                       # run directory: the same in every session
     slug = args.slug or (run if args.session == 1 else f"{run}-h{args.session}")
     paths = sorted([*ROOT.glob("core/*.py"), *ROOT.glob("methods/*.py"), *ROOT.glob("knowledge/*.json"),
-                    *ROOT.glob("experiments/mixed-model-v1/*"), ROOT/"tests/test_mixed_l4.py",
+                    *ROOT.glob("results/mixed-model-v1/*"), ROOT/"tests/test_mixed_l4.py",
                     ROOT/"scripts/run_mixed_l4.py", ROOT/"scripts/run_mixed_ablation.py", ROOT/"scripts/run_mixed_gen.py", ROOT/"scripts/run_mixed_dtabl.py", ROOT/"scripts/build_l4_fl.py", ROOT/"scripts/run_fl.py",
                     ROOT/"scripts/run_p21_recovery.py"])
     source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths}
@@ -98,7 +98,7 @@ def main():
                 "ablation": args.ablation, "gen": args.gen, "dtabl": args.dtabl, "case": args.case, "seed": args.seed,
                 "rounds": 50, "stop_after": args.stop_after, "session": args.session, "parent": args.parent or None,
                 "run": run, "dataset": DATASET, "client_partition": "fixed-all-5343",
-                "assignment": "experiments/mixed-model-v1", "model": "core.mixed_backbones.config(backbone) (MixedAdapter)"}
+                "assignment": "results/mixed-model-v1", "model": "core.mixed_backbones.config(backbone) (MixedAdapter)"}
 
     setup = '''import os, subprocess, sys, time, json, hashlib, glob, shutil
 from pathlib import Path

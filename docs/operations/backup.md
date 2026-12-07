@@ -105,7 +105,7 @@ Với pointer chứa notebook đã che khóa, dùng `--pointer <pointer.dvc> --m
 - Phạm vi owner chốt lại gồm checkpoint chính thức tại mốc báo cáo và checkpoint cha cần nối run chính thức.
   Đã dừng worker thu hồi diện rộng. [Log inventory](../../runs/kaggle-checkpoint-recovery-dec03/inventory.log) · [Log backup](../../runs/kaggle-checkpoint-recovery-dec03/backup.log).
 - Rà cả Release và draft. Toàn bộ 315 ô baseline có artifact checkpoint được đối chiếu với Release DVC. Một số snapshot
-  lịch sử chỉ có tensor server/metric. Tách kiểm hai shard model cá nhân trong [audit eval R50](../research/client-model-full-test.md).
+  lịch sử chỉ có tensor server/metric. Tách kiểm hai shard model cá nhân trong [audit eval R50](../../eval_client/README.md).
   Ảnh chụp lúc audit
   xác minh 15/99 endpoint MobiHet DT/ablation. Worker DT tiếp tục theo [bàn giao mobihet](../../../mobihet/docs/operations/continue.md).
   [Đối chiếu từng ô 5k](../../runs/kaggle-checkpoint-recovery-dec03/remote-audit/5k-official-coverage.json).
@@ -153,7 +153,7 @@ Với pointer chứa notebook đã che khóa, dùng `--pointer <pointer.dvc> --m
 
 ## Dữ liệu local theo kịch bản — 27/11/2026
 
-ORICO `experiment-data/experiment/` sắp theo cùng trục với `experiments/<kịch bản>`. BERT và DAGSNet đều là kịch bản của repo này:
+ORICO `experiment-data/experiment/` sắp theo cùng trục với `results/<kịch bản>`. BERT và DAGSNet đều là kịch bản của repo này:
 
 ```
 <kịch bản>/<phương pháp>/s<seed>/<phiên>/        dagsnet bert tabm sae mlp cnn-bigru mixed-case1..3

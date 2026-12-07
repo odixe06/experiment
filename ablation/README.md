@@ -20,8 +20,8 @@ case2); G0 không bảng generator, bước = Σ⌈n/64⌉, loss/gradient = CE +
 hợp theo lớp lệch 0,7 % so với codec, bootstrap 2,6 MB vs 0,42 MB (panel 20 xe), Q 1.024 B; resume r1→r2 = chạy liền (G0, NC, GPU).
 Kết quả audit và tiến độ wave 11/12 tại [bàn giao mobihet](../../mobihet/docs/operations/continue.md).
 
-**Compute đo trực tiếp (02/12, model nhỏ)** — harness của [compute](../docs/research/compute.md) (panel 200, `group_rows` 4.096, bootstrap + r1 +
-49 × r2, bỏ eval), chia FedAvg trong `experiments/<kịch bản>/compute-detail.csv`; trace + `report.py` ở
+**Compute đo trực tiếp (02/12, model nhỏ)** — harness của [compute](../compute/README.md) (panel 200, `group_rows` 4.096, bootstrap + r1 +
+49 × r2, bỏ eval), chia FedAvg trong `compute/results/<kịch bản>/compute-detail.csv`; trace + `report.py` ở
 `../mobihet/runs/compute-dtabl-20261202/`. Hạng = trong 15 phương pháp FL (thấp = rẻ).
 
 | arm | TabM | SAE | MLP |
@@ -35,7 +35,7 @@ Kết quả audit và tiến độ wave 11/12 tại [bàn giao mobihet](../../mo
 NC = DT về compute (chỉ khác byte). DT đo trực tiếp khớp ước tính từ chi phí mỗi dòng (GEN 01/12).
 
 **Compute g1 trên 2×T4 (06/12)** dùng panel 200 xe, seed 42, `group_rows` 64. Tổng TFLOP = bootstrap + R1 + 49 × R2,
-gồm FLOP công thức và ước tính số học. [CSV theo exact ref](../experiments/mobihet-dt-compute-5k.csv).
+gồm FLOP công thức và ước tính số học. [CSV theo exact ref](../compute/results/mobihet-compute.csv).
 
 - Đã audit đủ 4 arm cho **9/9 kịch bản** (6 backbone đơn + ba mixed case; chốt 08/12). Trong mixed, NB gấp 1,98–2,08× DT, NC làm tròn 1,00× DT.
   [CSV g4096 cũ đã thay](../archive/compute-g4096/mobihet-dt-compute-5k.csv).

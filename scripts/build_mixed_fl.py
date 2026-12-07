@@ -17,17 +17,17 @@ IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5
 
 
 def build(case, method, seed, owner, pilot=False, session_hours=10.5, revision="a1"):
-    mapping = load_assignment(ROOT/"experiments/mixed-model-v1", case)
+    mapping = load_assignment(ROOT/"results/mixed-model-v1", case)
     assert revision in ("a1", "a2")
     slug = f"mix128-{case}-{method.replace('_', '-')}-s{seed}" + ("-probe" if pilot else "-"+revision)
     paths = sorted([*ROOT.glob("core/*.py"), *ROOT.glob("methods/*.py"), *ROOT.glob("knowledge/*.json"),
-                    *ROOT.glob("experiments/mixed-model-v1/*"), ROOT/"scripts/run_mixed_fl.py",
+                    *ROOT.glob("results/mixed-model-v1/*"), ROOT/"scripts/run_mixed_fl.py",
                     ROOT/"tests/test_mixed_backbones.py", ROOT/"tests/test_mixed_methods.py",
                     ROOT/"tests/test_mixed_precision.py", ROOT/"tests/test_mixed_bert_precision.py"])
     source = {p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8") for p in paths if p.is_file()}
     hashes = {k: hashlib.sha256(v.encode()).hexdigest() for k, v in source.items()}
     manifest = dict(case=case, method=method, seed=seed, assignment_seed=2026,
-                    assignment_sha256=hashes[f"experiments/mixed-model-v1/{case}.csv"],
+                    assignment_sha256=hashes[f"results/mixed-model-v1/{case}.csv"],
                     representation_dim=None if method == "pfedes" else 128,
                     rounds=50, pilot=pilot, clients=len(mapping), dataset=DATASET,
                     proposal=False, protocol="mixed128-v1", revision=revision, source_hashes=hashes)

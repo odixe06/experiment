@@ -5,7 +5,7 @@
 
 Official cells: the 03/12 coverage audits (runs/kaggle-checkpoint-recovery-dec03/remote-audit/*-official-coverage-live-dec03.json),
 with 5k cells replaced by the 05/12 checkpoint reruns (runs/rerun-dec04/receipts/<cell>-r050.json), 5k DT refs from
-experiments/mobihet-dt-results.csv, plus the 10k MobiHet DT cells (release-receipts/ and release-receipts-dec05/).
+results/mobihet/results.csv + ablation/results.csv, plus the 10k MobiHet DT cells (release-receipts/ and release-receipts-dec05/).
 backup = VERIFIED when every part named by the cell's receipt is live on the Release with the recorded size and SHA-256
 (receipts without per-part digests: the 03/12 audit evidence asset is still live). Output:
 docs/operations/checkpoint-inventory.csv here and in ../experiment_10k_clients.
@@ -103,8 +103,9 @@ def five():
     for x in load(AUDIT / "5k-official-coverage-live-dec03.json"):
         rows[(x["scenario"], x["method"], x["seed"])] = dict(ref=x["ref"] or x.get("source") or "", round=x["round"],
                                                              evidence=x["evidence"])
-    with (ROOT / "experiments/mobihet-dt-results.csv").open() as f:
-        for r in csv.DictReader(f):
+    legacy = {"MobiHet": "DT", "G0": "g0", "NB": "nb", "NC": "nc"}
+    for path in (ROOT / "results/mobihet/results.csv", ROOT / "ablation/results.csv"):
+        for r in (dict(x, arm=legacy[x["arm"]]) for x in csv.DictReader(path.open())):
             rows[(r["scenario"], r["arm"], int(r["seed"]))] = dict(ref=r["ref"], round=int(r["round"]), evidence=None)
     rerun = {}
     for p in (ROOT / "runs/rerun-dec04/receipts").glob("5k-*-r050.json"):

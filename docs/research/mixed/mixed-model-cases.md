@@ -25,11 +25,11 @@ CSV for a given case. Three seeds measure training variation conditional on this
 assignment; they do not measure sensitivity to different model assignments.
 
 Frozen files:
-- [Manifest and SHA256 hashes](../../../experiments/mixed-model-v1/manifest.json)
-- [Case 1](../../../experiments/mixed-model-v1/case1.csv)
-- [Case 2](../../../experiments/mixed-model-v1/case2.csv)
-- [Case 3](../../../experiments/mixed-model-v1/case3.csv)
-- [Local validation evidence](../../../experiments/mixed-model-v1/validation.json)
+- [Manifest and SHA256 hashes](../../../results/mixed-model-v1/manifest.json)
+- [Case 1](../../../results/mixed-model-v1/case1.csv)
+- [Case 2](../../../results/mixed-model-v1/case2.csv)
+- [Case 3](../../../results/mixed-model-v1/case3.csv)
+- [Local validation evidence](../../../results/mixed-model-v1/validation.json)
 
 Reproduce or verify (standard library only):
 

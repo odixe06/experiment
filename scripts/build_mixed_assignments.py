@@ -11,7 +11,7 @@ from core.model_assignment import CASES, load_assignment, write_bundle
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "experiments/mixed-model-v1")
+    parser.add_argument("--out", type=Path, default=ROOT / "results/mixed-model-v1")
     parser.add_argument("--check", action="store_true", help="Read-only validation of frozen files")
     args = parser.parse_args()
     if not args.check:

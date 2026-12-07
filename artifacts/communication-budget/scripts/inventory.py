@@ -280,7 +280,7 @@ def flat_comm(rec):
 
 def load_results():
     cells, sources = {}, {}
-    for f in sorted(glob.glob(REPO + "/experiments/*/results.csv")):
+    for f in sorted(x for x in glob.glob(REPO + "/results/*/results.csv") if "/mobihet/" not in x):
         scen = f.split("/")[-2]
         for row in csv.DictReader(open(f, encoding="utf-8-sig")):
             k = (scen, row["method"], int(row["seed"]))
@@ -308,7 +308,7 @@ def load_provenance():
 
 
 def load_assignments():
-    base = REPO + "/experiments/mixed-model-v1/"
+    base = REPO + "/results/mixed-model-v1/"
     man = json.load(open(base + "manifest.json"))
     asg = {}
     for case, v in man["cases"].items():
@@ -478,7 +478,7 @@ def main():
         if r.client_ids is not None:
             c = Counter(a["map"].get(i, "?") for i in r.client_ids)
             ok = (r.cfg.get("assignment_sha256") in (a["sha"], None))
-            return json.dumps(dict(c), sort_keys=True), ("assignment_sha256 matches experiments/mixed-model-v1/%s.csv" % r.case
+            return json.dumps(dict(c), sort_keys=True), ("assignment_sha256 matches results/mixed-model-v1/%s.csv" % r.case
                                                         if ok else "ASSIGNMENT SHA MISMATCH")
         return json.dumps(a["counts"], sort_keys=True), "no config.json: full-K manifest counts ASSUMED (unverified)"
 
@@ -738,9 +738,9 @@ def write_notes(runs, canon, cells, per_scen, extra_canon, miss, problems, cent_
     A("- Other sessions: exact-duplicate (same rounds.jsonl sha256) or content-duplicate -> duplicate_of; prefix-session (earlier hop of the same chain, identical on overlap) -> continuation-session; "
       "DIVERGES (different content on overlapping rounds) -> independent re-run, listed, not used.")
     A("- rounds_completed = max round with a committed record in canonical rounds.jsonl; status complete if R >= expected round (results.csv `round`, i.e. 50, or 10 for CANPerFL), else partial.")
-    A("- Mixed clients_per_backbone: from cfg.clients ids looked up in experiments/mixed-model-v1/caseN.csv (sha256 of the csv equals cfg.assignment_sha256 where verified). "
+    A("- Mixed clients_per_backbone: from cfg.clients ids looked up in results/mixed-model-v1/caseN.csv (sha256 of the csv equals cfg.assignment_sha256 where verified). "
       "Sessions without config.json get the manifest counts flagged as assumed.")
-    A("- results.csv expected cells: (scenario, method, seed) rows of each experiments/*/results.csv (all 'audited'). Centralized cells are excluded from missing_runs (comm_applicable=no): %d cells." % cent_cells)
+    A("- results.csv expected cells: (scenario, method, seed) rows of each results/<scenario>/results.csv (all 'audited'). Centralized cells are excluded from missing_runs (comm_applicable=no): %d cells." % cent_cells)
     A("\n## Sanity checks")
     A("- Problems detected (canonical rounds not 1..R, or round_last != rounds_completed): %s" % (problems or "none"))
     A("- Cells vs canonical (non-centralized): " + "; ".join("%s %d/%d" % (s, b, a) for s, (a, b) in sorted(per_scen.items())))

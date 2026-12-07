@@ -5,7 +5,7 @@ description: Optimize inference and confusion-matrix evaluation for many federat
 
 # Federated evaluation speed
 
-Use the frozen checkpoint, dataset split and original prediction rule. Keep personalized full-test evaluation separate from evaluation on each client's own rows. Read the [VeReMi runbook](../../../docs/research/client-model-full-test.md) for this repository. For TPU runtime setup use [tpu-client-model-evaluation](../tpu-client-model-evaluation/SKILL.md).
+Use the frozen checkpoint, dataset split and original prediction rule. Keep personalized full-test evaluation separate from evaluation on each client's own rows. Read the [VeReMi runbook](../../../eval_client/README.md) for this repository. For TPU runtime setup use [tpu-client-model-evaluation](../tpu-client-model-evaluation/SKILL.md).
 For CPU tile and thread sweeps, use [federated-cpu-evaluation](../federated-cpu-evaluation/SKILL.md).
 
 ## Shape and memory
@@ -24,7 +24,7 @@ For CPU tile and thread sweeps, use [federated-cpu-evaluation](../federated-cpu-
 
 ## Run and resume
 
-Use repository script `scripts/run_client_eval_gpu.py --devices 0 1` on a 2-GPU host. Set group size, row batch and shard size from measurements. Each GPU works on disjoint model-ID shards. For CUDA OOM retry the uncommitted shard with fewer models or rows. Reuse completed shards after checking checkpoint identity, cache hash, ID coverage and label supports. Use per-session time budgets and resume missing ID ranges. For Kaggle, pin the working 2×T4 image and verify both devices inside the private notebook.
+Use repository script `eval_client/src/run_client_eval_gpu.py --devices 0 1` on a 2-GPU host. Set group size, row batch and shard size from measurements. Each GPU works on disjoint model-ID shards. For CUDA OOM retry the uncommitted shard with fewer models or rows. Reuse completed shards after checking checkpoint identity, cache hash, ID coverage and label supports. Use per-session time budgets and resume missing ID ranges. For Kaggle, pin the working 2×T4 image and verify both devices inside the private notebook.
 
 A continuation session carries only the **missing shard list** (`--only-shards START ...`); the collector joins the new shards with the committed ones of the same exact ref. Embedding committed CMs in the notebook inflates it past Kaggle's save limit (400 Bad Request at ~3 MB).
 

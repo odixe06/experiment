@@ -175,7 +175,7 @@ def test_resume(backbone, arm):
 
 
 def test_mixed():
-    mapping = load_assignment(ROOT / "experiments/mixed-model-v1", "case2")
+    mapping = load_assignment(ROOT / "results/mixed-model-v1", "case2")
     models = ["tabm", "sae", "mlp"]
 
     def build(cls, extra):

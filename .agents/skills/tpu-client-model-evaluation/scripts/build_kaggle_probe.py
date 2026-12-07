@@ -17,7 +17,7 @@ def main():
     args = parser.parse_args()
     root = Path.cwd()
     probe = Path(__file__).with_name("probe.py")
-    source = [*sorted((root / "core").glob("*.py")), root / "scripts/eval_client_models.py",
+    source = [*sorted((root / "core").glob("*.py")), root / "eval_client/src/eval_client_models.py",
               root / "knowledge/input_order.json", probe]
     payload = io.BytesIO()
     with zipfile.ZipFile(payload, "w", zipfile.ZIP_DEFLATED) as archive:

@@ -64,7 +64,7 @@ Sau reboot: các script đọc lại state từ file, chạy lại là nối. 5k
   một collector v3 sống. Collector v2 có hạn 13 h (tới ~04:00 06/12): nếu thoát với `CPU_PRODUCTION_DEADLINE` khi còn receipt mở,
   chạy lại đúng lệnh trong state job Codex.
 
-- Kết quả đã ghép (đủ 5.343 ID, đúng ref plan) gom ở [eval_client_view/](../../eval_client_view/README.md): 100/295 ô lúc 20:40
+- Kết quả đã ghép (đủ 5.343 ID, đúng ref plan) gom ở [eval_client_view/](../../eval_client/results/README.md): 100/295 ô lúc 20:40
   (MLP 36, SAE 36, TabM 21, mixed2 7). Collector CPU/GPU chỉ audit shard. Khi một ô đủ 5.343 ID: ghép bằng
   `python scripts/audit_client_eval.py join --reports <shard receipts> --out runs/client-full-eval-dec04/kaggle-<sc>-<arm>-s<seed>-joined.json`
   (planner CPU chỉ tìm file ghép ở `dec03`/`dec04`, sai chỗ sẽ bị chấm lại), rồi `python scripts/build_eval_client_view.py` (`--check` liệt kê ô thiếu).

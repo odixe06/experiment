@@ -23,7 +23,7 @@ Repo `main` tại `7375539`. Backup checkpoint trên DVC OneDrive đã xong.
    có hai phiên QUEUED. Mốc reset API báo 28/11.
    [Quota](../../runs/ablation-mh/quota-live-user-20261126.json) · [Status exact version](../../runs/ablation-mh/user-wave-status-20261126.json)
 4. MobiHet đối chứng **27/27**. Centralized BERT đã audit P4 E27/E24/E25, còn thiếu ba endpoint.
-   P5 chờ quyết định riêng. [Ma trận chính](../../experiments/README.md) · [MobiHet](mobihet-pre-dt/mobihet.md)
+   P5 chờ quyết định riêng. [Ma trận chính](../../results/README.md) · [MobiHet](mobihet-pre-dt/mobihet.md)
 
 ## Backup DVC
 

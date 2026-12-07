@@ -64,7 +64,7 @@ def main():
     ap.add_argument("--case", choices=CASES, required=True)
     ap.add_argument("--seed", type=int, choices=(41, 42, 43), required=True)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"experiments/mixed-model-v1")
+    ap.add_argument("--assignment-dir", type=Path, default=ROOT/"results/mixed-model-v1")
     ap.add_argument("--cache", default=None, help="local probes: data cache directory")
     ap.add_argument("--smoke-clients", type=int, default=0, help="probe: this many clients, balanced over backbones")
     ap.add_argument("--clients", default="", help="probe: exact client ids (comma list; local caches hold fixed panels)")

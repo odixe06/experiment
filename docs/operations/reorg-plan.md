@@ -35,6 +35,20 @@ Tên hiển thị trong tài liệu sống dùng **MobiHet (phiên bản DT)**. 
 
 Ghi chú đồ thị import: mọi `methods/mobihet_*.py` ở 5k đều được `mobihet_dtabl*`, `total_compute.py` hoặc `tests/` import bắc cầu → giữ nguyên tại `methods/` (không chuyển sang `archive/methods/`).
 
+### Đợt chuyển thứ ba — 10k 07/12 18:20 (`7ca3520`), 5k 08/12 (+07)
+
+| Đã chuyển (5k) | Đích |
+|---|---|
+| `experiments/<kịch bản>/{results.csv,README.md}`, `experiments/README.md`, `scenarios.json`, `mixed-model-v1/` | `results/…` |
+| `experiments/<kịch bản>/compute{,-detail}.csv`, `experiments/mobihet-dt-compute-5k.csv` | `compute/results/<kịch bản>/`, `compute/results/mobihet-compute.csv` |
+| `scripts/compute/`, `docs/research/compute.md` | `compute/src/`, `compute/README.md` |
+| `eval_client_view/`, 7 script eval client, `docs/research/client-model-full-test.md` | `eval_client/results/`, `eval_client/src/`, `eval_client/README.md` |
+| `experiments/mobihet-dt-{results,communication}.csv` (4 arm gộp) | `archive/results/superseded-20261208/` (đã kiểm bằng bản tách `results/mobihet/` + `ablation/` sau khi map nhãn arm) |
+
+Bỏ symlink `experiments/archive`. `audit_client_eval.py` và `checkpoint_inventory.py` đọc bản tách, map `MobiHet/G0/NB/NC` → `DT/g0/nb/nc`.
+Kiểm: 179 bảng CSV/JSON trùng SHA-256 trước/sau, sinh lại `results/`, `compute/`, `eval_client/results/` không đổi byte.
+Script one-off `*_l4*`, `run_p21_recovery` vẫn được test/builder import → giữ ở `scripts/`. Builder notebook cũ trong `runs/` giữ đường dẫn cũ (đã đóng băng, không push nữa).
+
 Đợt sau (đợt 3) chuyển `results/<kịch bản>/`, `compute/` và `eval_client/` cùng đường dẫn trong generator và report sau khi collector nền xong.
 
 - Compute 5k: kiểm trace theo exact ref và xuất bảng g1 trước khi chuyển `scripts/compute/`, `experiments/` và tài liệu compute.

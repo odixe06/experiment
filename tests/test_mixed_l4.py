@@ -133,7 +133,7 @@ def build(models, mapping):
 
 
 def test_pooled_bootstrap_and_assignment():
-    mapping = load_assignment(ROOT/"experiments/mixed-model-v1", "case2")
+    mapping = load_assignment(ROOT/"results/mixed-model-v1", "case2")
     env, mixed = build(CASE2, mapping)
     plain = L4(make_env())
     for key in ("cop_cdf", "cop_mass"):                                  # sums of 1.0 in float64: exact in any order
@@ -194,7 +194,7 @@ def test_identity():
 
 
 def test_resume():
-    mapping = load_assignment(ROOT/"experiments/mixed-model-v1", "case2")
+    mapping = load_assignment(ROOT/"results/mixed-model-v1", "case2")
     with Eager():
         env, mixed = build(CASE2, mapping)
         torch.manual_seed(3)
