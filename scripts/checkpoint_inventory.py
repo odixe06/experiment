@@ -157,13 +157,13 @@ def five():
 
 def ten():
     out = []
-    with (TEN / "reports/10k-bert-official-checkpoint-overrides.csv").open() as f:
+    with (TEN / "results/10k-bert-official-checkpoint-overrides.csv").open() as f:
         override = {(r["method"], int(r["seed"])): r for r in csv.DictReader(f)}
     for x in load(AUDIT / "10k-official-coverage-live-dec03.json"):
         if x["method"] == "mobihet-dt":
             continue
         o = override.get((x["method"], x["seed"])) if x["model"] == "bert" else None
-        if o:   # BERT official R50 refs that replaced the 03/12 rows (reports/10k-bert-official-checkpoint-overrides.csv)
+        if o:   # BERT official R50 refs that replaced the 03/12 rows (results/10k-bert-official-checkpoint-overrides.csv)
             x = dict(x, ref=o["ref"], evidence=f"{o['release']}/{o['manifest']}")
         res = check_evidence("10k", x["evidence"]) if x["evidence"] else ("NO_EVIDENCE", "", "", "")
         out.append(dict(zip(FIELDS, ["10k", x["model"], x["method"], x["seed"], x["round"], x["ref"], res[1], res[2], res[3],

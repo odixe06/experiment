@@ -134,7 +134,7 @@ def collect_official_runs(scale: str):
 
     # 10k supplement overrides
     supp = {}
-    sp = ROOT / "reports/10k-single-model-supplement-results.csv"
+    sp = ROOT / "results/10k-single-model-supplement-results.csv"
     if scale == "10k" and sp.exists():
         for r in csv.DictReader(sp.open()):
             key = (norm_scen(r["backbone"]), norm_method(r["method"]), int(r["seed"]), r["view"])
@@ -158,8 +158,8 @@ def collect_official_runs(scale: str):
             if r.get("ref"):
                 entry["ref"] = r["ref"]
 
-    # 2. 10k mixed official refs from reports/10k-mixed-10k-results.csv
-    mp = ROOT / "reports/10k-mixed-10k-results.csv"
+    # 2. 10k mixed official refs from results/10k-mixed-10k-results.csv
+    mp = ROOT / "results/10k-mixed-10k-results.csv"
     if scale == "10k" and mp.exists():
         for r in csv.DictReader(mp.open()):
             m = norm_method(r["method"])
