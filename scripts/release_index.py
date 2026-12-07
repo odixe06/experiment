@@ -26,6 +26,7 @@ RELEASES = {   # tag pattern -> (category, short description)
     r"^checkpoints-10k-mobihet-v1": ("ARCHIVE", "10k MobiHet before DT (superseded)"),
     r"^checkpoints-10k-": ("FINAL", "10k official checkpoints"),
     r"^results-": ("FINAL", "result tables"),
+    r"^5k-eval-result": ("FINAL", "5k result tables, compute g1, client eval, run dossiers"),
     r"^data-": ("DATA", "datasets/caches"),
     r"^(archive-|kaggle-)": ("ARCHIVE", "archive / recovery"),
 }

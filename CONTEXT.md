@@ -34,10 +34,10 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT
   **FLOP g1 9/9 kịch bản** (trace cuối `levanloc1806/willow-ferry/1`, 08/12); MobiHet/ablation g1 đủ 6 backbone + 3 mixed.
   **Reorg đợt 3 xong** (08/12): `results/`, `compute/{src,results}`, `eval_client/{src,results}`, `ablation/`, `archive/`.
 - **Owner 08/12: không push kernel mới.** Eval CPU 5k client **130/297** ô (đủ phạm vi `mlp`, `sae`, `tabm`, `mixed-case2`; ô thiếu = NC ngoài phạm vi).
-  DAGSNet đang chấm dở (~10k model, 0/36 ô), không xong nếu không push thêm. Collector pull nốt kernel CPU đang chạy.
+  DAGSNet 0/36 ô; owner 08/12 **tạm dừng eval** ở phạm vi này.
 - **Tên phương pháp chính thức: MobiHet**; DT chỉ là tên phiên bản (owner 06/12).
 - Release: mọi Release 5k/mobihet public, nhãn [FINAL]/[ARCHIVE] + chỉ mục `docs/operations/releases.csv`; repo 10k còn private.
-  `results-5k-final` chưa tạo (chờ owner).
+  Release **`5k-eval-result`** (08/12): bảng kết quả, hồ sơ run, compute g1, eval từng client.
 - Owner: pull/push luôn đa luồng tối đa. Chọn account/kiểm kernel bằng kernel registry (`kernel_registry.py slots|active|show`).
 - [Bàn giao chung 5k + 10k](docs/operations/continue.md).
 

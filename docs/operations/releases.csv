@@ -1,4 +1,13 @@
 repo,tag,prerelease,asset,size,category,scenario,method,seed,round,release_note
+odixe06/experiment,5k-eval-result,False,5k-ablation-results.csv,22074,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-compute-g1.zip,32184,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-eval-client-coverage.md,1184,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-eval-client.zip,368640373,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-mobihet-ablation-compute-g1.csv,2382,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-mobihet-results.csv,7623,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-results-tables.zip,98586,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,5k-run-dossiers.zip,3609330,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
+odixe06/experiment,5k-eval-result,False,MANIFEST.json,1268,FINAL,,,,,"5k result tables, compute g1, client eval, run dossiers"
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-ablation.part000.tar.zst,1655295299,ARCHIVE,,,,,archive / recovery
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-archive.part000.tar.zst,1800000000,ARCHIVE,,,,,archive / recovery
 odixe06/experiment,archive-5k-orico-20261204,True,5k-archive-orico-experiment-archive.part001.tar.zst,1800000000,ARCHIVE,,,,,archive / recovery

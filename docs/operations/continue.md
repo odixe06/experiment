@@ -1,4 +1,4 @@
-# Bàn giao 5k + 10k — 08/12/2026 (+07): compute xong 9/9, reorg đợt 3 xong cả hai repo, không push kernel mới
+# Bàn giao 5k + 10k — 08/12/2026 (+07): compute 9/9, reorg đợt 3 xong, eval tạm dừng, Release `5k-eval-result`
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md),
@@ -20,21 +20,23 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
   `eval_client/{src,results}`, `ablation/`, `archive/`. 179 bảng trùng SHA-256 trước/sau; sinh lại không đổi byte.
 - Hồ sơ run 405/405 (`results/<kịch bản>/runs/`), checkpoint 423/423 VERIFIED (không đổi).
 
-## Eval CPU 5k client — collector đang kéo, không push thêm
+## Eval CPU 5k client — TẠM DỪNG (owner 08/12)
 
-- Coverage ghép: **130/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 25/27). 5 ô thiếu của TabM/mixed-case2 đều là
-  arm **NC** (ngoài phạm vi owner 06/12) → trong phạm vi đã đủ cho 4 kịch bản này.
-- DAGSNet: đã có receipt cho ~10.016 model đã chấm, còn ~2.144 model trên các kernel CPU RUNNING (chỉ DAGSNet). Một ô cần 5.343 model nên
-  DAGSNet chưa ghép được ô nào (0/36) và **không thể xong nếu không push thêm**. BERT, CNN-BiGRU, mixed-case1/3 chưa chạy (ngoài phạm vi).
-- Collector nền: `python -u runs/client-full-eval-dec05-cpu/client-production-v3.py --collect` (log `runs/client-full-eval-dec05-cpu/dec08-5k-eval-v3.log`),
-  tự thoát `CPU_PRODUCTION_COLLECT_DONE` khi mọi receipt terminal (kernel CPU tối đa 12 h → muộn nhất ~06:30 08/12).
-  Sau khi xong: `python runs/client-full-eval-dec05-cpu/join-complete.py` rồi `python eval_client/src/build_eval_client_view.py`, commit + push.
-  `join-complete.py` / `join-loop.sh` đã đổi sang `eval_client/src/`.
+- Coverage ghép cuối: **130/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 25/27). 5 ô thiếu của TabM/mixed-case2 là
+  arm **NC** (ngoài phạm vi owner 06/12) → 4 kịch bản này đủ trong phạm vi.
+- DAGSNet 0/36 ô (đã có shard cho ~10k model, mỗi ô cần 5.343). BERT, CNN-BiGRU, mixed-case1/3 chưa chạy. Owner 08/12: dừng ở đây.
+- Collector `client-production-v3.py --collect` đã dừng lúc 08/12 ~01:15 sau khi kéo 696 receipt. **38 kernel CPU DAGSNet** (receipt mở trong
+  `runs/client-full-eval-dec05-cpu/client-production-v3-receipts/`) vẫn chạy trên Kaggle tới hết phiên, chưa kéo; không ảnh hưởng ô nào đã ghép.
+  Nếu owner mở lại: chạy lại collector rồi `join-complete.py` + `eval_client/src/build_eval_client_view.py`.
+
+## Release `5k-eval-result` (08/12)
+
+[`[FINAL] 5k — bảng kết quả, compute g1 & eval từng client`](https://github.com/odixe06/experiment/releases/tag/5k-eval-result), 9 asset,
+SHA-256 khớp `MANIFEST.json`: `5k-results-tables.zip`, `5k-run-dossiers.zip` (405 run), `5k-compute-g1.zip`, `5k-eval-client.zip`
+(130 ô, gồm CM từng client `.npz`), CSV MobiHet/ablation/compute, `5k-eval-client-coverage.md`. Đã vào `docs/operations/releases.csv`.
 
 ## Quyết định chờ owner
 
-- Eval DAGSNet/BERT/CNN-BiGRU/mixed-case1/3 trên toàn test cần thêm kernel → owner quyết có mở lại hay dừng ở phạm vi hiện tại.
-- Release `results-5k-final` (bảng kết quả, compute g1, eval client, ZIP rounds) chưa tạo.
 - Repo 10k vẫn private (public cần quét lịch sử).
 
 ## Quy tắc đang áp dụng (owner)
