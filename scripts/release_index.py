@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--root", type=Path, default=ROOT, help="repo checkout holding docs/operations/checkpoint-*.csv")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
+    if ("10k" in a.repo) != ("10k" in a.root.resolve().name):   # 08/12: a 10k index built on the 5k inventory mislabels FINAL
+        ap.error(f"--root {a.root} does not match --repo {a.repo}: pass the checkout of that repo")
     out = a.out or a.root / "docs/operations/releases.csv"
     ops = a.root / "docs/operations"
     inv = [r for r in csv.DictReader(open(ops / "checkpoint-inventory.csv")) if r["round"].isdigit()]

@@ -1,5 +1,9 @@
 # Bài học vận hành MobiHet
 
+- 08/12 `release_index.py --repo <10k>` chạy với `--root` mặc định (repo 5k) đã gắn nhãn theo inventory 5k: 550 asset chính thức 10k
+  thành `SUPERSEDED` (commit 10k `283ffcf`), sau đó dossier sinh lại sẽ mất nhãn FINAL. Luôn truyền `--root` là checkout của đúng repo;
+  script giờ từ chối khi tên repo và thư mục lệch nhau. So số đếm category với bản index trước khi commit.
+- 08/12 `build_run_dossiers.py --verify` **ghi lại** mọi hồ sơ trước khi kiểm. Chạy khi worktree sạch và đọc `git diff` trước commit.
 - 06/12 backup Release: `release-states.py` upload từng part tuần tự (một `gh release upload` mỗi lần) — checkpoint 2×4 GB
   và `models.tar` mất hàng chục phút. Hash tuần tự, upload part song song (`--jobs`), xác minh digest qua API một lần sau cùng.
   `kernel_registry.py active --refresh` không bắt `TimeoutExpired` của `_query` → cả lệnh chết; đọc `active` (cache) rồi thử lại owner lỗi.
