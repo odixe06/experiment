@@ -35,6 +35,18 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 SHA-256 khớp `MANIFEST.json`: `5k-results-tables.zip`, `5k-run-dossiers.zip` (405 run), `5k-compute-g1.zip`, `5k-eval-client.zip`
 (130 ô, gồm CM từng client `.npz`), CSV MobiHet/ablation/compute, `5k-eval-client-coverage.md`. Đã vào `docs/operations/releases.csv`.
 
+## Rà soát Google Drive (owner 08/12, đang làm)
+
+Thư mục Drive `1AHt-h76DmJIgqMSqgzP2pvSXqT2FZ0jR` (25 Google Sheets, đọc qua `rclone` remote `gdrive:`). Script đối chiếu + chuẩn hóa ở
+scratchpad phiên (`chk_*.py`, `fmt.py`; bản gốc xlsx tải về `gdrive/`, bản chuẩn hóa `out/`).
+- Khớp repo: Performance 5k 114 + 10k 108 dòng, Ablation 378 + 270 ô, Compute 5k 108 + 10k 108 dòng, Communication baseline.
+- Lệch đã sửa trong bản chuẩn hóa: Communication MobiHet "Tổng quy đổi MB/xe", "Tổng GB", "SD GB" (5k 9 dòng; 10k thiếu ở TabM/SAE/MLP, lệch ở mixed-case2);
+  10k FeatureBERT PerFed-SKD dùng ref s43 đã bị thay → theo ref chính thức (repo 10k cũng đã sửa `9c68746`, Release `results-10k-final` đã thay 2 CSV).
+- Per-round (Drive, 03–06/12): 101/747 khối R50 lệch repo, đa số < 1e-4; lệch lớn hơn ở các ô đã rerun/thay ref (5k DAGSNet APFed s42, G0 s43…). Chưa sửa.
+- Định dạng owner: chỉ in đậm dòng MobiHet; ablation in đậm giá trị tốt hơn; hàng cao bằng nhau; bỏ cột Heterogeneity ở mixed; bỏ hàng/cột nguồn.
+  Cập nhật đè đúng file ID qua Drive API (giữ link; khôi phục được bằng lịch sử phiên bản Drive).
+- Repo: Centralized compute khôi phục, tách khỏi xếp hạng (`3071077`).
+
 ## Quyết định chờ owner
 
 - Repo 10k vẫn private (public cần quét lịch sử).
