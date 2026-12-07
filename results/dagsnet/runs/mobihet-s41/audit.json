@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "mobihet",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::dagsnet-mobihet-s41/yellowbalm--flint-cove--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

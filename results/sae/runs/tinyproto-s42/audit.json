@@ -1,0 +1,13 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "tinyproto",
+  "seed": 42,
+  "table_status": "audited",
+  "rounds_history_status": "MISSING",
+  "rounds_history_source": "MISSING",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "rounds.jsonl"
+  ]
+}

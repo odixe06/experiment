@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "apfed",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "mlp",
+    "method": "apfed",
+    "seed": "43",
+    "round": "50",
+    "ref": "ttalgies/mlp-fl-apfed-s43-a2/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

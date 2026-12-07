@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "fedtgp",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.9104200090739102,
+      "precision_macro": 0.9044761399691942,
+      "precision_micro": 0.9104200090739102,
+      "precision_weighted": 0.9043885452273381,
+      "recall_macro": 0.8762388436577231,
+      "recall_micro": 0.9104200090739102,
+      "recall_weighted": 0.9104200090739102,
+      "f1_macro": 0.8854638121015986,
+      "f1_micro": 0.9104200090739102,
+      "f1_weighted": 0.9033657344498935
+    }
+  }
+}

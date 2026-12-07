@@ -1,6 +1,6 @@
 method,status,bootstrap_tops,train_tops_per_round,other_tops_per_round,eval_tops_per_round,rounds,total_tops,x_fedavg,real_rows,executed_rows_r2,useful_rows_r2,source
-v2x_htfl,done,4.97633e-05,41.5008,15.3748,5.08052,50,2843.78,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-v2x_htfl-g1.count.json
-tinyproto,done,4.57628e-05,41.4192,15.2953,5.05831,50,2835.73,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-tinyproto-g1.count.json
-pfedes,done,4.12579e-05,111.438,0.000272847,2.51588,50,5571.93,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-pfedes-g1.count.json
-fedtgp,done,4.58297e-05,41.4192,15.3041,5.05831,50,2836.16,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-fedtgp-g1.count.json
-fedproto,done,4.57595e-05,41.4195,0.000303882,5.05831,50,2070.99,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-fedproto-g1.count.json
+v2x_htfl,done,1.68648e-07,40.6753,15.1508,5.00902,50,2791.31,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-v2x_htfl-g1.count.json
+tinyproto,done,4.08e-10,40.502,15.0717,4.98683,50,2778.68,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-tinyproto-g1.count.json
+pfedes,done,2e-10,109.008,7.79498e-05,2.48024,50,5450.41,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-pfedes-g1.count.json
+fedtgp,done,2e-10,40.502,15.0804,4.98683,50,2779.12,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-fedtgp-g1.count.json
+fedproto,done,2e-10,40.502,8.66482e-05,4.98683,50,2025.1,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/fernbrake-count-c1/compute/mixed-case1-fedproto-g1.count.json

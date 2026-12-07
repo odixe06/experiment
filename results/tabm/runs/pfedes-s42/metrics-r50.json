@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "pfedes",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.886534,
+      "precision_macro": 0.883958,
+      "precision_micro": 0.886534,
+      "precision_weighted": 0.874679,
+      "recall_macro": 0.80792,
+      "recall_micro": 0.886534,
+      "recall_weighted": 0.886534,
+      "f1_macro": 0.8252794661,
+      "f1_micro": 0.886534,
+      "f1_weighted": 0.865654
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "mobihet_nc",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "nc",
+    "seed": "43",
+    "round": "50",
+    "ref": "emtrangtri/sorrel-belfry/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "8679429740",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.json",
+      "size": 21370,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part000.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part001.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part002.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part003.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part004.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part005.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "emtrangtri--sorrel-belfry--v1.part006.tar.zst",
+      "size": 390114092,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

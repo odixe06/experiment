@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "canperfl",
+  "seed": 41,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.87774,
+      "precision_macro": 0.855191,
+      "precision_micro": 0.87774,
+      "precision_weighted": 0.858305,
+      "recall_macro": 0.778862,
+      "recall_micro": 0.87774,
+      "recall_weighted": 0.87774,
+      "f1_macro": 0.7918253632,
+      "f1_micro": 0.87774,
+      "f1_weighted": 0.855049
+    }
+  }
+}

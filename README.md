@@ -5,8 +5,8 @@ Federated IDS cho V2X trên VeReMi NextGen v4: **5.343 client = 5.343 xe nhận*
 PerFed-SKD, FedProto) + centralized trên nhiều kiến trúc, **cùng một protocol** ([docs/research/protocol.md](docs/research/protocol.md)).
 Trước 20/11/2026 là hai repo `fl_dagsnet_veremi_v2` (DAGSNet, 4 backbone, mixed) và `fl_veremi_bert` (FeatureBERT).
 
-- Kết quả theo kịch bản: [experiments/](experiments/README.md). Tài liệu: [docs/](docs/README.md). Bắt đầu phiên: [CONTEXT.md](CONTEXT.md).
-- Phương pháp chính: [MobiHet DT](docs/research/mobihet-dt.md). Nghiên cứu trước DT: [archive](docs/archive/mobihet-pre-dt/README.md).
+- [Chỉ mục dự án](INDEX.md) · [Kết quả theo kịch bản](experiments/README.md) · [Bắt đầu phiên](CONTEXT.md).
+- Phương pháp chính là [MobiHet (phiên bản DT)](docs/research/mobihet.md). [Nghiên cứu trước phiên bản DT](archive/docs/mobihet-pre-dt/README.md).
 - Dataset: Kaggle [`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/odixe0502/veremi-nextgen-v4-scaled-per-vehicle) — [mô tả](knowledge/dataset.md).
 - Env: conda `nckh` ([environment.yml](environment.yml)).
 

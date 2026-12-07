@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "mlp",
+    "method": "g0",
+    "seed": "41",
+    "round": "50",
+    "ref": "gialut/auburn-esker/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "162632392",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "gialut--auburn-esker--v1.json",
+      "size": 19337,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "gialut--auburn-esker--v1.part000.tar.zst",
+      "size": 170539940,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

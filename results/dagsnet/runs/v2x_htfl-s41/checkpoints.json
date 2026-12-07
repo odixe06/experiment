@@ -1,0 +1,78 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "v2x_htfl",
+    "seed": "41",
+    "round": "50",
+    "ref": "catbaochau/fl2-v2x-htfl-s41/1",
+    "release": "checkpoints-5k-official-client-banks-20261203",
+    "files": "2",
+    "bytes": "9941628010",
+    "backup": "VERIFIED",
+    "evidence": "runs/client-full-eval-dec03/receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state.json",
+      "size": 1054,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state.pt.part03",
+      "size": 1371743861,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state_rank1.json",
+      "size": 1084,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state_rank1.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-v2x-htfl-s41-r050-state_rank1.pt.part03",
+      "size": 1369884149,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

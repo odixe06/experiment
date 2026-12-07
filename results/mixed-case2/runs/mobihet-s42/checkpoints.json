@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "annhtnt/nettle-cairn/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "530729210",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "annhtnt--nettle-cairn--v1.json",
+      "size": 20619,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "annhtnt--nettle-cairn--v1.part000.tar.zst",
+      "size": 494254359,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

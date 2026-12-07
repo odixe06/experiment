@@ -30,4 +30,4 @@ Build cũ (dataset Dirichlet 20/50/100 client) chỉ để đối chiếu cơ ch
 Đặc tả từng phương pháp (công thức theo số phương trình của bài, siêu tham số bài gốc, deviation) nằm ở **docstring đầu file**
 `methods/<alias>.py` — một nguồn duy nhất, đọc cùng code. Toàn cục: [global-baselines](../methods/global-baselines.md).
 Model chấm headline của FedProto/FedTGP/TinyProto = luật prototype của bài (`client_proto`); head phân loại báo kèm (owner 29/10).
-Kết quả tổng: [results](dagsnet/results.md). Báo cáo owner: [Notion](../archive/cleanup-20261204/operations/notion-results.md).
+Kết quả tổng: [results](dagsnet/results.md). Báo cáo owner: [Notion](../../archive/docs/cleanup-20261204/operations/notion-results.md).

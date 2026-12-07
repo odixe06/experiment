@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedprox",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "fedprox",
+    "seed": "42",
+    "round": "50",
+    "ref": "catbaochau/fl2-fedprox/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129/catbaochau__fl2-fedprox__v1"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

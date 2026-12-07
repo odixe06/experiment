@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case1",
+  "method": "tinyproto",
+  "seed": 42,
+  "official_ref": "nguynt298/mix128-case1-tinyproto-s42-a1-r42/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.894172,
+      "precision_macro": 0.874445,
+      "precision_micro": 0.894172,
+      "precision_weighted": 0.877659,
+      "recall_macro": 0.843896,
+      "recall_micro": 0.894172,
+      "recall_weighted": 0.894172,
+      "f1_macro": 0.8473264907,
+      "f1_micro": 0.894172,
+      "f1_weighted": 0.87532
+    }
+  }
+}

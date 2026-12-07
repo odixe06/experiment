@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-bert-baseline-rounds.zip::bert-v2x_htfl-s41/anduyvo06--quince-falconry--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

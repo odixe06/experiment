@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.906755,
+      "precision_macro": 0.89968,
+      "precision_micro": 0.906755,
+      "precision_weighted": 0.900023,
+      "recall_macro": 0.871628,
+      "recall_micro": 0.906755,
+      "recall_weighted": 0.906755,
+      "f1_macro": 0.876435,
+      "f1_micro": 0.906755,
+      "f1_weighted": 0.894799
+    }
+  }
+}

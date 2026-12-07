@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "nilm",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "cnn-bigru",
+    "method": "nilm",
+    "seed": "42",
+    "round": "50",
+    "ref": "hoangdv1711/cnn-bigru-attention-fl-nilm-s42-a2-r2/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

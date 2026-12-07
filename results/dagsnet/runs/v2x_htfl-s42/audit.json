@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-dagsnet-baseline-rounds.zip::dagsnet-v2x_htfl-s42/dvc--runs--pulls--fl2-v2x-htfl-r2--0/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

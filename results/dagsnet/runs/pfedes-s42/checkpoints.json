@@ -1,0 +1,78 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "pfedes",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "pfedes",
+    "seed": "42",
+    "round": "50",
+    "ref": "DVC:runs/pulls/fl2-pfedes-r2.dvc",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state.json",
+      "size": 1038,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state.pt.part03",
+      "size": 661010852,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state_rank1.json",
+      "size": 1068,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state_rank1.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-pfedes-s42-r050-state_rank1.pt.part03",
+      "size": 659415264,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

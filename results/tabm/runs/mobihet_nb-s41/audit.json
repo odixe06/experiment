@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::tabm-nb-s41/sunny070306--plum-nook--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

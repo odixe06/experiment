@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "mobihet",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "private": {
+      "accuracy": 0.913139721635713,
+      "precision_macro": 0.9115477749168694,
+      "precision_micro": 0.913139721635713,
+      "precision_weighted": 0.9069027479973629,
+      "recall_macro": 0.9017738819386487,
+      "recall_micro": 0.913139721635713,
+      "recall_weighted": 0.9131397216357129,
+      "f1_macro": 0.9052799226021798,
+      "f1_micro": 0.913139721635713,
+      "f1_weighted": 0.9089584752623436
+    }
+  }
+}

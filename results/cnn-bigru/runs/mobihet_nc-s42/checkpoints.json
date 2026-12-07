@@ -1,0 +1,43 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet_nc",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "cnn-bigru",
+    "method": "nc",
+    "seed": "42",
+    "round": "50",
+    "ref": "annhtnt/marjoram-dovecote/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "2683097228",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "annhtnt--marjoram-dovecote--v1.json",
+      "size": 20222,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "annhtnt--marjoram-dovecote--v1.part000.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "annhtnt--marjoram-dovecote--v1.part001.tar.zst",
+      "size": 1029418229,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

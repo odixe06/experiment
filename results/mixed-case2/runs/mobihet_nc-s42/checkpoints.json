@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "mobihet_nc",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "nc",
+    "seed": "42",
+    "round": "50",
+    "ref": "buidinh0303/deft-canyon/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "530729210",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "buidinh0303--deft-canyon--v1.json",
+      "size": 20517,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "buidinh0303--deft-canyon--v1.part000.tar.zst",
+      "size": 494517201,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

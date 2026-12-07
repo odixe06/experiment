@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "mobihet_nc",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "nc",
+    "seed": "43",
+    "round": "50",
+    "ref": "sunny070306/azure-oxbow/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "530729210",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "sunny070306--azure-oxbow--v1.json",
+      "size": 20517,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "sunny070306--azure-oxbow--v1.part000.tar.zst",
+      "size": 495069568,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

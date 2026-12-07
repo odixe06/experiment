@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case3",
+  "method": "v2x_htfl",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.88614,
+      "precision_macro": 0.86597,
+      "precision_micro": 0.88614,
+      "precision_weighted": 0.87594,
+      "recall_macro": 0.83136,
+      "recall_micro": 0.88614,
+      "recall_weighted": 0.88614,
+      "f1_macro": 0.84073,
+      "f1_micro": 0.88614,
+      "f1_weighted": 0.87439
+    }
+  }
+}

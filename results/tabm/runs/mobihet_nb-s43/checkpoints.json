@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "mobihet_nb",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "tabm",
+    "method": "nb",
+    "seed": "43",
+    "round": "50",
+    "ref": "khunglongtrex/ivory-rill/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "289569804",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "khunglongtrex--ivory-rill--v1.json",
+      "size": 19451,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "khunglongtrex--ivory-rill--v1.part000.tar.zst",
+      "size": 287436449,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

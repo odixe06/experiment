@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "canperfl",
+  "seed": 41,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.908594,
+      "precision_macro": 0.911293,
+      "precision_micro": 0.908594,
+      "precision_weighted": 0.897952,
+      "recall_macro": 0.848906,
+      "recall_micro": 0.908594,
+      "recall_weighted": 0.908594,
+      "f1_macro": 0.8576693641,
+      "f1_micro": 0.908594,
+      "f1_weighted": 0.886479
+    }
+  }
+}

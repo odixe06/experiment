@@ -9,4 +9,4 @@
 | Công cụ còn dùng | [Scripts](../../../bert/scripts/README.md) |
 
 Đọc skill khớp trước thao tác. Codex dùng `codex-long-jobs`; worker poll1200s, không model polling khi chỉ chờ.
-Hồ sơ/launchers đã nghỉ: [archive16/11](../../archive/bert/operations-20261116/README.md), ngoài tuyến đọc mặc định.
+Hồ sơ/launchers đã nghỉ: [archive16/11](../../../archive/docs/bert/operations-20261116/README.md), ngoài tuyến đọc mặc định.

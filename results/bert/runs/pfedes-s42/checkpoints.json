@@ -1,0 +1,152 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "pfedes",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "pfedes",
+    "seed": "42",
+    "round": "50",
+    "ref": "buidinh0303/quillwort-sluice/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "1665028062",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "5k",
+      "name": "5k-bert-pfedes-s42-r023",
+      "ref": "buidinh0303/fennel-dock/1",
+      "round": "23",
+      "kind": "session end",
+      "release": "checkpoints-5k-rerun-20261204",
+      "files": "4",
+      "bytes": "1664997989",
+      "backup": "VERIFIED",
+      "evidence": "runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r023.json"
+    },
+    {
+      "project": "5k",
+      "name": "5k-bert-pfedes-s42-r047",
+      "ref": "buidinh0303/hollyhock-weir/1",
+      "round": "47",
+      "kind": "session end",
+      "release": "checkpoints-5k-rerun-20261204",
+      "files": "4",
+      "bytes": "1665024741",
+      "backup": "VERIFIED",
+      "evidence": "runs/rerun-dec04/receipts/5k-bert-pfedes-s42-r047.json"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r023-config.json",
+      "size": 475,
+      "category": "INTERMEDIATE",
+      "round": 23
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r023-models.tar",
+      "size": 102400,
+      "category": "INTERMEDIATE",
+      "round": 23
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r023-rounds.jsonl",
+      "size": 25350,
+      "category": "INTERMEDIATE",
+      "round": 23
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r023-state.pt",
+      "size": 832642276,
+      "category": "INTERMEDIATE",
+      "round": 23
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r023-state_rank1.pt",
+      "size": 832329888,
+      "category": "INTERMEDIATE",
+      "round": 23
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r047-config.json",
+      "size": 475,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r047-models.tar",
+      "size": 194560,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r047-rounds.jsonl",
+      "size": 52102,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r047-state.pt",
+      "size": 832642276,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r047-state_rank1.pt",
+      "size": 832329888,
+      "category": "INTERMEDIATE",
+      "round": 47
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r050-config.json",
+      "size": 475,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r050-models.tar",
+      "size": 215040,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r050-rounds.jsonl",
+      "size": 55423,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r050-state.pt",
+      "size": 832642276,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-pfedes-s42-r050-state_rank1.pt",
+      "size": 832329888,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

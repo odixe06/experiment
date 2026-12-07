@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "mobihet_g0",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "sae",
+    "method": "g0",
+    "seed": "43",
+    "round": "50",
+    "ref": "takids1909/hazel-scree/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "162910408",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "takids1909--hazel-scree--v1.json",
+      "size": 19342,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "takids1909--hazel-scree--v1.part000.tar.zst",
+      "size": 157019237,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

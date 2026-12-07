@@ -1,0 +1,85 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "tinyproto",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "tinyproto",
+    "seed": "42",
+    "round": "50",
+    "ref": "emtrangtri/copper-thrush/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "8564428337",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-dagsnet-tinyproto-s42-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-config.json",
+      "size": 658,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-models.tar",
+      "size": 1747384320,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-rounds.jsonl",
+      "size": 115099,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state.pt.part003",
+      "size": 298369438,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-tinyproto-s42-r050-state_rank1.pt.part003",
+      "size": 296765542,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "official_ref": "ohkazu/willow-bend/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "PASS"
+}

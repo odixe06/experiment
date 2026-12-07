@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "mobihet_nb",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::sae-nb-s42/levanloc1806--rapid-brae--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

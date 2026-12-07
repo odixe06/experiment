@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "fd_ids",
+  "seed": 43,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-bert-baseline-rounds.zip::bert-fd_ids-s43/dvc--bert--artifacts--baseline-pulls--0/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

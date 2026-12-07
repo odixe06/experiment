@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "mobihet_nc",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::mlp-nc-s42/minhtrit06--teal-holm--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

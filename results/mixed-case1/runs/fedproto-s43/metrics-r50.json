@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case1",
+  "method": "fedproto",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.88104,
+      "precision_macro": 0.84453,
+      "precision_micro": 0.88104,
+      "precision_weighted": 0.88157,
+      "recall_macro": 0.8441,
+      "recall_micro": 0.88104,
+      "recall_weighted": 0.88104,
+      "f1_macro": 0.84298,
+      "f1_micro": 0.88104,
+      "f1_weighted": 0.88068
+    }
+  }
+}

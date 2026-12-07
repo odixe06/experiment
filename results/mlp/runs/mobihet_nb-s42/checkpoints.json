@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "mobihet_nb",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mlp",
+    "method": "nb",
+    "seed": "42",
+    "round": "50",
+    "ref": "hunhtnduytn/sepia-lough/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "312078540",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "hunhtnduytn--sepia-lough--v1.json",
+      "size": 19346,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "hunhtnduytn--sepia-lough--v1.part000.tar.zst",
+      "size": 304093609,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

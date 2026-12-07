@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "fedavg",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.908759,
+      "precision_macro": 0.910147,
+      "precision_micro": 0.908759,
+      "precision_weighted": 0.906258,
+      "recall_macro": 0.858342,
+      "recall_micro": 0.908759,
+      "recall_weighted": 0.908759,
+      "f1_macro": 0.8685287568,
+      "f1_micro": 0.908759,
+      "f1_weighted": 0.894099
+    }
+  }
+}

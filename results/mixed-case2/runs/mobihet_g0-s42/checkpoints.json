@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "mobihet_g0",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "g0",
+    "seed": "42",
+    "round": "50",
+    "ref": "trietbackup/mauve-vale/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "381280906",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "trietbackup--mauve-vale--v1.json",
+      "size": 20514,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "trietbackup--mauve-vale--v1.part000.tar.zst",
+      "size": 369005844,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

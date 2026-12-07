@@ -1,0 +1,85 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedtgp",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "fedtgp",
+    "seed": "41",
+    "round": "50",
+    "ref": "anduyvo06/thistle-gantry/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "8521656365",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-dagsnet-fedtgp-s41-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-config.json",
+      "size": 619,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-models.tar",
+      "size": 1745233920,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-rounds.jsonl",
+      "size": 111038,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state.pt.part003",
+      "size": 276981333,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-fedtgp-s41-r050-state_rank1.pt.part003",
+      "size": 275385775,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

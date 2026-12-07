@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "sae",
+    "method": "nb",
+    "seed": "41",
+    "round": "50",
+    "ref": "levanloc1806/lime-mire/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "312356556",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "levanloc1806--lime-mire--v1.json",
+      "size": 19342,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "levanloc1806--lime-mire--v1.part000.tar.zst",
+      "size": 279819940,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

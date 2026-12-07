@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedproto",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.896946,
+      "precision_macro": 0.873251,
+      "precision_micro": 0.896946,
+      "precision_weighted": 0.891947,
+      "recall_macro": 0.866522,
+      "recall_micro": 0.896946,
+      "recall_weighted": 0.896946,
+      "f1_macro": 0.868215,
+      "f1_micro": 0.896946,
+      "f1_weighted": 0.892713
+    }
+  }
+}

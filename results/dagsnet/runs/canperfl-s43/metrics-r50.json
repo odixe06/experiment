@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "canperfl",
+  "seed": 43,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.924139,
+      "precision_macro": 0.929461,
+      "precision_micro": 0.924139,
+      "precision_weighted": 0.917893,
+      "recall_macro": 0.900242,
+      "recall_micro": 0.924139,
+      "recall_weighted": 0.924139,
+      "f1_macro": 0.910461,
+      "f1_micro": 0.924139,
+      "f1_weighted": 0.916984
+    }
+  }
+}

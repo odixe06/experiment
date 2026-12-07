@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case1",
+  "method": "pfedes",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.87312,
+      "precision_macro": 0.84399,
+      "precision_micro": 0.87312,
+      "precision_weighted": 0.86631,
+      "recall_macro": 0.81124,
+      "recall_micro": 0.87312,
+      "recall_weighted": 0.87312,
+      "f1_macro": 0.82276,
+      "f1_micro": 0.87312,
+      "f1_weighted": 0.86557
+    }
+  }
+}

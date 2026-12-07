@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "mobihet",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::cnn-bigru-mobihet-s42/trietbackup--birch-sundial--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

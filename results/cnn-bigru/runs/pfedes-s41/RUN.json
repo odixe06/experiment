@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "pfedes",
+  "seed": 41,
+  "official_ref": "hunhthanhhong/cnn-bigru-attention-fl-pfedes-s41-a2-r2/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

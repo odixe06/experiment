@@ -1,0 +1,71 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case1",
+  "method": "mobihet_nb",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case1",
+    "method": "nb",
+    "seed": "43",
+    "round": "50",
+    "ref": "hango2011/larch-cove/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "5",
+    "bytes": "4683247437",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-mixed-case1-dt-nb-s43-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-checkpoint.json",
+      "size": 105,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-config.json",
+      "size": 64909,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-rounds.jsonl",
+      "size": 337629,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-state_rank0.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-state_rank0.pt.part002",
+      "size": 341080029,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-mixed-case1-dt-nb-s43-r050-state_rank1.pt.part002",
+      "size": 357175965,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

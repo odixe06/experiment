@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "fedtgp",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.633584,
+      "precision_macro": 0.596954,
+      "precision_micro": 0.633584,
+      "precision_weighted": 0.712215,
+      "recall_macro": 0.580865,
+      "recall_micro": 0.633584,
+      "recall_weighted": 0.633584,
+      "f1_macro": 0.5345079235,
+      "f1_micro": 0.633584,
+      "f1_weighted": 0.642708
+    }
+  }
+}

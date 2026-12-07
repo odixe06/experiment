@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "fedprox",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.912423,
+      "precision_macro": 0.915989,
+      "precision_micro": 0.912423,
+      "precision_weighted": 0.898035,
+      "recall_macro": 0.87006,
+      "recall_micro": 0.912423,
+      "recall_weighted": 0.912423,
+      "f1_macro": 0.8758859481,
+      "f1_micro": 0.912423,
+      "f1_weighted": 0.890452
+    }
+  }
+}

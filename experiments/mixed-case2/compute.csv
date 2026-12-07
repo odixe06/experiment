@@ -1,6 +1,6 @@
 method,status,bootstrap_tops,train_tops_per_round,other_tops_per_round,eval_tops_per_round,rounds,total_tops,x_fedavg,real_rows,executed_rows_r2,useful_rows_r2,source
-v2x_htfl,done,7.75218e-06,0.374323,0.16232,0.0548891,50,26.8322,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-v2x_htfl-g1.count.json
-tinyproto,done,3.7517e-06,0.195824,0.0800783,0.0302797,50,13.7951,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-tinyproto-g1.count.json
-pfedes,done,1.5567e-06,0.253461,1.10252e-05,0.00625147,50,12.6736,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-pfedes-g1.count.json
-fedtgp,done,3.81861e-06,0.195824,0.08884,0.0302788,50,14.2332,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-fedtgp-g1.count.json
-fedproto,done,3.74847e-06,0.196066,2.67615e-05,0.0302788,50,9.80465,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-fedproto-g1.count.json
+v2x_htfl,done,1.6988e-07,0.360605,0.160502,0.0541422,50,26.0545,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-v2x_htfl-g1.count.json
+tinyproto,done,1.64e-09,0.187359,0.0786107,0.0295434,50,13.2966,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-tinyproto-g1.count.json
+pfedes,done,1.432e-09,0.244296,3.14364e-06,0.00609182,50,12.2149,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-pfedes-g1.count.json
+fedtgp,done,1.432e-09,0.187359,0.0873136,0.0295434,50,13.7318,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-fedtgp-g1.count.json
+fedproto,done,1.432e-09,0.187359,7.47088e-06,0.0295434,50,9.36648,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/dovecote-count-c2/compute/mixed-case2-fedproto-g1.count.json

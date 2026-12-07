@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedavg",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "fedavg",
+    "seed": "42",
+    "round": "50",
+    "ref": "trietbackup/fl2-fedavg/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129/trietbackup__fl2-fedavg__v1"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

@@ -1,0 +1,98 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "apfed",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "apfed",
+    "seed": "43",
+    "round": "50",
+    "ref": "chuchimnon/slate-gannet/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "2487070137",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-bert-apfed-s43-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "5k",
+      "name": "5k-bert-apfed-s43-r042",
+      "ref": "chuchimnon/flb-apfed-s43-p2/1",
+      "round": "42",
+      "kind": "session end",
+      "release": "checkpoints-5k-rerun-20261204",
+      "files": "4",
+      "bytes": "2487052951",
+      "backup": "VERIFIED",
+      "evidence": "runs/rerun-dec04/receipts/5k-bert-apfed-s43-r042.json"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r042-config.json",
+      "size": 478,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r042-rounds.jsonl",
+      "size": 90165,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r042-state.pt",
+      "size": 1243714206,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r042-state_rank1.pt",
+      "size": 1243248102,
+      "category": "INTERMEDIATE",
+      "round": 42
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r050-config.json",
+      "size": 478,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r050-models.tar",
+      "size": 15728640,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r050-rounds.jsonl",
+      "size": 107351,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r050-state.pt",
+      "size": 1243714206,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-apfed-s43-r050-state_rank1.pt",
+      "size": 1243248102,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

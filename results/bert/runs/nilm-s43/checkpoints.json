@@ -1,0 +1,50 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "nilm",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "nilm",
+    "seed": "43",
+    "round": "50",
+    "ref": "DVC:bert/artifacts/baseline-pulls.dvc",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-bert-nilm-s43-r050-state.json",
+      "size": 622,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-bert-nilm-s43-r050-state.pt",
+      "size": 832952737,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-bert-nilm-s43-r050-state_rank1.json",
+      "size": 640,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-bert-nilm-s43-r050-state_rank1.pt",
+      "size": 832640291,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

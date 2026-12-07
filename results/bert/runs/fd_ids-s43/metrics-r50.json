@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "fd_ids",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.911901,
+      "precision_macro": 0.942827,
+      "precision_micro": 0.911901,
+      "precision_weighted": 0.921007,
+      "recall_macro": 0.880812,
+      "recall_micro": 0.911901,
+      "recall_weighted": 0.911901,
+      "f1_macro": 0.881139,
+      "f1_micro": 0.911901,
+      "f1_weighted": 0.890195
+    }
+  }
+}

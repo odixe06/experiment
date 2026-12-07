@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedtgp",
+  "seed": 41,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-dagsnet-baseline-rounds.zip::dagsnet-fedtgp-s41/anduyvo06--thistle-gantry--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

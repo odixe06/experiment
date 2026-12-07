@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "afpha",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.896445,
+      "precision_macro": 0.876185,
+      "precision_micro": 0.896445,
+      "precision_weighted": 0.862324,
+      "recall_macro": 0.816992,
+      "recall_micro": 0.896445,
+      "recall_weighted": 0.896445,
+      "f1_macro": 0.826838202,
+      "f1_micro": 0.896445,
+      "f1_weighted": 0.873583
+    }
+  }
+}

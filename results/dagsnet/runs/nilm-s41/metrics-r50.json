@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "nilm",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.915629,
+      "precision_macro": 0.929404,
+      "precision_micro": 0.915629,
+      "precision_weighted": 0.914389,
+      "recall_macro": 0.872309,
+      "recall_micro": 0.915629,
+      "recall_weighted": 0.915629,
+      "f1_macro": 0.88568,
+      "f1_micro": 0.915629,
+      "f1_weighted": 0.902428
+    }
+  }
+}

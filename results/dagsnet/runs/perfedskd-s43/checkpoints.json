@@ -1,0 +1,85 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "perfedskd",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "perfedskd",
+    "seed": "43",
+    "round": "50",
+    "ref": "hango2011/plume-anvil/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "8523695392",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-dagsnet-perfedskd-s43-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-config.json",
+      "size": 690,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-models.tar",
+      "size": 1824696320,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-rounds.jsonl",
+      "size": 59498,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state.pt.part003",
+      "size": 278026590,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state_rank1.pt.part001",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state_rank1.pt.part002",
+      "size": 1992294400,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-dagsnet-perfedskd-s43-r050-state_rank1.pt.part003",
+      "size": 276431014,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

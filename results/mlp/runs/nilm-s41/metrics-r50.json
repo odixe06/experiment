@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "nilm",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.897778,
+      "precision_macro": 0.881551,
+      "precision_micro": 0.897778,
+      "precision_weighted": 0.872737,
+      "recall_macro": 0.832448,
+      "recall_micro": 0.897778,
+      "recall_weighted": 0.897778,
+      "f1_macro": 0.8409611339,
+      "f1_micro": 0.897778,
+      "f1_weighted": 0.875869
+    }
+  }
+}

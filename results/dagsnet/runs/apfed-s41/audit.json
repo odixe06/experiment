@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "apfed",
+  "seed": 41,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-dagsnet-baseline-rounds.zip::dagsnet-apfed-s41/takids1909--fl2-apfed-s41--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

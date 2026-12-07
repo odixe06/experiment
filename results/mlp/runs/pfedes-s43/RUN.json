@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "pfedes",
+  "seed": 43,
+  "official_ref": "voxuandatapply/mlp-fl-pfedes-s43-a2/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

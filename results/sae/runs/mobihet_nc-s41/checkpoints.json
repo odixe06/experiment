@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "mobihet_nc",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "sae",
+    "method": "nc",
+    "seed": "41",
+    "round": "50",
+    "ref": "sunny0703/rust-combe/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "312356556",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "sunny0703--rust-combe--v1.json",
+      "size": 19339,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "sunny0703--rust-combe--v1.part000.tar.zst",
+      "size": 277542869,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

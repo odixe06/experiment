@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fd_ids",
+  "seed": 42,
+  "official_ref": "DVC:runs/pulls/fl2-fd-ids-r2.dvc",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

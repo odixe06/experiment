@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedavg",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.922828,
+      "precision_macro": 0.935397,
+      "precision_micro": 0.922828,
+      "precision_weighted": 0.914712,
+      "recall_macro": 0.89571,
+      "recall_micro": 0.922828,
+      "recall_weighted": 0.922828,
+      "f1_macro": 0.90424,
+      "f1_micro": 0.922828,
+      "f1_weighted": 0.908533
+    }
+  }
+}

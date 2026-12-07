@@ -1,0 +1,57 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet_g0",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "g0",
+    "seed": "42",
+    "round": "50",
+    "ref": "heykewtiie/meadow-quill/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "1666936193",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-bert-dt-g0-s42-r050.json"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-dt-g0-s42-r050-config.json",
+      "size": 2051,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-dt-g0-s42-r050-models.tar",
+      "size": 46981120,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-dt-g0-s42-r050-rounds.jsonl",
+      "size": 77302,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-dt-g0-s42-r050-state.pt",
+      "size": 833585167,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-dt-g0-s42-r050-state_rank1.pt",
+      "size": 833271673,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "v2x_htfl",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "v2x_htfl",
+    "seed": "41",
+    "round": "50",
+    "ref": "anduyvo06/quince-falconry/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "1756008309",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s41-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "5k",
+      "name": "5k-bert-v2x-htfl-s41-r044",
+      "ref": "anduyvo06/lilac-quarry/1",
+      "round": "44",
+      "kind": "session end",
+      "release": "checkpoints-5k-rerun-20261204",
+      "files": "4",
+      "bytes": "1755994867",
+      "backup": "VERIFIED",
+      "evidence": "runs/rerun-dec04/receipts/5k-bert-v2x-htfl-s41-r044.json"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r044-config.json",
+      "size": 534,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r044-models.tar",
+      "size": 296960,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r044-rounds.jsonl",
+      "size": 97435,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r044-state.pt",
+      "size": 878113045,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r044-state_rank1.pt",
+      "size": 877783853,
+      "category": "INTERMEDIATE",
+      "round": 44
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r050-config.json",
+      "size": 534,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r050-models.tar",
+      "size": 337920,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r050-rounds.jsonl",
+      "size": 110813,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r050-state.pt",
+      "size": 878113109,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-v2x-htfl-s41-r050-state_rank1.pt",
+      "size": 877783853,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

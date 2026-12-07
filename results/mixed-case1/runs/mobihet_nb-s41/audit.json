@@ -1,0 +1,13 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case1",
+  "method": "mobihet_nb",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "MISSING",
+  "rounds_history_source": "MISSING",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "rounds.jsonl"
+  ]
+}

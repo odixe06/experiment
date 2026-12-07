@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "fedproto",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.899006,
+      "precision_macro": 0.891597,
+      "precision_micro": 0.899006,
+      "precision_weighted": 0.902754,
+      "recall_macro": 0.889841,
+      "recall_micro": 0.899006,
+      "recall_weighted": 0.899006,
+      "f1_macro": 0.890351,
+      "f1_micro": 0.899006,
+      "f1_weighted": 0.900644
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "v2x_htfl",
+    "seed": "42",
+    "round": "50",
+    "ref": "huygia1611/mix128-case2-v2x-htfl-s42-a2/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

@@ -2,8 +2,8 @@
 
     python scripts/compute/report_mixed_g1.py DIR [DIR ...] [--csv OUT]
 
-Same convention as report_detail.py: preprocessing + bootstrap + r1 + 49 x r2, formula FLOPs + arithmetic estimates,
-evaluation and element work excluded. Ratio = x FedProto of the same case.
+Bootstrap + r1 + 49 x r2, formula FLOPs + arithmetic estimates, preprocessing, evaluation and element work excluded.
+Ratio = x FedProto of the same case.
 """
 import argparse
 import csv
@@ -29,11 +29,9 @@ def main():
             if raw.get("status") != "done" or raw["panel"] != 200 or raw["rows"]["group_rows_requested"] != 64:
                 print("SKIP", path, raw.get("status"))
                 continue
-            raw["rows"]["group_rows_requested"] = 4096      # report_detail.trace enforces the g4096 packing; g1 is intended here
-            path_text = rd.json.dumps(raw)
-            value, counts = rd.trace(type("P", (), {"read_text": lambda self: path_text, "__str__": lambda self: str(path)})())
+            _, counts = rd.trace(path)
             panels.setdefault(case, set()).add(raw["rows"]["panel_ids_sha256"])
-            est = rd.projection(counts, 50)
+            est = rd.projection({key: n for key, n in counts.items() if key[0] != "preprocessing"}, 50)
             total = sum(est[k, c] for k in rd.SIDES if k != "evaluation" for c in rd.CONVENTIONS[:2])
             arm = name.removeprefix("dtabl-").upper() if name.startswith("dtabl-") else name
             rows.append(dict(scenario=case, method=arm, seed=42, panel=200, tflops_50_projected=total / rd.TOP,

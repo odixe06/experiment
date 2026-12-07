@@ -1,0 +1,71 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet_nb",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "nb",
+    "seed": "43",
+    "round": "50",
+    "ref": "minhtriethihi/nectar-islet/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "1816302988",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "archive-5k-orico-20261204",
+      "asset": "5k-bert-dt-nb-s43-r033-parent-rosemary-pagoda-state.pt",
+      "size": 908398475,
+      "category": "ARCHIVE",
+      "round": 33
+    },
+    {
+      "tag": "archive-5k-orico-20261204",
+      "asset": "5k-bert-dt-nb-s43-r033-parent-rosemary-pagoda-state_rank1.pt",
+      "size": 907904513,
+      "category": "ARCHIVE",
+      "round": 33
+    },
+    {
+      "tag": "archive-5k-orico-20261204",
+      "asset": "5k-bert-dt-nb-s43-r043-parent-hemlock-mews-state.pt",
+      "size": 908398475,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "archive-5k-orico-20261204",
+      "asset": "5k-bert-dt-nb-s43-r043-parent-hemlock-mews-state_rank1.pt",
+      "size": 907904513,
+      "category": "ARCHIVE",
+      "round": 43
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "minhtriethihi--nectar-islet--v1.json",
+      "size": 12623,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "minhtriethihi--nectar-islet--v1.part000.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "minhtriethihi--nectar-islet--v1.part001.tar.zst",
+      "size": 145870497,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

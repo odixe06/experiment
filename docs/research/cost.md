@@ -1,7 +1,7 @@
 # Chi phí tính toán và băng thông — mọi phương pháp
 
 Đo, không ước tay: [scripts/cost.py](../../scripts/cost.py) → [cost.json](cost.json) (W = 1, 30/10/2026). Thời gian GPU thật
-mỗi round: `t_train`, `t_eval` trong `rounds.jsonl` / W&B của từng run (2×T4). Byte [archive MobiHet](../archive/mobihet-pre-dt/mobihet.md) (L4 bỏ LA, 24/11/2026): đo mỗi round trên mọi xe
+mỗi round: `t_train`, `t_eval` trong `rounds.jsonl` / W&B của từng run (2×T4). Byte [archive MobiHet](../../archive/docs/mobihet-pre-dt/mobihet.md) (L4 bỏ LA, 24/11/2026): đo mỗi round trên mọi xe
 (`bytes_up`, `bytes_down`) và bootstrap một lần (`payload_bytes.bootstrap`). Tổng theo từng run:
 [communication budget](../../artifacts/communication-budget/audit_report.md).
 

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet_nc",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "private": {
+      "accuracy": 0.9246155115082578,
+      "precision_macro": 0.9252042787621001,
+      "precision_micro": 0.9246155115082578,
+      "precision_weighted": 0.917441696873301,
+      "recall_macro": 0.9069912017383535,
+      "recall_micro": 0.9246155115082578,
+      "recall_weighted": 0.9246155115082577,
+      "f1_macro": 0.9124046315790327,
+      "f1_micro": 0.9246155115082578,
+      "f1_weighted": 0.9175034454827059
+    }
+  }
+}

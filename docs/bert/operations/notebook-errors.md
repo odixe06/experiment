@@ -1,6 +1,6 @@
 # Sổ lỗi còn liên quan
 
-Đọc trước sinh notebook. [Lịch sử chi tiết](../../archive/bert/operations-20261116/before/docs/operations/notebook-errors.md)
+Đọc trước sinh notebook. [Lịch sử chi tiết](../../../archive/docs/bert/operations-20261116/before/docs/operations/notebook-errors.md)
 giữ nguyên evidence; [continue](continue.md) giữ job sống. Không sửa source training đã khóa.
 
 | Dấu hiệu | Kiểm / xử lý |

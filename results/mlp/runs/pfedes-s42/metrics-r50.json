@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "pfedes",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.888584,
+      "precision_macro": 0.876359,
+      "precision_micro": 0.888584,
+      "precision_weighted": 0.879922,
+      "recall_macro": 0.831394,
+      "recall_micro": 0.888584,
+      "recall_weighted": 0.888584,
+      "f1_macro": 0.842167804,
+      "f1_micro": 0.888584,
+      "f1_weighted": 0.874158
+    }
+  }
+}

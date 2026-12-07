@@ -6,13 +6,16 @@
 Ops = mm FLOPs + one op per element of every other aten op (scripts/compute/op_counter.py), forward + backward, eager count run,
 panel 200 vehicles, round 2 = steady state. Total FL = bootstrap + 50 x (train + round_other); eval reported apart.
 CANPerFL = FedAvg 50-round total + its bootstrap + 10 x (train + round_other) of the fine-tuning epochs.
-FeatureBERT counts at group_rows 2048 (eager OOM at 4096) are rescaled to the 4096 engine's executed rows from the time run.
+FeatureBERT legacy counts at group_rows 2048 are rescaled to the 4096 engine's executed rows from the time run.
+G1 uses formula FLOPs plus arithmetic estimates, bootstrap + R1 + 49 × R2, with evaluation separate.
 """
 import csv
 import json
 import re
 import sys
 from pathlib import Path
+
+from report_detail import trace as audited_trace
 
 ROOT = Path(__file__).resolve().parents[2]
 LEGACY = ROOT / "runs/compute-legacy/20261119"
@@ -46,14 +49,16 @@ def phases(c):
 
 
 rows = {}
+g1_panels = {}
 for d in DIRS:
     for p in sorted(d.glob("*.count.json")):
         name = p.name.removesuffix(".count.json")
         scen, m = scen_method(name)
-        if scen is None:
+        if scen is None or m not in SPEC["methods"]:
             continue
+        g1 = name.endswith("-g1")
         c = json.loads(p.read_text())
-        r = dict(method=m, status=c.get("status"), source=str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p))
+        r = dict(method=m, status=c.get("status"), source=str(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p), g1=g1)
         if c.get("status") == "done":
             ph = phases(c)
             r2 = c["rows"].get("r2.train", {})
@@ -63,23 +68,50 @@ for d in DIRS:
             r.update(bootstrap=ph.get("bootstrap", 0.0), train=ph.get("train", 0.0) * scale, other=ph.get("round_other", 0.0),
                      eval=ph.get("eval", 0.0), real_rows=c["rows"]["real_rows"], executed_rows=round((r2.get("executed") or 0) * scale),
                      useful_rows=int(r2.get("useful") or 0), train_scale=scale)
+            if g1:
+                _, counts = audited_trace(p)
+                g1_panels.setdefault(scen, set()).add(c["rows"]["panel_ids_sha256"])
+                cost = {}
+                for (phase, _, convention), n in counts.items():
+                    if convention != "element_work":
+                        cost[phase] = cost.get(phase, 0) + n
+                r.update(bootstrap=cost.get("bootstrap", 0), train=cost.get("r2.train", 0),
+                         other=cost.get("r2.round_other", 0), eval=cost.get("r2.eval", 0),
+                         r1=cost.get("r1.train", 0) + cost.get("r1.round_other", 0),
+                         executed_rows=r2["executed"], train_scale=1)
         previous = rows.setdefault(scen, {}).get(m)
-        if not previous or r["status"] == "done" or previous["status"] != "done":
+        if not previous or (r["status"] == "done" and (g1 or not previous["g1"])) or previous["status"] != "done":
             rows[scen][m] = r
+
+
+def projected_cost(row, rounds):
+    steady = row["train"] + row["other"]
+    if row["g1"]:
+        return row["bootstrap"] + row["r1"] + (rounds - 1) * steady
+    return row["bootstrap"] + rounds * steady
+
 
 summary = {}
 for scen, rs in rows.items():
+    if any(r["g1"] for r in rs.values()):
+        expected = set(SPEC["hetero"] if scen.startswith("mixed-") else SPEC["methods"]) - {"centralized"}
+        done = {m for m, r in rs.items() if r["g1"] and r["status"] == "done"}
+        if expected - done:
+            print(f"PENDING {scen}: {len(expected & done)}/{len(expected)} g1 traces")
+            continue
+        if len(g1_panels[scen]) != 1:
+            raise ValueError(f"{scen}: g1 panels differ")
     fed = rs.get("fedavg") if rs.get("fedavg", {}).get("status") == "done" else None
-    fed_total = fed["bootstrap"] + 50 * (fed["train"] + fed["other"]) if fed else None
+    fed_total = projected_cost(fed, 50) if fed else None
     for m, r in rs.items():
         if r["status"] != "done":
             continue
         if m == "canperfl":
             r["rounds"] = 10
-            r["total"] = (fed_total + r["bootstrap"] + 10 * (r["train"] + r["other"])) if fed_total else None
+            r["total"] = fed_total + projected_cost(r, 10) if fed_total else None
         else:
             r["rounds"] = 50
-            r["total"] = r["bootstrap"] + 50 * (r["train"] + r["other"])
+            r["total"] = projected_cost(r, 50)
         r["x_fedavg"] = r["total"] / fed_total if fed_total and r["total"] else None
     cols = ["method", "status", "bootstrap_tops", "train_tops_per_round", "other_tops_per_round", "eval_tops_per_round", "rounds",
             "total_tops", "x_fedavg", "real_rows", "executed_rows_r2", "useful_rows_r2", "source"]

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "nilm",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.913639,
+      "precision_macro": 0.92605,
+      "precision_micro": 0.913639,
+      "precision_weighted": 0.912351,
+      "recall_macro": 0.876375,
+      "recall_micro": 0.913639,
+      "recall_weighted": 0.913639,
+      "f1_macro": 0.88173,
+      "f1_micro": 0.913639,
+      "f1_weighted": 0.895619
+    }
+  }
+}

@@ -11,6 +11,37 @@ Quyết định owner 06/12:
 - Thời điểm: kế hoạch + chỉ mục release làm ngay. **Chuyển thư mục sau khi các collector nền ghi xong**
   (compute 5k/10k g1, eval CPU). Các job này đang ghi vào `runs/`, `experiments/*/compute*.csv` và `eval_client_view/`.
 
+06/12: đã tạo `INDEX.md` ở cả hai repo, trỏ tới cấu trúc hiện tại. [Chỉ mục 5k](../../INDEX.md).
+Tên hiển thị trong tài liệu sống dùng **MobiHet (phiên bản DT)**. Cập nhật đích trong chỉ mục khi chuyển thư mục.
+
+### Đợt chuyển đầu tiên — 06/12, 19:03 (+07)
+
+| Đã chuyển | Đích | Tương thích |
+|---|---|---|
+| Archive tài liệu, cả hai repo | `archive/docs/` | Symlink `docs/archive` |
+| Archive kết quả, cả hai repo | `archive/results/` | Symlink `experiments/archive` |
+| Archive báo cáo 10k | `archive/reports/` | Symlink `reports/archive` |
+| FLOP mixed 10k g4096 | `archive/compute-g4096/10k-mixed-10k-compute-g4096.csv` | Symlink tên file cũ cho publisher g1 |
+| Tài liệu phương pháp và ablation 5k | `docs/research/mobihet.md`, `ablation/README.md` | Link chuyển hướng từ tài liệu cũ |
+
+### Đợt chuyển thứ hai — 07/12, 01:55 (+07)
+
+| Đã chuyển | Đích | Tương thích |
+|---|---|---|
+| 5k `experiments/mobihet-dt-{results,communication}.csv` (tách arm `DT`→`MobiHet`, `g0/nb/nc`→`G0/NB/NC`) | `results/mobihet/{results,communication}.csv` + `ablation/{results,communication}.csv` | Giữ file gốc ở `experiments/` cho `audit_client_eval.py` và `checkpoint_inventory.py` tới đợt 3 |
+| 5k 6 script one-off không có import (`audit_mixed_l4`, 5× `launch_mixed_*`) | `archive/scripts/` | Không file nào import |
+| 10k `reports/10k-mobihet-dt-{results,communication}.csv` | `results/mobihet/{results,communication}.csv` | Symlink tại `reports/10k-mobihet-dt-*.csv` |
+| 10k 34 script one-off không có import (`build_mobihet_*`, `check_*`, `diagnose_*`, `inspect_*`, `launch_*`) | `archive/scripts/` | Không file nào import |
+
+Ghi chú đồ thị import: mọi `methods/mobihet_*.py` ở 5k đều được `mobihet_dtabl*`, `total_compute.py` hoặc `tests/` import bắc cầu → giữ nguyên tại `methods/` (không chuyển sang `archive/methods/`).
+
+Đợt sau (đợt 3) chuyển `results/<kịch bản>/`, `compute/` và `eval_client/` cùng đường dẫn trong generator và report sau khi collector nền xong.
+
+- Compute 5k: kiểm trace theo exact ref và xuất bảng g1 trước khi chuyển `scripts/compute/`, `experiments/` và tài liệu compute.
+- Compute 10k: chờ bảng đơn model đủ 84 trace, đủ trace DT và số đếm V2X a4 cho mixed case1/3. Sau đó mới chuyển các bảng trong `reports/`.
+- Eval 5k: chờ receipt v3 terminal, chạy lượt ghép cuối và xác minh coverage trước khi chuyển `eval_client_view/` và generator.
+- Hồ sơ run và Release cuối theo mục 5–6.
+
 ## 1. Khung thư mục đích (giống nhau ở 5k và 10k)
 
 ```

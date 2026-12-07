@@ -1,0 +1,43 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case3",
+  "method": "mobihet_nc",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case3",
+    "method": "nc",
+    "seed": "42",
+    "round": "50",
+    "ref": "catbaochau/wagtail-dovecote/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "3157815146",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "catbaochau--wagtail-dovecote--v1.json",
+      "size": 20830,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "catbaochau--wagtail-dovecote--v1.part000.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "catbaochau--wagtail-dovecote--v1.part001.tar.zst",
+      "size": 1339598120,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "mobihet",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "DT",
+    "seed": "41",
+    "round": "50",
+    "ref": "heykewtiie/gossamer-ford/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "530729210",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "heykewtiie--gossamer-ford--v1.json",
+      "size": 20628,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "heykewtiie--gossamer-ford--v1.part000.tar.zst",
+      "size": 494186355,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

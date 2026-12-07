@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "canperfl",
+  "seed": 41,
+  "round": 10,
+  "views": {
+    "client": {
+      "accuracy": 0.924775,
+      "precision_macro": 0.927162,
+      "precision_micro": 0.924775,
+      "precision_weighted": 0.918637,
+      "recall_macro": 0.906822,
+      "recall_micro": 0.924775,
+      "recall_weighted": 0.924775,
+      "f1_macro": 0.912129,
+      "f1_micro": 0.924775,
+      "f1_weighted": 0.917064
+    }
+  }
+}

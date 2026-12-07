@@ -1,6 +1,6 @@
 method,status,bootstrap_tops,train_tops_per_round,other_tops_per_round,eval_tops_per_round,rounds,total_tops,x_fedavg,real_rows,executed_rows_r2,useful_rows_r2,source
-v2x_htfl,done,3.26346e-05,19.0417,6.86997,2.68596,50,1295.58,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-v2x_htfl-g1.count.json
-tinyproto,done,2.837e-05,18.9044,6.78724,2.65982,50,1284.58,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-tinyproto-g1.count.json
-pfedes,done,2.45069e-05,50.6277,0.000155177,1.31588,50,2531.39,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-pfedes-g1.count.json
-fedtgp,done,2.84369e-05,18.9044,6.796,2.65982,50,1285.02,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-fedtgp-g1.count.json
-fedproto,done,2.83667e-05,18.9046,0.000180976,2.65982,50,945.24,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-fedproto-g1.count.json
+v2x_htfl,done,2.35416e-07,18.6482,6.77462,2.65244,50,1271.14,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-v2x_htfl-g1.count.json
+tinyproto,done,1.64e-09,18.475,6.69224,2.62631,50,1258.36,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-tinyproto-g1.count.json
+pfedes,done,1.432e-09,49.4847,4.43299e-05,1.29936,50,2474.24,,1476064,2966400,2952128,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-pfedes-g1.count.json
+fedtgp,done,1.432e-09,18.475,6.70095,2.62631,50,1258.79,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-fedtgp-g1.count.json
+fedproto,done,1.432e-09,18.475,5.15322e-05,2.62631,50,923.75,,1476064,1483200,1476064,runs/compute-mixed-g1-dec04/pulls/marram-count-c3/compute/mixed-case3-fedproto-g1.count.json

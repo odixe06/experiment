@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case3",
+  "method": "tinyproto",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case3",
+    "method": "tinyproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "nghuay/mix128-case3-tinyproto-s41-a1-r12-r39-r40-r42/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

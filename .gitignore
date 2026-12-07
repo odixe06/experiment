@@ -34,3 +34,7 @@ papers/*.pdf
 
 # Generated Kaggle notebooks (may embed a credential)
 /notebooks/
+
+# Large per-run history and logs (packed to Release)
+results/*/runs/*/rounds.jsonl
+results/*/runs/*/log/

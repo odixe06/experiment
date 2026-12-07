@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet",
+  "seed": 42,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::bert-mobihet-s42/thuyanh316--dorado-thicket--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

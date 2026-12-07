@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "tabm",
+    "method": "g0",
+    "seed": "41",
+    "round": "50",
+    "ref": "ohkazu/vivid-machair/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "140123656",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "ohkazu--vivid-machair--v1.json",
+      "size": 19444,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "ohkazu--vivid-machair--v1.part000.tar.zst",
+      "size": 149324779,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

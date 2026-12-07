@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "pfedes",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.887194,
+      "precision_macro": 0.869536,
+      "precision_micro": 0.887194,
+      "precision_weighted": 0.880781,
+      "recall_macro": 0.842452,
+      "recall_micro": 0.887194,
+      "recall_weighted": 0.887194,
+      "f1_macro": 0.852407,
+      "f1_micro": 0.887194,
+      "f1_weighted": 0.881066
+    }
+  }
+}

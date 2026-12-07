@@ -153,6 +153,7 @@ def gather_central(dirs):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--activity-out", type=Path, default=ROOT / "runs/compute-detailed-v3/activity.csv")
+    parser.add_argument("--scenario", action="append", choices=SPEC["scenarios"], help="Write only the selected scenarios")
     parser.add_argument("dirs", type=Path, nargs="*", default=[ROOT / "runs/compute-detailed-v3"])
     args = parser.parse_args()
     found = gather(args.dirs)
@@ -171,7 +172,7 @@ def main():
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(("scenario", "method", "sample_phase", "scope", "convention", "sample_operations"))
         writer.writerows((*key, n) for key, n in sorted(activity.items()))
-    for scenario in SPEC["scenarios"]:
+    for scenario in args.scenario or SPEC["scenarios"]:
         mixed = scenario.startswith("mixed-")
         baseline = "fedproto" if mixed else "fedavg"
         methods = SPEC["hetero"] if mixed else SPEC["methods"]
@@ -195,7 +196,8 @@ def main():
             candidates["centralized"] = path, {"rows": {"panel_ids_sha256": raw["panel_ids_sha256"]}}, None
             projected["centralized"] = estimate
         for m, estimate in projected.items():
-            totals[m] = sum(estimate[key, conv] for key in SIDES if key != "evaluation" for conv in CONVENTIONS[:2])
+            excluded = {"evaluation", "preprocessing"} if candidates[m][0].name.endswith("-g1.count.json") else {"evaluation"}
+            totals[m] = sum(estimate[key, conv] for key in SIDES if key not in excluded for conv in CONVENTIONS[:2])
         if len({raw["rows"]["panel_ids_sha256"] for _, raw, _ in candidates.values()}) > 1:
             raise ValueError(f"{scenario}: input panels differ")
         rank = {m: i for i, m in enumerate(sorted(totals, key=totals.get), 1)}
@@ -221,8 +223,9 @@ def main():
                 if m in projected:
                     path, raw, _ = candidates[m]
                     counts = projected[m]
+                    excluded = {"evaluation", "preprocessing"} if path.name.endswith("-g1.count.json") else {"evaluation"}
                     formula, arithmetic, element_work = (
-                        sum(counts[k, conv] for k in SIDES if k != "evaluation") for conv in CONVENTIONS)
+                        sum(counts[k, conv] for k in SIDES if k not in excluded) for conv in CONVENTIONS)
                     status = "centralized-probe-projected" if m == "centralized" else "eager-trace-projected"
                     row.update(status=status, rank=rank[m],
                                ratio=f"{float(totals[m]/totals[baseline]):.6g}" if baseline in totals else "",

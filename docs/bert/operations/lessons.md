@@ -2,7 +2,7 @@
 
 Đọc sau [CONTEXT](../context.md). Job sống: [continue](continue.md); quy trình: [Kaggle](kaggle.md),
 [backup](backup.md); triệu chứng runtime: [sổ lỗi](notebook-errors.md).
-Lịch sử nguyên bản trước rút gọn: [snapshot](../../archive/bert/operations-20261116/before/docs/operations/lessons.md).
+Lịch sử nguyên bản trước rút gọn: [snapshot](../../../archive/docs/bert/operations-20261116/before/docs/operations/lessons.md).
 
 ## Source, dữ liệu và notebook
 

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "tinyproto",
+  "seed": 41,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.855589,
+      "precision_macro": 0.803873,
+      "precision_micro": 0.855589,
+      "precision_weighted": 0.854377,
+      "recall_macro": 0.795468,
+      "recall_micro": 0.855589,
+      "recall_weighted": 0.855589,
+      "f1_macro": 0.7990643758,
+      "f1_micro": 0.855589,
+      "f1_weighted": 0.854485
+    }
+  }
+}

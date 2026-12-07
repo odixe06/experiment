@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "nilm",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.890799,
+      "precision_macro": 0.911649,
+      "precision_micro": 0.890799,
+      "precision_weighted": 0.891953,
+      "recall_macro": 0.806354,
+      "recall_micro": 0.890799,
+      "recall_weighted": 0.890799,
+      "f1_macro": 0.8231815814,
+      "f1_micro": 0.890799,
+      "f1_weighted": 0.868751
+    }
+  }
+}

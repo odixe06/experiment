@@ -1,0 +1,36 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "mobihet_nc",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "tabm",
+    "method": "nc",
+    "seed": "43",
+    "round": "50",
+    "ref": "telannass/crimson-tor/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "289569804",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "telannass--crimson-tor--v1.json",
+      "size": 19446,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "telannass--crimson-tor--v1.part000.tar.zst",
+      "size": 287553301,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

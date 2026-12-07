@@ -1,0 +1,13 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "mobihet_g0",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "MISSING",
+  "rounds_history_source": "MISSING",
+  "metrics_match_table": true,
+  "missing_fields": [
+    "rounds.jsonl"
+  ]
+}

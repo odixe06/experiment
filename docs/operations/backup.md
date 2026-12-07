@@ -245,7 +245,7 @@ Mỗi shard có đường dẫn bên trong bundle, kích thước và MD5. [Ph�
 
 - Khi chốt MobiHet L4 bỏ LA ngày 24/11, A3 trở thành đối chứng của đợt ablation. Đã đổi tên 14 thư mục pointer dưới `artifacts/mobihet-checkpoints-2026-11-25/<owner>/`:
   `<model>-abl-a3-<seed>` → `<model>-mh-<seed>` và `mixl4-abl-a3-<case>-<seed>` → `mixmh-<case>-<seed>`. Hash và object không đổi.
-- Trong `checkpoint-runs.csv` và `checkpoint-files.csv` chỉ sửa cột `dvc_pointer` (14 run, 428 file). Cột `run` vẫn giữ ref Kaggle gốc (ví dụ `retired-account-redacted/cnnbigru-abl-a3-s41/1`), vì slug Kaggle không đổi tên được. Các hàng `method=mobihet` hiện nằm ở [archive](../../experiments/archive/mobihet/README.md).
+- Trong `checkpoint-runs.csv` và `checkpoint-files.csv` chỉ sửa cột `dvc_pointer` (14 run, 428 file). Cột `run` vẫn giữ ref Kaggle gốc (ví dụ `retired-account-redacted/cnnbigru-abl-a3-s41/1`), vì slug Kaggle không đổi tên được. Các hàng `method=mobihet` hiện nằm ở [archive](../../archive/results/mobihet/README.md).
 - Biên nhận cũ dưới `runs/` vẫn dùng tên cũ.
 
 ### Dọn và cấu trúc lại ORICO — 27/11/2026

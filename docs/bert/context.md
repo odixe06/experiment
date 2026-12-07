@@ -1,6 +1,6 @@
 # FeatureBERT FL — điểm vào dự án
 
-Bối cảnh FeatureBERT trước khi gộp repo. Phương pháp hiện hành xem [MobiHet DT](../research/mobihet-dt.md).
+Bối cảnh FeatureBERT trước khi gộp repo. Phương pháp hiện hành xem [MobiHet DT](../research/mobihet.md).
 
 Đọc CONTEXT → [LESSONS](LESSONS.md) → [bài học vận hành](operations/lessons.md) → [bàn giao sống](operations/continue.md).
 Không đọc `archive/` mặc định.

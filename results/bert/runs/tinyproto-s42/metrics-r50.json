@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "tinyproto",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.8931656724626509,
+      "precision_macro": 0.8831817315160935,
+      "precision_micro": 0.8931656724626509,
+      "precision_weighted": 0.8980048429362241,
+      "recall_macro": 0.8848804761366514,
+      "recall_micro": 0.8931656724626509,
+      "recall_weighted": 0.8931656724626509,
+      "f1_macro": 0.8836704652727099,
+      "f1_micro": 0.8931656724626509,
+      "f1_weighted": 0.8952249119767582
+    }
+  }
+}

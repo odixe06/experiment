@@ -1,14 +1,43 @@
-# Bàn giao 5k + 10k — 06/12/2026 18:55 (+07), owner dừng phiên
+# Bàn giao 5k + 10k — 07/12/2026 13:19 (+07), collector + push wave CPU đang chạy nền
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md),
-[kế hoạch tổ chức lại](reorg-plan.md). Lịch sử: [bàn giao 18:50 đầy đủ](../archive/continue-20261206-1850-before-stop.md) ·
-[trước khi tắt máy 14:00](../archive/continue-20261206-before-shutdown.md).
+[kế hoạch tổ chức lại](reorg-plan.md). Lịch sử: [bàn giao 18:50 đầy đủ](../../archive/docs/continue-20261206-1850-before-stop.md) ·
+[trước khi tắt máy 14:00](../../archive/docs/continue-20261206-before-shutdown.md).
 
-**18:55: đã dừng mọi job nền local** (collector compute 5k/10k, eval CPU, collector rerun). Kernel Kaggle vẫn chạy. Danh sách kernel
-và lệnh bật lại ở mục *Bật lại*. Mọi collector đọc state từ ledger/file nên chạy lại là nối tiếp được.
+**13:11–13:19: đã khôi phục 4 collector nền + 1 job refresh-and-push CPU (`setsid nohup`), ORICO đã mount tại `/run/media/odixe/ORICO`.**
+Hoàn tất trong phiên:
+- **Payload baseline 10k (đủ 270/270 lượt / 90/90 dòng):** cập nhật `../experiment_10k_clients/reports/10k-single-model-communication{,-per-run}.csv` (bù `dagsnet-apfed` s41–43 + `dagsnet-nilm` s42 + `bert-perfedskd` s41 + `cnn-bigru-attention-nilm` s42 + `cnn-bigru-attention-pfedes` s43).
+- **Lịch sử 50 round 10k (đủ 9 kịch bản):** gom & xác minh trong `../experiment_10k_clients/runs/teammate-rounds-10k-dec07/10k-*-rounds.zip` (8 ZIP = 12,6 MB): **321/324 khớp chính xác R50** + 3 lượt BERT (`pfedes` s42/43, `v2x_htfl` s42) ghi nhãn `PROXY_SAME_SEED_HISTORY` trong `MANIFEST.json` (chờ owner duyệt upload lên Release `results-10k-final`).
 
-## Trạng thái (06/12 18:50)
+| Job (PID) | Thư mục log | Trạng thái lúc 07/12 13:19 |
+|---|---|---|
+| `dec07-1311-5k-single` (6158) | 5k `runs/compute-single-g1-dec06/dec07-1311-5k-single.log` | RUNNING; 4 kernel RUNNING (`dagsnet-a`, `bigru-a/b/c`); đã ghi g1 **7/9** kịch bản 5k (`bert`, `tabm`, `sae`, `mlp`, `mixed-case1..3`) |
+| `dec07-1311-5k-eval-v3` (6159) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-v3.log` | RUNNING; `anduyvo06/acorn-arch/1` vừa PASS 1/1; đang collect các shard wave 07/12 |
+| `dec07-1311-5k-eval-join` (6160) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-join.log` | RUNNING; **129/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 24/27) |
+| `dec07-1319-refresh-push` (8447) | 5k `runs/client-full-eval-dec05-cpu/dec07-1319-refresh-push.log` | RUNNING; refresh từng acc (33 acc) rồi chạy `push-dec07-all-slots.py` lấp slot CPU trống |
+| `dec07-1311-10k-single` (6161) | 10k `runs/single-10k-cost-g1/dec07-1311-10k-single.log` | RUNNING; còn 1 kernel (`tamnp2807/single10k-count-cnn-bigru-attention-g1a/1`); bảng tạm **76/84** dòng |
+| `exp-dec06-reboot-5k-mixed` | 5k `runs/compute-mixed-g1-dec04/` | **XONG**, đã ghi bảng |
+| `exp-dec06-reboot-10k-dt` | 10k `runs/mobihet-dt-single-10k-20261202/` | **XONG (`DT10K_G1_COLLECTED 9`)**; **9/9** vào `reports/10k-mobihet-dt-compute.csv` (8/9 tỷ số, chờ CNN-BiGRU FedAvg) |
+| `exp-dec06-reboot-10k-mixed` | 10k `runs/mixed-10k-compute-g1-dec05/` | **XONG (`MIXED10K_G1_COLLECTED`)**; **15/15** baseline mixed g1 (đủ V2X case 1 & case 3 a4) |
+
+Receipt CPU của ba collector cũ đã terminal, lần lượt 25, 1 và 1 exact ref. V3 `CLIENT_CPU_V3_DONE 46 46` là mốc dispatch.
+Đã chuẩn hóa tên hiển thị **MobiHet (phiên bản DT)** và tạo `INDEX.md` cho cả hai repo. [Chỉ mục 5k](../../INDEX.md).
+19:03 đã chuyển archive ở cả hai repo, tài liệu MobiHet và ablation 5k. Các đường dẫn archive cũ là symlink cho script cũ và publisher. [Các mục đã chuyển](reorg-plan.md#đợt-chuyển-đầu-tiên--0612-1903-07).
+
+**22:55 đã ghi FLOP g1 vào bảng local.** 5k có 43 baseline và 20 ô MobiHet/ablation trong FeatureBERT, TabM và ba mixed case. 10k mixed đã có 14/15 hàng g1, gồm V2X-HtFL case1 a4. [Compute 5k](../research/compute.md) · [Ablation](../../ablation/README.md) · [FLOP mixed 10k](../../../experiment_10k_clients/reports/10k-mixed-10k-compute.csv).
+
+**23:44 wave `exp-dec06-cpu-night-push` kết thúc, 37/37 Kaggle đã nhận.** Ưu tiên mixed-case2 và TabM. Push 6 mixed-case2 (1.024 model) trước 31 DAGSNet (992 model). TabM lúc lập kế hoạch đã ghép 31/33 ô, ba kernel cũ giữ chỗ toàn bộ 6.144 model còn thiếu của TinyProto s43 và FedProto s43. Đã đối chiếu exact ref, SHA notebook và registry của cả wave. Kế hoạch và log ở `runs/client-full-eval-dec05-cpu/{dec06-night-selected.json,dec06-night-push.log}`. Collector v3 đọc receipt và pull `-j 64`. Coverage ghép gần nhất **116/297 ô**.
+
+**23:47 sau wave:** 4/31 DAGSNet ERROR, chưa xuất shard. `datninhz/opal-steppe/1` và `trietbackup/aspens-wharf/1` dùng `dinhan25/fl2-v2x-htfl-r2/1`; `hango2011/copper-spur/1` và `fuocs2k6/ivory-cairn/1` dùng `takids1909/fl2-pfedes-r2/1`. URL asset của receipt cũ trả 404 từ Kaggle và từ máy local. Release hiện có 189 asset, thiếu các part mang tên trong receipt. Hai kernel huấn luyện gốc còn liệt kê đủ `state.pt`, `state_rank1.pt`, `config.json`.
+
+**23:56 khôi phục bank xong.** Job `exp-dec06-cpu-night-bank-recovery` đã pull 3/3 file mỗi ref về `/run/media/odixe/ORICO/experiment-data/experiment/cpu-eval-bank-recovery-dec06/`. Đã kiểm lại size và SHA-256 của cả bốn file state theo receipt cũ, tổng 18.461.854.126 byte. Receipt `checkpoint-verified.json` nằm cạnh từng bản kéo. Cả hai nguồn Kaggle gốc là private, account khác thử đọc đều trả 403.
+
+**23:58 khôi phục eval pFedES:** Kaggle đã nhận `takids1909/saffron-estuary/1` trên owner của notebook gốc, dùng `kernel_sources` và kiểm SHA bank trước khi cache/chấm. Gói đầu gồm 32 model của `copper-spur`. Chờ log kernel `MOUNT_BANK_VERIFIED` rồi mới dùng cách này cho 32 model còn lại của `ivory-cairn`. Hai shard V2X-HtFL (64 model) chờ nguồn checkpoint private mà account được phép push có quyền đọc. `dinhan25` đang có quyết định tạm dừng push trong bàn giao.
+
+**07/12 01:55 đợt 2 tổ chức lại hoàn tất** (không đụng đường dẫn collector đang ghi): 5k tách `results/mobihet/{results,communication}.csv` (`arm` `DT`→`MobiHet`) + `ablation/{results,communication}.csv` (`G0/NB/NC`) và dời 6 script one-off sang `archive/scripts/`; 10k dời `results/mobihet/{results,communication}.csv` (giữ symlink ở `reports/`) + 34 script one-off sang `archive/scripts/`. Đợt 3 (dời `experiments/`, `scripts/compute/`, `eval_client_view/`) chạy sau khi collector xong. [Chi tiết](reorg-plan.md#đợt-chuyển-thứ-hai--0712-0155-07).
+
+## Mốc trước reboot (06/12 18:50)
 
 - **Kết quả huấn luyện xong cả hai quy mô.**
   - 5k: checkpoint **423/423 VERIFIED**, hết rerun; BERT pFedES s42 `buidinh0303/quillwort-sluice/1` đã thay số.
@@ -43,42 +72,36 @@ và lệnh bật lại ở mục *Bật lại*. Mọi collector đọc state t�
 
 ## Việc tiếp theo — theo thứ tự
 
-1. **Bật lại collector** (mục dưới), chờ kernel compute xong.
-2. **Publish compute g1** khi đủ trace:
-   - 5k đơn model: `python scripts/compute/report.py <pull dirs>` + `report_detail.py` → `experiments/<kịch bản>/compute*.csv` +
-     bảng `docs/research/compute.md`. Arm DT đơn model → `experiments/mobihet-dt-compute-5k.csv` + mục compute `mobihet-ablation.md`.
-   - 5k mixed DT arm (heron + kestrel) → `experiments/mobihet-dt-compute-5k.csv`.
-   - 10k V2X: `python runs/mixed-10k-compute-g1-dec05/publish.py && python scripts/experiments_status.py` (cwd 10k; case1 đã có
-     trace, case3 chờ).
-   - 10k đơn model: `reports/10k-single-model-compute-g1.csv` (collector tự viết khi đủ 84) → thay `reports/10k-single-model-compute.csv`,
+1. Theo dõi ledger collector ở bảng trên, chờ kernel compute xong.
+2. **Xuất phần compute g1 còn lại** khi đủ trace:
+   - 5k DAGSNet, CNN-BiGRU, SAE, MLP: lưu bảng g4096 vào `archive/compute-g4096/<kịch bản>/`. Chạy `report_detail.py --scenario <kịch bản>` với thư mục `runs/compute-single-g1-dec06/pulls`, rồi `report.py <pull dirs */compute>`. Kiểm tổng chi tiết khớp bảng tóm tắt và chạy `runs/compute-single-g1-dec06/publish-arms.py` để ghi đủ 4 arm mỗi backbone. Cập nhật [compute](../research/compute.md) và [ablation](../../ablation/README.md).
+   - 10k đơn model: `reports/10k-single-model-compute-g1.csv` (hiện 34/84, chờ 50 dòng) → thay `reports/10k-single-model-compute.csv` khi đủ 84,
      bản cũ vào `reports/archive/`.
-   - 10k DT: `count-dt-g1-r50.csv` → `reports/10k-mobihet-dt-compute.csv`, so với baseline g1, sửa `docs/research/single-10k-cost.md`
-     (bảng FLOP đang là bản cũ, đã ghi chú).
+   - 10k DT: đã audit và xuất đủ 9/9 dòng. Khi có đủ baseline đơn model, kiểm SHA panel và điền tỷ lệ so FedAvg của CNN-BiGRU, MLP, SAE và TabM trong `reports/10k-mobihet-dt-compute.csv` và `docs/research/single-10k-cost.md`.
 3. **Tổ chức lại repo theo [reorg-plan.md](reorg-plan.md)** (owner 06/12), làm sau bước 2:
    - Khung thư mục theo loại nội dung. Tên phương pháp chính thức **MobiHet** (DT = phiên bản); bản cũ vào `archive/`.
    - **Hồ sơ mỗi run cùng một mẫu** (mục 5 của kế hoạch): ref từng phiên, source/config, `rounds.jsonl`, metric R50, audit,
      checkpoint R50 + checkpoint giữa phiên. Thiếu thì báo MISSING; checkpoint giữa phiên còn thiếu thì upload.
    - Release `results-5k-final` / `results-10k-final`.
    - README ngắn + `INDEX.md`.
-4. Eval CPU 5k: mở thêm kịch bản = owner quyết; BERT cần probe giá CPU trước.
+4. Eval CPU 5k: ghép lượt cuối và cập nhật coverage sau khi collector v3 hết ref mở. Mở thêm kịch bản = owner quyết; BERT cần probe giá CPU trước.
 
-## Bật lại (Python `/home/odixe/Tools/miniconda3/envs/nckh/bin/python`, mỗi lệnh `nohup … >> <log> 2>&1 &`)
+## Khôi phục collector sau khi máy dừng
 
-Trước tiên: mount ORICO (/run/media/odixe/ORICO); `python .agents/skills/kaggle-push/scripts/kernel_registry.py active` (cache;
-`--refresh` có thể chết vì timeout một account). Không quét status hàng loạt.
+Kiểm ORICO (`/run/media/odixe/ORICO`), tiến trình local và `kernel_registry.py active` (cache). Dùng env `nckh` và đưa `bin` của env vào `PATH` khi đọc status để CLI Kaggle được tìm thấy.
+Dùng Python `/home/odixe/Tools/miniconda3/envs/nckh/bin/python`. Chạy lệnh dưới đây qua `codex-long-jobs` hoặc `setsid nohup` với log riêng.
 
 cwd `~/project/experiment`:
 - `python runs/compute-single-g1-dec06/drive.py collect` → log `runs/compute-single-g1-dec06/collect.log` (11 kernel đơn model 5k).
-- `bash runs/compute-mixed-g1-dec04/collect-only.sh` → `collect-only.log` (kestrel; heron đã kéo).
-- Eval CPU (chỉ để kéo kernel đã push; vòng v3 đã xong): `python runs/client-full-eval-dec05-cpu/client-production.py --collect`,
-  `client-production-supplement.py --collect`, `tabm-production.py --collect`, `client-production-v3.py --collect`,
-  `bash runs/client-full-eval-dec05-cpu/join-loop.sh`. Sau đó `python scripts/build_eval_client_view.py` rồi commit `eval_client_view/`.
+- Mixed 5k đã xong và đã audit, không cần bật lại.
+- Eval CPU: `python runs/client-full-eval-dec05-cpu/client-production-v3.py --collect` và
+  `bash runs/client-full-eval-dec05-cpu/join-loop.sh`. Kiểm receipt terminal trước khi bật lại v3.
 - Không cần bật lại `runs/rerun-dec05/collect.py` (hết rerun 5k).
 
 cwd `~/project/experiment_10k_clients`:
 - `python scripts/compute/collect_single_10k_count.py --loop 1200 --run runs/single-10k-cost-g1 --report-args "--group-rows 64 --expect 84 --out reports/10k-single-model-compute-g1.csv"` → `runs/single-10k-cost-g1/collect.log`.
-- `python runs/mobihet-dt-single-10k-20261202/collect-count-dt-g1.py` → `collect-count-dt-g1.log`.
-- `python runs/mixed-10k-compute-g1-dec05/build_push_collect.py` → `run.log` (chỉ còn collect V2X case3; không push mới vì job đã có ref).
+- MobiHet g1 10k đã xong và audit đủ 9/9 kịch bản.
+- Mixed 10k đã xong và audit đủ 15/15 baseline g1.
 - Driver DT `remaining-dec05.py` đã xong (`DT10K_REMAINING_AUDITED`), không bật lại.
 
 Sau mỗi thay đổi: `python runs/rerun-dec05/github-checkpoint-inventory-now.py && python scripts/checkpoint_inventory.py`;

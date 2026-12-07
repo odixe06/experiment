@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "nilm",
+  "seed": 41,
+  "table_status": "audited",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-dagsnet-baseline-rounds.zip::dagsnet-nilm-s41/odixe0502--fl2-nilm-s41-p2--2/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

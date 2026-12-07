@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case3",
+  "method": "fedtgp",
+  "seed": 43,
+  "official_ref": "nguynkhacao/mix128-case3-fedtgp-s43-a1-r12-r35-r38-r39/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

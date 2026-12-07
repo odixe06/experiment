@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "mobihet",
+  "seed": 43,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::tabm-mobihet-s43/tamnp2807--pebble-strand--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

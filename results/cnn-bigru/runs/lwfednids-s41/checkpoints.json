@@ -1,0 +1,204 @@
+{
+  "scale": "5k",
+  "scenario": "cnn-bigru",
+  "method": "lwfednids",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "cnn-bigru",
+    "method": "lwfednids",
+    "seed": "41",
+    "round": "50",
+    "ref": "anduyvo06/cnn-bigru-attention-fl-lwfednids-s41-a2/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-04e675dacd37-r008.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-04e675dacd37.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-08f52056ad33-r009.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-3d5e6ec44821-r004.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-3d5e6ec44821.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-65837132bb2d-r006.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-65837132bb2d.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-8e6b808b8c15-r002.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-8e6b808b8c15.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-92f4110734d0-r007.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-92f4110734d0.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-193cb97d-config.json",
+      "size": 551,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-288cb725-cms_r050.npz",
+      "size": 441378,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-3c63baa6-source_manifest.json",
+      "size": 5483,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-57a94b28-cms_r002.npz",
+      "size": 3968,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-71d7b3bc-config.json",
+      "size": 553,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-72d57eaf-experiment_manifest.json",
+      "size": 484,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-78ed2793-RUN_STATUS.json",
+      "size": 1516,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-d15abbc7-rounds.jsonl",
+      "size": 58708,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-d6253858-rounds.jsonl",
+      "size": 2097,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa-r001.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-99e7735815fa.json",
+      "size": 4614,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-d28eec3cfaac-r003.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-d28eec3cfaac.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-e75c0708d9d3-r005.pt",
+      "size": 50381,
+      "category": "COPY",
+      "round": 50
+    },
+    {
+      "tag": "kaggle-5k-recovery-20261203-001",
+      "asset": "anduyvo06--cnn-bigru-attention-fl-lwfednids-s41-a2--1-e75c0708d9d3.json",
+      "size": 699,
+      "category": "COPY",
+      "round": 50
+    }
+  ]
+}

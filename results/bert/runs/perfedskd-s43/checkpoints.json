@@ -1,0 +1,105 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "perfedskd",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "perfedskd",
+    "seed": "43",
+    "round": "50",
+    "ref": "datle211206/sorrel-tidemill/1",
+    "release": "checkpoints-5k-rerun-20261204",
+    "files": "4",
+    "bytes": "1665674747",
+    "backup": "VERIFIED",
+    "evidence": "runs/rerun-dec04/receipts/5k-bert-perfedskd-s43-r050.json"
+  },
+  "intermediate": [
+    {
+      "project": "5k",
+      "name": "5k-bert-perfedskd-s43-r039",
+      "ref": "datle211206/tidal-orchid/1",
+      "round": "39",
+      "kind": "session end",
+      "release": "checkpoints-5k-rerun-20261204",
+      "files": "4",
+      "bytes": "1665661704",
+      "backup": "VERIFIED",
+      "evidence": "runs/rerun-dec04/receipts/5k-bert-perfedskd-s43-r039.json"
+    }
+  ],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r039-config.json",
+      "size": 546,
+      "category": "INTERMEDIATE",
+      "round": 39
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r039-models.tar",
+      "size": 12687360,
+      "category": "INTERMEDIATE",
+      "round": 39
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r039-rounds.jsonl",
+      "size": 46242,
+      "category": "INTERMEDIATE",
+      "round": 39
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r039-state.pt",
+      "size": 832963678,
+      "category": "INTERMEDIATE",
+      "round": 39
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r039-state_rank1.pt",
+      "size": 832651238,
+      "category": "INTERMEDIATE",
+      "round": 39
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r050-config.json",
+      "size": 546,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r050-models.tar",
+      "size": 16261120,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r050-rounds.jsonl",
+      "size": 59285,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r050-state.pt",
+      "size": 832963678,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-rerun-20261204",
+      "asset": "5k-bert-perfedskd-s43-r050-state_rank1.pt",
+      "size": 832651238,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "fedproto",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.761075,
+      "precision_macro": 0.753255,
+      "precision_micro": 0.761075,
+      "precision_weighted": 0.83497,
+      "recall_macro": 0.774458,
+      "recall_micro": 0.761075,
+      "recall_weighted": 0.761075,
+      "f1_macro": 0.7480398455,
+      "f1_micro": 0.761075,
+      "f1_weighted": 0.777296
+    }
+  }
+}

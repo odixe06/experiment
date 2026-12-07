@@ -1,0 +1,78 @@
+{
+  "scale": "5k",
+  "scenario": "dagsnet",
+  "method": "fedproto",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "dagsnet",
+    "method": "fedproto",
+    "seed": "41",
+    "round": "50",
+    "ref": "chuchimnon/fl2-fedproto-s41/1",
+    "release": "checkpoints-5k-official-client-banks-20261203",
+    "files": "2",
+    "bytes": "8520456708",
+    "backup": "VERIFIED",
+    "evidence": "runs/client-full-eval-dec03/receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state.json",
+      "size": 1053,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state.pt.part03",
+      "size": 661026145,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state_rank1.json",
+      "size": 1083,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state_rank1.pt.part01",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state_rank1.pt.part02",
+      "size": 1800000000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "checkpoints-5k-official-client-banks-20261203",
+      "asset": "5k-dagsnet-fedproto-s41-r050-state_rank1.pt.part03",
+      "size": 659430563,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

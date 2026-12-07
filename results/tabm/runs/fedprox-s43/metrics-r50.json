@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "fedprox",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "global": {
+      "accuracy": 0.895211,
+      "precision_macro": 0.875862,
+      "precision_micro": 0.895211,
+      "precision_weighted": 0.862021,
+      "recall_macro": 0.815569,
+      "recall_micro": 0.895211,
+      "recall_weighted": 0.895211,
+      "f1_macro": 0.8259014447,
+      "f1_micro": 0.895211,
+      "f1_weighted": 0.87261
+    }
+  }
+}

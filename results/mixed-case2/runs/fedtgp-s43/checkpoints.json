@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mixed-case2",
+  "method": "fedtgp",
+  "seed": 43,
+  "final": {
+    "project": "5k",
+    "scenario": "mixed-case2",
+    "method": "fedtgp",
+    "seed": "43",
+    "round": "50",
+    "ref": "huynhkyy/mix128-case2-fedtgp-s43-a1/1",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

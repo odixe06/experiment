@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "mlp",
+  "method": "fedtgp",
+  "seed": 43,
+  "round": 50,
+  "views": {
+    "client_proto": {
+      "accuracy": 0.875273,
+      "precision_macro": 0.815324,
+      "precision_micro": 0.875273,
+      "precision_weighted": 0.85295,
+      "recall_macro": 0.81848,
+      "recall_micro": 0.875273,
+      "recall_weighted": 0.875273,
+      "f1_macro": 0.8070440182,
+      "f1_micro": 0.875273,
+      "f1_weighted": 0.858812
+    }
+  }
+}

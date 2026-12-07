@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "mobihet_nc",
+  "seed": 41,
+  "table_status": "PASS",
+  "rounds_history_status": "EXACT",
+  "rounds_history_source": "5k-single-mobihet-nb-nc-rounds.zip::sae-nc-s41/sunny0703--rust-combe--1/rounds.jsonl",
+  "metrics_match_table": true,
+  "missing_fields": []
+}

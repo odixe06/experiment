@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "tabm",
+  "method": "fd_ids",
+  "seed": 41,
+  "final": {
+    "project": "5k",
+    "scenario": "tabm",
+    "method": "fd_ids",
+    "seed": "41",
+    "round": "50",
+    "ref": "minhiw/tabm-fl-fd-ids-s41/2",
+    "release": "dvc-backup-20261129",
+    "files": "",
+    "bytes": "",
+    "backup": "VERIFIED",
+    "evidence": "dvc-backup-20261129"
+  },
+  "intermediate": [],
+  "release_assets": []
+}

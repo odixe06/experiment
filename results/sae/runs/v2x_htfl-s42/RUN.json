@@ -1,0 +1,11 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "v2x_htfl",
+  "seed": 42,
+  "official_ref": "dangthiet/sae-fl-v2x-htfl-s42-a2/1",
+  "round_start": 1,
+  "round_end": 50,
+  "dataset": "odixe0502/veremi-nextgen-v4-scaled-per-vehicle (5,343 vehicles)",
+  "status": "audited"
+}

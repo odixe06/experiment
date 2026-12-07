@@ -1,0 +1,43 @@
+{
+  "scale": "5k",
+  "scenario": "bert",
+  "method": "mobihet",
+  "seed": 42,
+  "final": {
+    "project": "5k",
+    "scenario": "bert",
+    "method": "DT",
+    "seed": "42",
+    "round": "50",
+    "ref": "thuyanh316/dorado-thicket/1",
+    "release": "mobihet-dt-5k-20261202",
+    "files": "2",
+    "bytes": "1816302988",
+    "backup": "VERIFIED",
+    "evidence": "mobihet/runs/gen-full/release-receipts"
+  },
+  "intermediate": [],
+  "release_assets": [
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "thuyanh316--dorado-thicket--v1.json",
+      "size": 19910,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "thuyanh316--dorado-thicket--v1.part000.tar.zst",
+      "size": 1572864000,
+      "category": "FINAL",
+      "round": 50
+    },
+    {
+      "tag": "mobihet-dt-5k-20261202",
+      "asset": "thuyanh316--dorado-thicket--v1.part001.tar.zst",
+      "size": 153268535,
+      "category": "FINAL",
+      "round": 50
+    }
+  ]
+}

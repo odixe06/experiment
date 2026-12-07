@@ -208,7 +208,7 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
 - 30/10: chạy source local chưa push Git bằng `gen_notebook.py --overlay methods/<file>.py`: clone base SHA bất biến, decode byte nhúng,
   kiểm SHA256, ghi `provenance/source_manifest.json` và source vào output. Audit phải kiểm **base + overlay**, không chỉ Git HEAD.
 - 30/10: Notion connector đã tạo page + upload PDF local được. `replace_content` cần `new_str`, không phải `content`;
-  giữ `<page url="...">` của mọi page con. Đọc lại kiểm bảng liên tục + 10 metric + PDF, xem [quy trình](../archive/cleanup-20261204/operations/notion-results.md).
+  giữ `<page url="...">` của mọi page con. Đọc lại kiểm bảng liên tục + 10 metric + PDF, xem [quy trình](../../archive/docs/cleanup-20261204/operations/notion-results.md).
 - 26/11: Kaggle CLI `kernels list --mine --csv` có thể exit 0 và in đúng `Not found` khi tài khoản chưa có kernel. Dispatcher chỉ coi đây là danh sách rỗng sau khi chạy dưới credential đã xác minh và ledger không có phiên đã nhận của owner. Lỗi API hoặc stdout rỗng vẫn là unknown.
 
 # 16/11/2026 — ledger/push aligned-v2
@@ -295,3 +295,10 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
   status done, panel 200, panel sha trùng mọi trace mixed-case1 g1, `group_rows 64`, đệm 0,24 %. ERROR của notebook đếm:
   đọc log tới cell lỗi trước khi coi là hỏng. Builder đã sửa (verify nhận cả hậu tố `-g1`); `kestrel-count-c1a/1` (build cũ) sẽ
   ERROR cùng cách — kiểm trace như trên rồi dùng.
+
+- **06/12 — Khôi phục collector eval CPU theo receipt.** `CLIENT_CPU_V3_DONE` xác nhận dispatch xong. Mỗi ref đã push còn cần
+  receipt `terminal` từ collector. Đếm exact ref thiếu `terminal` trước khi bật lại; vòng ghép kiểm đủ 5.343 client cho từng ô.
+
+- **06/12 — Reboot làm mất tiến trình local dù trạng thái job cũ còn `running`.** Đối chiếu thời điểm boot, PID và ledger. Khôi phục job thiếu receipt với tên và log mới, giữ lock cũ chống chạy trùng.
+- **06/12 — CANPerFL g1 10k phải chờ trace FedAvg cùng backbone.** Collector có thể nhận CANPerFL trước FedAvg. Bỏ hàng đó khỏi báo cáo tạm đến khi có cả hai và giữ cổng đủ 84 dòng.
+- **06/12 (cập nhật nguyên nhân gốc 07/12) — Receipt Release cũ giữ tên asset trước đợt rename 04/12.** Hai bank DAGSNet V2X-HtFL s42 và pFedES s42 **không thiếu part trên Release**: toàn bộ 188 asset (gồm 128 part của 30 ref) đã đổi tên sang dạng `5k-<kịch bản>-<method>-s<seed>-r050-state*.partNN` ở `runs/release-rename-dec04/checkpoints-5k-official-client-banks-20261203.csv` và đều `uploaded` đủ byte/SHA-256 trên `checkpoints-5k-official-client-banks-20261203`. Lỗi 404 xảy ra do 60 receipt local ở `runs/client-full-eval-dec03/receipts/` chưa cập nhật tên mới. Đã cập nhật đồng bộ cả 60 file (128 part, đối chiếu live + size + SHA-256). Sau mọi đợt rename asset Release, phải đồng bộ cả thư mục receipt local của các pipeline downstream.

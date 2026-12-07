@@ -1,0 +1,21 @@
+{
+  "scale": "5k",
+  "scenario": "sae",
+  "method": "apfed",
+  "seed": 42,
+  "round": 50,
+  "views": {
+    "client": {
+      "accuracy": 0.878844,
+      "precision_macro": 0.832455,
+      "precision_micro": 0.878844,
+      "precision_weighted": 0.843617,
+      "recall_macro": 0.781611,
+      "recall_micro": 0.878844,
+      "recall_weighted": 0.878844,
+      "f1_macro": 0.7920557891,
+      "f1_micro": 0.878844,
+      "f1_weighted": 0.856053
+    }
+  }
+}
