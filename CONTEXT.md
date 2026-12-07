@@ -26,17 +26,22 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 07/12/2026 13:19 (+07), các collector + push wave CPU đang chạy nền
+## Trạng thái — 07/12/2026 15:55 (+07), đã dừng sạch trước khi tắt máy
 
-- Kết quả huấn luyện xong: 5k baseline 315/315, checkpoint 423/423; 10k baseline 252/252 (+ mixed 297/297), MobiHet (DT) 27/27 R50,
-  checkpoint 333/333 VERIFIED ([danh sách](docs/operations/checkpoint-inventory.csv)).
-- **10k payload & lịch sử 50 round (mới xong 07/12 13:16):**
-  - Payload baseline 10k đủ **270/270 lượt / 90/90 dòng** (`reports/10k-single-model-communication*.csv`, đã bù `dagsnet-apfed` s41–43 + 4 lượt thiếu).
-  - Gói lịch sử 50 round 10k (`../experiment_10k_clients/runs/teammate-rounds-10k-dec07/10k-*-rounds.zip`, 8 ZIP = 12,6 MB): **321/324 khớp chính xác R50** + 3 lượt BERT (`pfedes` s42/43, `v2x_htfl` s42) ghi nhãn `PROXY_SAME_SEED_HISTORY` trong `MANIFEST.json` (0 thiếu).
+- **10.003 clients (10k) — HOÀN TẤT 100% (repo `experiment_10k_clients`, HEAD `dd8e8df`):**
+  - Điểm cuối: 297/297 baseline + 27/27 MobiHet (DT); checkpoint 333/333 VERIFIED.
+  - Payload: **270/270 lượt / 90/90 dòng** (`reports/10k-single-model-communication*.csv`) + 27/27 MobiHet DT.
+  - FLOPs g1 (`group_rows=64`): **84/84 đơn model**, **15/15 mixed baseline** (đủ V2X case 1 & 3 a4), **9/9 MobiHet DT** (đủ 9/9 tỷ số, `cnn-bigru-attention = 1.162034`) → đã đưa vào `compute/results/` (giữ symlink ở `reports/`).
+  - Lịch sử 50 round: 8 ZIP (12,6 MB, 321/324 exact R50 + 3 BERT `PROXY_SAME_SEED_HISTORY` trong `MANIFEST.json`) + 3 bảng FLOPs g1 + 2 bảng payload đã lên Release **`results-10k-final`** (13/13 asset verified).
+  - Hồ sơ run đồng nhất: **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`) + `ablation/README.md` (N/A).
+- **5.343 clients (5k) — gần xong toàn bộ (repo `experiment`):**
+  - Điểm cuối, biểu đồ 50 round, payload, NB/NC, checkpoint 423/423 VERIFIED: **XONG**.
+  - Hồ sơ run đồng nhất: **405/405** (`results/<kịch bản>/runs/<method>-s<seed>/`, `missing_ref=0`).
+  - **FLOPs g1:** đã chốt **8/9 kịch bản** (`dagsnet`, `bert`, `tabm`, `sae`, `mlp`, `mixed-case1..3`). Riêng `cnn-bigru` đã có **17/18 trace `done`** (đủ FedAvg + 4 arm DT/G0/NB/NC + 12/13 baseline); chỉ còn **đúng 1 trace cuối** `cnn-bigru-nilm-g1` đang chạy riêng trên **`anduyvo06/amber-creek/1`** (đẩy 15:52, quota `12.66h`).
+  - **Eval CPU 5k client:** **130/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 25/27). Hôm nay đẩy thêm **51 shard DAGSNet** (waves 1–3: 33 + 11 + 7, 0 failed). BERT chưa có đường eval CPU.
+- **GitHub Releases (36/36 đúng chuẩn tiêu đề + `prerelease`):** đã sửa 2 release `odixe06/mobihet` sang `[ARCHIVE] 5k — ...` (`prerelease=True`), sửa tiêu đề `checkpoints-10k-mobihet-dt-v1`, cập nhật `releases.csv` 10k.
 - **Tên phương pháp chính thức: MobiHet**; DT chỉ là tên phiên bản (owner 06/12).
-- Đang đo lại compute theo cấu hình chung (g1: `group_rows` 64, panel 200, seed 42, R50 = bootstrap + R1 + 49×R2) cho mọi phương pháp,
-  5k + 10k; đã ghi g1 cho **7/9 kịch bản 5k** (FeatureBERT, TabM, SAE, MLP, ba mixed case), **15/15 baseline mixed 10k** (đủ V2X-HtFL case 1 & 3 a4), **9/9 MobiHet (DT) 10k** (8/9 tỷ số `× đối chứng`), và **76/84 đơn model 10k**. Còn 4 kernel 5k (`dagsnet-a`, `bigru-a/b/c`) và 1 kernel 10k (`cnn-bigru-a`) đang RUNNING (collector nền đang chạy).
-- Eval full-test từng model client (5k, CPU): **129/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 24/27; `anduyvo06/acorn-arch/1` vừa PASS 1/1). Collector v3 + join-loop + script refresh-and-push (`dec07-refresh-and-push.sh`) đang chạy nền để lấp nốt các slot CPU trống (trừ 4 acc tạm dừng). BERT chưa có đường eval CPU.
+- **Sau khi reboot:** bật lại collector 5k (`drive.py collect` cho `anduyvo06/amber-creek/1`, `client-production-v3.py --collect`, `join-loop.sh`, `dec07-refresh-and-push.sh`). Khi `amber-creek/1` xong → xuất bảng `cnn-bigru` g1 (9/9) → hoàn tất reorg đợt 3 theo [reorg-plan.md](docs/operations/reorg-plan.md).
 - Release: mọi Release 5k/mobihet public, gắn nhãn [FINAL]/[ARCHIVE] + chỉ mục `docs/operations/releases.csv`; repo 10k còn private.
 - Đã chuyển đợt 1 ([archive](archive/README.md), [ablation](ablation/README.md)) và đợt 2 (`results/mobihet/`, `ablation/{results,communication}.csv`, `archive/scripts/` cả 5k + 10k). Chuyển đợt 3 (thư mục đang có collector ghi) theo [kế hoạch](docs/operations/reorg-plan.md) sau khi đủ trace và xuất bảng g1.
 - Owner: pull/push luôn đa luồng tối đa (`release_fetch.py` 16 range, pull `-j 64`, `release-states.py --jobs 8`).

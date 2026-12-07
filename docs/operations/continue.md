@@ -1,25 +1,44 @@
-# Bàn giao 5k + 10k — 07/12/2026 13:19 (+07), collector + push wave CPU đang chạy nền
+# Bàn giao 5k + 10k — 07/12/2026 15:55 (+07), đã dừng sạch trước khi tắt máy
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md),
 [kế hoạch tổ chức lại](reorg-plan.md). Lịch sử: [bàn giao 18:50 đầy đủ](../../archive/docs/continue-20261206-1850-before-stop.md) ·
 [trước khi tắt máy 14:00](../../archive/docs/continue-20261206-before-shutdown.md).
 
-**13:11–13:19: đã khôi phục 4 collector nền + 1 job refresh-and-push CPU (`setsid nohup`), ORICO đã mount tại `/run/media/odixe/ORICO`.**
-Hoàn tất trong phiên:
-- **Payload baseline 10k (đủ 270/270 lượt / 90/90 dòng):** cập nhật `../experiment_10k_clients/reports/10k-single-model-communication{,-per-run}.csv` (bù `dagsnet-apfed` s41–43 + `dagsnet-nilm` s42 + `bert-perfedskd` s41 + `cnn-bigru-attention-nilm` s42 + `cnn-bigru-attention-pfedes` s43).
-- **Lịch sử 50 round 10k (đủ 9 kịch bản):** gom & xác minh trong `../experiment_10k_clients/runs/teammate-rounds-10k-dec07/10k-*-rounds.zip` (8 ZIP = 12,6 MB): **321/324 khớp chính xác R50** + 3 lượt BERT (`pfedes` s42/43, `v2x_htfl` s42) ghi nhãn `PROXY_SAME_SEED_HISTORY` trong `MANIFEST.json` (chờ owner duyệt upload lên Release `results-10k-final`).
+**15:55: đã dừng sạch toàn bộ tiến trình nền (0 PID sống) và hủy lịch cron trước khi tắt máy.**
+Hoàn tất trong phiên 07/12 (13:10–15:55):
+- **10k — HOÀN TẤT 100% (`dangvanhoang1711/experiment_10k_clients`, HEAD `dd8e8df`):**
+  - Payload baseline 10k đủ **270/270 lượt / 90/90 dòng** (`reports/10k-single-model-communication{,-per-run}.csv`).
+  - Lịch sử 50 round 10k đủ **9/9 kịch bản** (8 ZIP = 12,6 MB, 321/324 exact R50 + 3 BERT `PROXY_SAME_SEED_HISTORY` trong `MANIFEST.json`).
+  - FLOPs g1 10k xong **84/84 đơn model**, **15/15 mixed** (đủ V2X case 1 & 3 a4), **9/9 MobiHet DT** (đủ 9/9 tỷ số, `cnn-bigru-attention = 1.162034`) → dời vào `compute/results/` (giữ symlink ở `reports/`).
+  - Release **`results-10k-final`**: 13/13 asset verified; `releases.csv` đã cập nhật.
+  - Hồ sơ run đồng nhất: **324/324** (`results/<kịch bản>/runs/<method>-s<seed>/`) + `ablation/README.md` (N/A).
+- **5k (`odixe06/experiment`):**
+  - Hồ sơ run đồng nhất: **405/405** (`results/<kịch bản>/runs/<method>-s<seed>/`, `missing_ref=0`).
+  - **DAGSNet FLOPs g1 XONG** (`lcsinh/dagsnet-g1count-a/1` COMPLETE, FedAvg `1028.46` Tops, DT `1001.62` = `0.974×`) → **8/9 kịch bản 5k đã chốt bảng g1**.
+  - **CNN-BiGRU FLOPs g1 đạt 17/18 trace `done`** (`bigru-g1count-c` COMPLETE, `bigru-g1count-b` COMPLETE, `bigru-g1count-a` CANCEL_ACKNOWLEDGED 5/6). Còn đúng **1 trace cuối `cnn-bigru-nilm-g1`** đã đẩy riêng lên **`anduyvo06/amber-creek/1`** (15:52, quota `12.66h`, đã ghi `ledger.json` & registry).
+  - **Eval CPU 5k:** **130/297** ô (`mixed-case2` 25/27); hôm nay đẩy thêm **51 shard DAGSNet** (waves 1–3: 33 + 11 + 7, 0 failed).
+- **GitHub Releases (36/36 chuẩn format):** sửa 2 release `odixe06/mobihet` sang `[ARCHIVE] 5k — ...` (`prerelease=True`), sửa tiêu đề `checkpoints-10k-mobihet-dt-v1`.
 
-| Job (PID) | Thư mục log | Trạng thái lúc 07/12 13:19 |
+| Job | Thư mục log | Trạng thái lúc 07/12 15:55 (đã dừng sạch) |
 |---|---|---|
-| `dec07-1311-5k-single` (6158) | 5k `runs/compute-single-g1-dec06/dec07-1311-5k-single.log` | RUNNING; 4 kernel RUNNING (`dagsnet-a`, `bigru-a/b/c`); đã ghi g1 **7/9** kịch bản 5k (`bert`, `tabm`, `sae`, `mlp`, `mixed-case1..3`) |
-| `dec07-1311-5k-eval-v3` (6159) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-v3.log` | RUNNING; `anduyvo06/acorn-arch/1` vừa PASS 1/1; đang collect các shard wave 07/12 |
-| `dec07-1311-5k-eval-join` (6160) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-join.log` | RUNNING; **129/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 24/27) |
-| `dec07-1319-refresh-push` (8447) | 5k `runs/client-full-eval-dec05-cpu/dec07-1319-refresh-push.log` | RUNNING; refresh từng acc (33 acc) rồi chạy `push-dec07-all-slots.py` lấp slot CPU trống |
-| `dec07-1311-10k-single` (6161) | 10k `runs/single-10k-cost-g1/dec07-1311-10k-single.log` | RUNNING; còn 1 kernel (`tamnp2807/single10k-count-cnn-bigru-attention-g1a/1`); bảng tạm **76/84** dòng |
-| `exp-dec06-reboot-5k-mixed` | 5k `runs/compute-mixed-g1-dec04/` | **XONG**, đã ghi bảng |
-| `exp-dec06-reboot-10k-dt` | 10k `runs/mobihet-dt-single-10k-20261202/` | **XONG (`DT10K_G1_COLLECTED 9`)**; **9/9** vào `reports/10k-mobihet-dt-compute.csv` (8/9 tỷ số, chờ CNN-BiGRU FedAvg) |
-| `exp-dec06-reboot-10k-mixed` | 10k `runs/mixed-10k-compute-g1-dec05/` | **XONG (`MIXED10K_G1_COLLECTED`)**; **15/15** baseline mixed g1 (đủ V2X case 1 & case 3 a4) |
+| 5k compute g1 (`drive.py collect`) | 5k `runs/compute-single-g1-dec06/dec07-1311-5k-single.log` | Còn **1 kernel duy nhất** `anduyvo06/amber-creek/1` (`cnn-bigru-nilm-g1`); 17/18 trace `cnn-bigru` đã kéo & `status=done` |
+| 5k eval CPU (`client-production-v3.py --collect`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-v3.log` | Đã dừng sạch; bật lại sau reboot để thu các shard waves 1–3 |
+| 5k eval join (`join-loop.sh`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-join.log` | **130/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 25/27) |
+| 5k eval push (`dec07-refresh-and-push.sh`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1527-refresh-push.log` | Wave 1: 33/33, wave 2: 11/11, wave 3: 7/14 trước khi dừng sạch (0 failed) |
+| 10k compute g1 / mixed / DT | 10k `compute/results/` | **XONG 100%**, không cần bật lại collector 10k |
+
+### Việc làm ngay sau khi reboot
+1. Cắm/mount `/run/media/odixe/ORICO`.
+2. Bật lại 3 job nền 5k (`cwd ~/project/experiment`, `PATH="/home/odixe/Tools/miniconda3/envs/nckh/bin:$PATH"`):
+   - `python -u runs/compute-single-g1-dec06/drive.py collect` (chờ `anduyvo06/amber-creek/1` xong)
+   - `python -u runs/client-full-eval-dec05-cpu/client-production-v3.py --collect`
+   - `bash runs/client-full-eval-dec05-cpu/join-loop.sh`
+   - Chạy `bash runs/client-full-eval-dec05-cpu/dec07-refresh-and-push.sh` để lấp tiếp các slot CPU trống.
+3. Ngay khi `anduyvo06/amber-creek/1` COMPLETE và pull xong (`runs/compute-single-g1-dec06/pulls/amber-creek/compute/cnn-bigru-nilm-g1.count.json`):
+   - Lưu `experiments/cnn-bigru/compute{,-detail}.csv` vào `archive/compute-g4096/cnn-bigru/`.
+   - Chạy `report_detail.py --scenario cnn-bigru runs/compute-single-g1-dec06/pulls/*/compute`, `report.py runs/compute-single-g1-dec06/pulls/*/compute runs/compute-mixed-g1-dec04/pulls/*/compute`, và `runs/compute-single-g1-dec06/publish-arms.py` → đủ **9/9 kịch bản FLOPs g1 5k**.
+   - Hoàn tất reorg đợt 3 (`compute/{src,results}`, `results/<kịch bản>/`, `results-5k-final` Release) và push Git.
 
 Receipt CPU của ba collector cũ đã terminal, lần lượt 25, 1 và 1 exact ref. V3 `CLIENT_CPU_V3_DONE 46 46` là mốc dispatch.
 Đã chuẩn hóa tên hiển thị **MobiHet (phiên bản DT)** và tạo `INDEX.md` cho cả hai repo. [Chỉ mục 5k](../../INDEX.md).
