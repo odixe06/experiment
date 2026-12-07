@@ -200,7 +200,8 @@ def main():
             totals[m] = sum(estimate[key, conv] for key in SIDES if key not in excluded for conv in CONVENTIONS[:2])
         if len({raw["rows"]["panel_ids_sha256"] for _, raw, _ in candidates.values()}) > 1:
             raise ValueError(f"{scenario}: input panels differ")
-        rank = {m: i for i, m in enumerate(sorted(totals, key=totals.get), 1)}
+        # owner 08/12: Centralized is a separate reference, not ranked with the FL methods
+        rank = {m: i for i, m in enumerate(sorted((m for m in totals if m != "centralized"), key=totals.get), 1)}
         old_rank = {r["method"]: i for i, r in enumerate(sorted(
             (r for r in legacy.values() if r["total_tops"]), key=lambda r: float(r["total_tops"])), 1)}
         cols = ["method", "status", "baseline", "rank", "ratio", "total_tflop_estimate", "total_formula_tflops",
@@ -227,7 +228,7 @@ def main():
                     formula, arithmetic, element_work = (
                         sum(counts[k, conv] for k in SIDES if k not in excluded) for conv in CONVENTIONS)
                     status = "centralized-probe-projected" if m == "centralized" else "eager-trace-projected"
-                    row.update(status=status, rank=rank[m],
+                    row.update(status=status, rank=rank.get(m, ""),
                                ratio=f"{float(totals[m]/totals[baseline]):.6g}" if baseline in totals else "",
                                total_tflop_estimate=fmt(totals[m]), total_formula_tflops=fmt(formula),
                                total_arithmetic_estimate_tops=fmt(arithmetic), total_element_work_tops=fmt(element_work),

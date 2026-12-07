@@ -11,7 +11,7 @@ Tài liệu nghiên cứu và vận hành nằm dưới `docs/`. Dữ kiện b�
 | [eval_client/README.md](../eval_client/README.md) | đánh giá riêng từng model client R50 trên toàn test, kiểm TPU/GPU; kết quả chính thức gom ở [eval_client/results/](../eval_client/results/README.md) |
 | [research/methods.md](research/methods.md) | 14 phương pháp FL + centralized, bài gốc, view headline |
 | [research/aligned-fl-v2.md](research/aligned-fl-v2.md) | căn chỉnh protocol cho các backbone ngoài DAGSNet |
-| [research/compute.md](../compute/README.md) | chi phí tính toán (FLOP) mọi kịch bản, cách đo |
+| [compute/README.md](../compute/README.md) | chi phí tính toán (FLOP) mọi kịch bản, cách đo |
 | [research/cost.md](research/cost.md) | byte truyền / chi phí đo trên toy (DAGSNet) |
 | [methods/](methods/) | ghi chú riêng: [global-baselines](methods/global-baselines.md), [tinyproto](methods/tinyproto.md) |
 

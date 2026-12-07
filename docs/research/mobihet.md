@@ -7,6 +7,7 @@ Bộ sinh chỉ tạo dòng được chọn và dùng phép nhân tam giác đ�
 - [Giao thức chung](protocol.md), 50 round, seed 41/42/43 trên chín kịch bản.
 - [CSV 10 metric và exact ref của các ô R50 đã audit](../../results/mobihet/results.csv) ([ablation G0/NB/NC](../../ablation/results.csv)).
 - [Payload truyền thông đã audit theo exact ref](../../results/mobihet/communication.csv) ([ablation](../../ablation/communication.csv)).
+- [Compute g1 (đủ 9/9 kịch bản: 0,973–1,131× FedAvg đơn backbone; 0,969–1,026× FedProto mixed)](../../compute/results/mobihet-compute.csv).
 - [Thiết kế, screening và kết quả DT đã audit](../../../mobihet/docs/research/screening-gen.md).
 - [Ablation G0/NB/NC](../../ablation/README.md).
 - [Trạng thái run](../../../mobihet/docs/operations/continue.md) và [backup](../../../mobihet/docs/operations/backup.md).

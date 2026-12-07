@@ -148,7 +148,7 @@ Sinh bằng `scripts/release_index.py`: tách tên asset `<scale>-<kịch bản>
 
 **Còn thiếu / sẽ tạo** (sau khi compute g1 xong):
 - `results-5k-final`: bảng kết quả, compute g1, eval client, ZIP rounds.jsonl (baseline + MobiHet + ablation).
-- `results-10k-final`: bảng mixed/MobiHet/compute g1 (hiện chỉ có đơn model).
+- `results-10k-final`: đã tạo đủ 13/13 asset verified trên repo 10k (08/12).
 - Trace đếm compute g1 (`*.count.json`) cả 2 repo.
 
 ## 5. Hồ sơ mỗi run — đầy đủ, cùng một mẫu (owner 06/12: chứng minh liêm chính khoa học)
