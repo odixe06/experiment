@@ -16,13 +16,13 @@ Hoàn tất trong phiên 07/12 (13:10–15:55):
 - **5k (`odixe06/experiment`):**
   - Hồ sơ run đồng nhất: **405/405** (`results/<kịch bản>/runs/<method>-s<seed>/`, `missing_ref=0`).
   - **DAGSNet FLOPs g1 XONG** (`lcsinh/dagsnet-g1count-a/1` COMPLETE, FedAvg `1028.46` Tops, DT `1001.62` = `0.974×`) → **8/9 kịch bản 5k đã chốt bảng g1**.
-  - **CNN-BiGRU FLOPs g1 đạt 17/18 trace `done`** (`bigru-g1count-c` COMPLETE, `bigru-g1count-b` COMPLETE, `bigru-g1count-a` CANCEL_ACKNOWLEDGED 5/6). Còn đúng **1 trace cuối `cnn-bigru-nilm-g1`** đã đẩy riêng lên **`anduyvo06/amber-creek/1`** (15:52, quota `12.66h`, đã ghi `ledger.json` & registry).
+  - **CNN-BiGRU FLOPs g1 đạt 17/18 trace `done`** (`bigru-g1count-c` COMPLETE, `bigru-g1count-b` COMPLETE, `bigru-g1count-a` CANCEL_ACKNOWLEDGED 5/6). Còn đúng **1 trace cuối `cnn-bigru-nilm-g1`** đã đẩy riêng lên **`levanloc1806/willow-ferry/1`** (RUNNING 07/12 18:40; thay `anduyvo06/amber-creek/1` QUEUED ~2,7h → đã chuyển vào `ledger.json["archive"]`, registry ghi superseded).
   - **Eval CPU 5k:** **130/297** ô (`mixed-case2` 25/27); hôm nay đẩy thêm **51 shard DAGSNet** (waves 1–3: 33 + 11 + 7, 0 failed).
 - **GitHub Releases (36/36 chuẩn format):** sửa 2 release `odixe06/mobihet` sang `[ARCHIVE] 5k — ...` (`prerelease=True`), sửa tiêu đề `checkpoints-10k-mobihet-dt-v1`.
 
 | Job | Thư mục log | Trạng thái lúc 07/12 15:55 (đã dừng sạch) |
 |---|---|---|
-| 5k compute g1 (`drive.py collect`) | 5k `runs/compute-single-g1-dec06/dec07-1311-5k-single.log` | Còn **1 kernel duy nhất** `anduyvo06/amber-creek/1` (`cnn-bigru-nilm-g1`); 17/18 trace `cnn-bigru` đã kéo & `status=done` |
+| 5k compute g1 (`drive.py collect`) | 5k `runs/compute-single-g1-dec06/dec07-1840-5k-single.log` | Còn **1 kernel duy nhất** `levanloc1806/willow-ferry/1` (`cnn-bigru-nilm-g1`); 17/18 trace `cnn-bigru` đã kéo & `status=done` |
 | 5k eval CPU (`client-production-v3.py --collect`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-v3.log` | Đã dừng sạch; bật lại sau reboot để thu các shard waves 1–3 |
 | 5k eval join (`join-loop.sh`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1311-5k-eval-join.log` | **130/297** ô (`mlp` 36/36, `sae` 36/36, `tabm` 33/36, `mixed-case2` 25/27) |
 | 5k eval push (`dec07-refresh-and-push.sh`) | 5k `runs/client-full-eval-dec05-cpu/dec07-1527-refresh-push.log` | Wave 1: 33/33, wave 2: 11/11, wave 3: 7/14 trước khi dừng sạch (0 failed) |
@@ -31,11 +31,11 @@ Hoàn tất trong phiên 07/12 (13:10–15:55):
 ### Việc làm ngay sau khi reboot
 1. Cắm/mount `/run/media/odixe/ORICO`.
 2. Bật lại 3 job nền 5k (`cwd ~/project/experiment`, `PATH="/home/odixe/Tools/miniconda3/envs/nckh/bin:$PATH"`):
-   - `python -u runs/compute-single-g1-dec06/drive.py collect` (chờ `anduyvo06/amber-creek/1` xong)
+   - `python -u runs/compute-single-g1-dec06/drive.py collect` (chờ `levanloc1806/willow-ferry/1` xong)
    - `python -u runs/client-full-eval-dec05-cpu/client-production-v3.py --collect`
    - `bash runs/client-full-eval-dec05-cpu/join-loop.sh`
    - Chạy `bash runs/client-full-eval-dec05-cpu/dec07-refresh-and-push.sh` để lấp tiếp các slot CPU trống.
-3. Ngay khi `anduyvo06/amber-creek/1` COMPLETE và pull xong (`runs/compute-single-g1-dec06/pulls/amber-creek/compute/cnn-bigru-nilm-g1.count.json`):
+3. Ngay khi `levanloc1806/willow-ferry/1` COMPLETE và pull xong (`runs/compute-single-g1-dec06/pulls/willow-ferry/compute/cnn-bigru-nilm-g1.count.json`):
    - Lưu `experiments/cnn-bigru/compute{,-detail}.csv` vào `archive/compute-g4096/cnn-bigru/`.
    - Chạy `report_detail.py --scenario cnn-bigru runs/compute-single-g1-dec06/pulls/*/compute`, `report.py runs/compute-single-g1-dec06/pulls/*/compute runs/compute-mixed-g1-dec04/pulls/*/compute`, và `runs/compute-single-g1-dec06/publish-arms.py` → đủ **9/9 kịch bản FLOPs g1 5k**.
    - Hoàn tất reorg đợt 3 (`compute/{src,results}`, `results/<kịch bản>/`, `results-5k-final` Release) và push Git.
