@@ -7,10 +7,10 @@ cnn-bigru,DT,42,200,6434.983974381039,anduyvo06/cobalt-trestle/1
 cnn-bigru,G0,42,200,7027.314970015166,anduyvo06/cobalt-trestle/1
 cnn-bigru,NB,42,200,14103.375934906671,anduyvo06/cobalt-trestle/1
 cnn-bigru,NC,42,200,6434.991660190363,anduyvo06/cobalt-trestle/1
-dagsnet,DT,42,200,3534.485119475439,huygia1611/alpine-quartz/1
-dagsnet,G0,42,200,3856.966941458366,huygia1611/alpine-quartz/1
-dagsnet,NB,42,200,7714.090003681071,huygia1611/alpine-quartz/1
-dagsnet,NC,42,200,3534.492805284763,huygia1611/alpine-quartz/1
+dagsnet,DT,42,200,1001.621371613323,trtai0111/dagsnet-g1count-c/1
+dagsnet,G0,42,200,1028.4570720228,trtai0111/dagsnet-g1count-c/1
+dagsnet,NB,42,200,2071.308447975331,trtai0111/dagsnet-g1count-c/1
+dagsnet,NC,42,200,1001.629057422647,trtai0111/dagsnet-g1count-c/1
 mixed-case1,DT,42,200,1963.187007308553,anduyvo06/kestrel-count-c1a/1
 mixed-case1,G0,42,200,2025.04200282175,anduyvo06/kestrel-count-c1a/1
 mixed-case1,NB,42,200,4088.060435359311,huygia1611/heron-count-c1b/1
