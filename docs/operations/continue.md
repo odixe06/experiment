@@ -56,6 +56,11 @@ Thư mục Drive `1AHt-h76DmJIgqMSqgzP2pvSXqT2FZ0jR` (25 Google Sheets; đọc/g
   chuẩn hóa `<kịch bản> | <phương pháp> | seed | R1–R50 (CANPerFL + FT1–FT10, Centralized E1–E50) | view | số client`, bỏ nguồn.
   Xuất lại từ Drive: 747/747 khối khớp dossier từng round và 10 metric; R50 khớp bảng (bảng mixed 5k làm tròn 5 chữ số).
 - Repo: Centralized compute khôi phục, tách khỏi xếp hạng (`3071077`).
+- **08/12 sheet `Eval 5k client`** trong `5k - 01. Performance`: một sheet cho mọi ô eval từng client đã đo (MLP, SAE, TabM, Mixed case 2;
+  44 dòng, gồm MobiHet + Ablation G0/NB/NC), mean ± SD qua seed đã đo, cột số seed (TabM không có NC; Mixed case 2 NC 1 seed).
+  Nguồn `eval_client/results/<kịch bản>/results.csv`.
+- **08/12 sửa link Drive:** upload lại Per-round/Performance đổi gid mọi tab → 552 link (Performance 5k/10k "Xem 3 seed", Index)
+  ánh xạ lại theo tên tab; xuất lại kiểm 552/552 gid hợp lệ; số Performance 5k 114/114, 10k 108/108 khớp repo.
 
 ## Quyết định chờ owner
 

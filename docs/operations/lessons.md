@@ -1,5 +1,10 @@
 # Bài học vận hành MobiHet
 
+- 08/12 Drive `files.update` (upload xlsx đè Google Sheet) **cấp gid mới cho mọi tab** → mọi `HYPERLINK(...#gid=…)` từ file khác trỏ vào
+  file đó hỏng (Performance "Xem 3 seed", Index). Sau mỗi lần upload: đọc gid mới từ `https://docs.google.com/spreadsheets/d/<id>/htmlview`
+  (Bearer token, `items.push({name, gid})`), sửa link theo tên tab, upload file chứa link **sau** file đích; link về chính file
+  đang upload thì bỏ gid. Kiểm: xuất lại, mọi gid trong link phải có trong htmlview của file đích.
+
 - 08/12 ZIP `rounds.jsonl` 10k (07/12) chọn lịch sử theo F1/accuracy R50 gần đúng → 2 ô mixed nhận file của run khác (case1 cho case2;
   bản `-a3` cũ thay replay) mà vẫn ghi `EXACT`. Chọn nguồn theo đường dẫn chứa slug ref chính thức trước, rồi bắt buộc đủ round và
   mọi metric chung khớp bảng tới nửa đơn vị chữ số cuối; bảng ghi `0.958000` (4 chữ số đệm 0) tính dung sai theo số chữ số thật.
