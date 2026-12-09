@@ -1,0 +1,2663 @@
+{
+ "mode": "count",
+ "repo": "/kaggle/temp/src",
+ "method": "apfed",
+ "argv": [
+  "scripts/run_fl.py",
+  "--backbone",
+  "dagsnet",
+  "--method",
+  "apfed",
+  "--rounds",
+  "50",
+  "--stop-after",
+  "2",
+  "--out",
+  "/kaggle/working/compute/dags-base-apfed-g1",
+  "--set",
+  "group_rows=64",
+  "seed=42"
+ ],
+ "panel": 200,
+ "status": "done",
+ "torch": "2.10.0+cu128",
+ "device": "Tesla T4",
+ "peak_cuda_bytes": 1433236992,
+ "rows": {
+  "panel_ids_sha256": "41d3ea2e19a6e70341348ea3aa7774af0b0f70972a34ef42427399461cb3c210",
+  "real_rows": 1476064,
+  "group_rows_requested": 64,
+  "r1.train": {
+   "executed": 1483200,
+   "useful": 1476064,
+   "by_backbone": {
+    "dagsnet": {
+     "executed": 1483200,
+     "aux_executed": 0
+    }
+   }
+  },
+  "r2.train": {
+   "executed": 2966400,
+   "useful": 2952128,
+   "by_backbone": {
+    "dagsnet": {
+     "executed": 2966400,
+     "aux_executed": 0
+    }
+   }
+  }
+ },
+ "schema": 3,
+ "ops": [
+  {
+   "phase": "bootstrap",
+   "device": "cpu",
+   "mm_flops": 0,
+   "other_ops": 80250175
+  },
+  {
+   "phase": "bootstrap",
+   "device": "cuda",
+   "mm_flops": 0,
+   "other_ops": 80531744
+  },
+  {
+   "phase": "preprocessing",
+   "device": "cpu",
+   "mm_flops": 0,
+   "other_ops": 402569
+  },
+  {
+   "phase": "preprocessing",
+   "device": "cuda",
+   "mm_flops": 0,
+   "other_ops": 131601598
+  },
+  {
+   "phase": "r1.eval",
+   "device": "cpu",
+   "mm_flops": 0,
+   "other_ops": 204800
+  },
+  {
+   "phase": "r1.eval",
+   "device": "cuda",
+   "mm_flops": 2109857198592,
+   "other_ops": 58464010540
+  },
+  {
+   "phase": "r1.round_other",
+   "device": "cuda",
+   "mm_flops": 0,
+   "other_ops": 478553354
+  },
+  {
+   "phase": "r1.train",
+   "device": "cuda",
+   "mm_flops": 19722335846400,
+   "other_ops": 1315581622150
+  },
+  {
+   "phase": "r2.eval",
+   "device": "cpu",
+   "mm_flops": 0,
+   "other_ops": 204800
+  },
+  {
+   "phase": "r2.eval",
+   "device": "cuda",
+   "mm_flops": 2109857198592,
+   "other_ops": 58464010540
+  },
+  {
+   "phase": "r2.round_other",
+   "device": "cpu",
+   "mm_flops": 0,
+   "other_ops": 234777800
+  },
+  {
+   "phase": "r2.round_other",
+   "device": "cuda",
+   "mm_flops": 0,
+   "other_ops": 949414954
+  },
+  {
+   "phase": "r2.train",
+   "device": "cuda",
+   "mm_flops": 39444671692800,
+   "other_ops": 2474461478500
+  }
+ ],
+ "detail": [
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "all",
+   "convention": "element_work",
+   "operations": 4112
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 398672
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "fill_",
+   "convention": "element_work",
+   "operations": 399216
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "ones",
+   "convention": "element_work",
+   "operations": 78260832
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 395408
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "uniform_",
+   "convention": "element_work",
+   "operations": 391056
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "zero_",
+   "convention": "element_work",
+   "operations": 3839
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 397040
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 398672
+  },
+  {
+   "phase": "bootstrap",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "repeat",
+   "convention": "element_work",
+   "operations": 80133072
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 602
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "fill_",
+   "convention": "element_work",
+   "operations": 3808
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "ones",
+   "convention": "element_work",
+   "operations": 1632
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "uniform_",
+   "convention": "element_work",
+   "operations": 391056
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "zero_",
+   "convention": "element_work",
+   "operations": 3839
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 1632
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 131601198
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "all",
+   "convention": "element_work",
+   "operations": 200
+  },
+  {
+   "phase": "preprocessing",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "eq",
+   "convention": "element_work",
+   "operations": 200
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 204800
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_log_softmax",
+   "convention": "arithmetic_estimate",
+   "operations": 7582432
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 2767778606
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_unsafe_view",
+   "convention": "element_work",
+   "operations": 43077120
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 7978326591
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 716800
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "arange",
+   "convention": "element_work",
+   "operations": 50323
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "argmax",
+   "convention": "element_work",
+   "operations": 7582432
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "baddbmm",
+   "convention": "formula",
+   "operations": 135877181440
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "bincount",
+   "convention": "element_work",
+   "operations": 422236
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 1973980017152
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 18910585408
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 43077120
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 7294299584
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 100494870
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_put_",
+   "convention": "element_work",
+   "operations": 153600
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_select",
+   "convention": "element_work",
+   "operations": 211118
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 262784
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "max",
+   "convention": "element_work",
+   "operations": 200
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "maximum",
+   "convention": "element_work",
+   "operations": 2881324160
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mean",
+   "convention": "arithmetic_estimate",
+   "operations": 2350553920
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 7978099116
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "native_layer_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 257802688
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "relu",
+   "convention": "arithmetic_estimate",
+   "operations": 7840234688
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "repeat_interleave",
+   "convention": "element_work",
+   "operations": 211118
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "rsqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 347616
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 10
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sort",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 348016
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 262784
+  },
+  {
+   "phase": "r1.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 204800
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 398672
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 400
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 1
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 1
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 3
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 79734600
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_put_",
+   "convention": "element_work",
+   "operations": 79734600
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 200
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "repeat",
+   "convention": "element_work",
+   "operations": 79081600
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "stack",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 802
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 203
+  },
+  {
+   "phase": "r1.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 398672
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 1529950
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 1483600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 69525
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "any",
+   "convention": "element_work",
+   "operations": 1483200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "arange",
+   "convention": "element_work",
+   "operations": 1483200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "bitwise_and",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "bitwise_not",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 75643400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 79734400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 155377600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 115690600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 1483200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "max",
+   "convention": "element_work",
+   "operations": 600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "new_zeros",
+   "convention": "element_work",
+   "operations": 0
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "rand",
+   "convention": "element_work",
+   "operations": 1483200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sort",
+   "convention": "element_work",
+   "operations": 2966400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "stack",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 78632775
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 158186375
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "_log_softmax_backward_data",
+   "convention": "arithmetic_estimate",
+   "operations": 23731200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 41483991600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 114554952000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 13118987059200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 18937497600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 9056419200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 34631630775
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "eq",
+   "convention": "element_work",
+   "operations": 18035712000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "gt",
+   "convention": "element_work",
+   "operations": 9017856000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 9017856000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "masked_fill_",
+   "convention": "element_work",
+   "operations": 18035712000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 146790867150
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "native_dropout_backward",
+   "convention": "element_work",
+   "operations": 1186560000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "native_layer_norm_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 806860800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "neg",
+   "convention": "arithmetic_estimate",
+   "operations": 24196183200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "nll_loss_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 23731200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "ones_like",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 24196183200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "slice_backward",
+   "convention": "element_work",
+   "operations": 71335987200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 74492259975
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "threshold_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 24538060800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 18037218375
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "_log_softmax",
+   "convention": "arithmetic_estimate",
+   "operations": 23731200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "nll_loss_forward",
+   "convention": "arithmetic_estimate",
+   "operations": 23731200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 2966400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 1506375
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 41486958000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "_unsafe_view",
+   "convention": "element_work",
+   "operations": 4686912000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 25078687200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "baddbmm",
+   "convention": "formula",
+   "operations": 425263104000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 6178085683200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 59185612800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 1436850
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 4686912000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 22829414400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 76361625
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "maximum",
+   "convention": "element_work",
+   "operations": 9017856000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "mean",
+   "convention": "arithmetic_estimate",
+   "operations": 7356672000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 73547415225
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "native_dropout",
+   "convention": "element_work",
+   "operations": 2373120000
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "native_layer_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 806860800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 24158361600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "relu",
+   "convention": "arithmetic_estimate",
+   "operations": 24538060800
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "rsqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 37821600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 24196901625
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 48318206400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 69525
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "abs",
+   "convention": "arithmetic_estimate",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 27490787550
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "all",
+   "convention": "element_work",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "bitwise_and",
+   "convention": "element_work",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "clamp",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 27490741200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 27490741200
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "eq",
+   "convention": "element_work",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "linalg_vector_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 82472269950
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "ne",
+   "convention": "element_work",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 46350
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "reciprocal",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "rsub",
+   "convention": "arithmetic_estimate",
+   "operations": 69525
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "sqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 9163603575
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 36654321600
+  },
+  {
+   "phase": "r1.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 204800
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_log_softmax",
+   "convention": "arithmetic_estimate",
+   "operations": 7582432
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 2767778606
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_unsafe_view",
+   "convention": "element_work",
+   "operations": 43077120
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 7978326591
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 716800
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "arange",
+   "convention": "element_work",
+   "operations": 50323
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "argmax",
+   "convention": "element_work",
+   "operations": 7582432
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "baddbmm",
+   "convention": "formula",
+   "operations": 135877181440
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "bincount",
+   "convention": "element_work",
+   "operations": 422236
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 1973980017152
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 18910585408
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 43077120
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 7294299584
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 100494870
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_put_",
+   "convention": "element_work",
+   "operations": 153600
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_select",
+   "convention": "element_work",
+   "operations": 211118
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 262784
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "max",
+   "convention": "element_work",
+   "operations": 200
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "maximum",
+   "convention": "element_work",
+   "operations": 2881324160
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mean",
+   "convention": "arithmetic_estimate",
+   "operations": 2350553920
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 7978099116
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "native_layer_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 257802688
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "relu",
+   "convention": "arithmetic_estimate",
+   "operations": 7840234688
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "repeat_interleave",
+   "convention": "element_work",
+   "operations": 211118
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "rsqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 347616
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 10
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sort",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 348016
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 262784
+  },
+  {
+   "phase": "r2.eval",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 204800
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 398672
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "server.model_aggregation",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 79734400
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 78259400
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cpu",
+   "operator": "index_put_",
+   "convention": "element_work",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 600
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 1
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 652801
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 3
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 80387600
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "index_put_",
+   "convention": "element_work",
+   "operations": 79734600
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mean",
+   "convention": "arithmetic_estimate",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 78259600
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "repeat",
+   "convention": "element_work",
+   "operations": 79081600
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "stack",
+   "convention": "element_work",
+   "operations": 400
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 78259200
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 1002
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 203
+  },
+  {
+   "phase": "r2.round_other",
+   "scope": "unattributed",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 398672
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 3059900
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 2967200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "add_",
+   "convention": "arithmetic_estimate",
+   "operations": 139050
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "any",
+   "convention": "element_work",
+   "operations": 2966400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "arange",
+   "convention": "element_work",
+   "operations": 2966400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "bitwise_and",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "bitwise_not",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 151286800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 159468800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 310755200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "index",
+   "convention": "element_work",
+   "operations": 231381200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 2966400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "max",
+   "convention": "element_work",
+   "operations": 1200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "new_zeros",
+   "convention": "element_work",
+   "operations": 0
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "rand",
+   "convention": "element_work",
+   "operations": 2966400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sort",
+   "convention": "element_work",
+   "operations": 5932800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "stack",
+   "convention": "element_work",
+   "operations": 800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 157265550
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "zeros",
+   "convention": "element_work",
+   "operations": 1400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 158209550
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "_log_softmax_backward_data",
+   "convention": "arithmetic_estimate",
+   "operations": 47462400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 82967983200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 229109904000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 26237974118400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 18327160800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 37874995200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 18112838400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 69263261550
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "eq",
+   "convention": "element_work",
+   "operations": 36071424000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "gt",
+   "convention": "element_work",
+   "operations": 18035712000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "lt",
+   "convention": "element_work",
+   "operations": 18035712000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "masked_fill_",
+   "convention": "element_work",
+   "operations": 36071424000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 293581734300
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "native_dropout_backward",
+   "convention": "element_work",
+   "operations": 2373120000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "native_layer_norm_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 1613721600
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "neg",
+   "convention": "arithmetic_estimate",
+   "operations": 48392366400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "nll_loss_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 47462400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "ones_like",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 48392366400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 92700
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "slice_backward",
+   "convention": "element_work",
+   "operations": 142671974400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 148984519950
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "threshold_backward",
+   "convention": "arithmetic_estimate",
+   "operations": 49076121600
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/backward",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 36074436750
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "_log_softmax",
+   "convention": "arithmetic_estimate",
+   "operations": 47462400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "nll_loss_forward",
+   "convention": "arithmetic_estimate",
+   "operations": 47462400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "scalar_tensor",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 5932800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 3012750
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 82973916000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "_unsafe_view",
+   "convention": "element_work",
+   "operations": 9373824000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 50157374400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "baddbmm",
+   "convention": "formula",
+   "operations": 850526208000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "bmm",
+   "convention": "formula",
+   "operations": 12356171366400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "cat",
+   "convention": "element_work",
+   "operations": 118371225600
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 2873700
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "clone",
+   "convention": "element_work",
+   "operations": 9373824000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "constant_pad_nd",
+   "convention": "element_work",
+   "operations": 45658828800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 152723250
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "maximum",
+   "convention": "element_work",
+   "operations": 18035712000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "mean",
+   "convention": "arithmetic_estimate",
+   "operations": 14713344000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 147094830450
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "native_dropout",
+   "convention": "element_work",
+   "operations": 4746240000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "native_layer_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 1613721600
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 48316723200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "relu",
+   "convention": "arithmetic_estimate",
+   "operations": 49076121600
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "rsqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 75643200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 48393803250
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/forward/model_forward",
+   "device": "cuda",
+   "operator": "sum",
+   "convention": "arithmetic_estimate",
+   "operations": 96636412800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "_to_copy",
+   "convention": "element_work",
+   "operations": 69525
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "abs",
+   "convention": "arithmetic_estimate",
+   "operations": 18327160800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "add",
+   "convention": "arithmetic_estimate",
+   "operations": 36559072350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "all",
+   "convention": "element_work",
+   "operations": 18327160800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "bitwise_and",
+   "convention": "element_work",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "clamp",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "clamp_",
+   "convention": "arithmetic_estimate",
+   "operations": 9068284800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "clamp_min",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "copy_",
+   "convention": "element_work",
+   "operations": 36559026000
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "div",
+   "convention": "arithmetic_estimate",
+   "operations": 27490741200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "eq",
+   "convention": "element_work",
+   "operations": 18327160800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "linalg_vector_norm",
+   "convention": "arithmetic_estimate",
+   "operations": 9163580400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "mul",
+   "convention": "arithmetic_estimate",
+   "operations": 118840704750
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "ne",
+   "convention": "element_work",
+   "operations": 18327160800
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "pow",
+   "convention": "arithmetic_estimate",
+   "operations": 46350
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "reciprocal",
+   "convention": "arithmetic_estimate",
+   "operations": 23175
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "rsub",
+   "convention": "arithmetic_estimate",
+   "operations": 69525
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "sqrt",
+   "convention": "arithmetic_estimate",
+   "operations": 9163603575
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "sub",
+   "convention": "arithmetic_estimate",
+   "operations": 18231865200
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "where",
+   "convention": "element_work",
+   "operations": 45722606400
+  },
+  {
+   "phase": "r2.train",
+   "scope": "client.local/optimizer",
+   "device": "cuda",
+   "operator": "zeros_like",
+   "convention": "element_work",
+   "operations": 9163580400
+  }
+ ],
+ "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+}

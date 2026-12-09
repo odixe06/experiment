@@ -1,0 +1,2385 @@
+{
+  "dataset": "5k (5,343 clients)",
+  "count": 141,
+  "files": [
+    {
+      "file": "bert-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "3f2c6a2fcaa796bd3000e1df9571920c067d2e23e9da09a675642fab1bf29342"
+    },
+    {
+      "file": "bert-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "3f2c6a2fcaa796bd3000e1df9571920c067d2e23e9da09a675642fab1bf29342"
+    },
+    {
+      "file": "bert-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "3f2c6a2fcaa796bd3000e1df9571920c067d2e23e9da09a675642fab1bf29342"
+    },
+    {
+      "file": "bert-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "3f2c6a2fcaa796bd3000e1df9571920c067d2e23e9da09a675642fab1bf29342"
+    },
+    {
+      "file": "bert-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "bert-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "af6870c7095d3e5ae312b69aa1286dcfca541ccaaeb3b7bebded6339af99ae12"
+    },
+    {
+      "file": "cnn-bigru-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "6b098e23a41190e70f903302398f6b6c7cbb1f29d7fa7fc63d2e79a287fa5299"
+    },
+    {
+      "file": "cnn-bigru-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "cnn-bigru-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "dags-base-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mixed-case1-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "619cc2ec5620750a359d86f4f1dc745bc850597e6b7aec267164dff99f621fc9"
+    },
+    {
+      "file": "mixed-case1-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "619cc2ec5620750a359d86f4f1dc745bc850597e6b7aec267164dff99f621fc9"
+    },
+    {
+      "file": "mixed-case1-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "619cc2ec5620750a359d86f4f1dc745bc850597e6b7aec267164dff99f621fc9"
+    },
+    {
+      "file": "mixed-case1-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "619cc2ec5620750a359d86f4f1dc745bc850597e6b7aec267164dff99f621fc9"
+    },
+    {
+      "file": "mixed-case1-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case1-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case1-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case1-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case1-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case2-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case2-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case2-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case2-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case2-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case2-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case2-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case2-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case2-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case3-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case3-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case3-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "619cc2ec5620750a359d86f4f1dc745bc850597e6b7aec267164dff99f621fc9"
+    },
+    {
+      "file": "mixed-case3-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl_mixed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "bcd113886d4c7eb5a1eb9616633c65ab3f9024f2b8cec801a82b112010de3f04"
+    },
+    {
+      "file": "mixed-case3-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case3-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case3-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case3-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mixed-case3-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "7c41eb3b75355447b27601d3d29fe54fc9404ec38b7fcd77fbab11c0cd1d9157"
+    },
+    {
+      "file": "mlp-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "mlp-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "sae-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-afpha-g1.count.json",
+      "method": "afpha",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-apfed-g1.count.json",
+      "method": "apfed",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-canperfl-g1-init.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-canperfl-g1.count.json",
+      "method": "canperfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-dtabl-g0-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-dtabl-nb-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-dtabl-nc-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-dtabl-none-g1.count.json",
+      "method": "mobihet_dtabl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-fd_ids-g1.count.json",
+      "method": "fd_ids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-fedavg-g1.count.json",
+      "method": "fedavg",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-fedproto-g1.count.json",
+      "method": "fedproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-fedprox-g1.count.json",
+      "method": "fedprox",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-fedtgp-g1.count.json",
+      "method": "fedtgp",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-lwfednids-g1.count.json",
+      "method": "lwfednids",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-nilm-g1.count.json",
+      "method": "nilm",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-perfedskd-g1.count.json",
+      "method": "perfedskd",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-pfedes-g1.count.json",
+      "method": "pfedes",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-tinyproto-g1.count.json",
+      "method": "tinyproto",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    },
+    {
+      "file": "tabm-v2x_htfl-g1.count.json",
+      "method": "v2x_htfl",
+      "panel": 200,
+      "status": "done",
+      "phases": [
+        "bootstrap",
+        "preprocessing",
+        "r1.eval",
+        "r1.round_other",
+        "r1.train",
+        "r2.eval",
+        "r2.round_other",
+        "r2.train"
+      ],
+      "source_sha256": "9f28b962ac377da92a69dac27027fcefffef70d92dee1ef6ef57c9844191979b"
+    }
+  ]
+}
