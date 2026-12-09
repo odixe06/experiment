@@ -207,35 +207,46 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
                         info["split"][ph]["client"] -= srv
                         info["split"][ph]["server"] += srv
 
-    # Second pass: assemble rows (panel 200 clients, in GFLOPs per round and TFLOPs for 50 rounds)
+    # Second pass: assemble rows SCALED TO FULL CLIENTS (5,343 for 5k; 10,003 for 10k)
+    # Client compute scales with all_train_rows / panel_train_rows (37,361,273 / panel_train_rows).
+    # Server compute scales with full_clients / panel_clients (5343/200 or 10003/200).
+    ALL_TRAIN_ROWS = 37361273
+    FULL_CLIENTS = 10003 if is_10k else 5343
     G = 1e9
     T = 1e12
     out_rows = []
     for (scen, meth), info in sorted(parsed.items(), key=lambda kv: (SCENARIOS.index(kv[0][0]) if kv[0][0] in SCENARIOS else 99, kv[0][1])):
         sp = info["split"]
-        b_cli = sp["bootstrap"]["client"]
-        b_srv = sp["bootstrap"]["server"]
-        r1_cli = sp["r1.train"]["client"] + sp["r1.round_other"]["client"]
-        r1_srv = sp["r1.round_other"]["server"]
-        r2_cli = sp["r2.train"]["client"] + sp["r2.round_other"]["client"]
-        r2_srv = sp["r2.round_other"]["server"]
-        ev_r2 = sp["r2.eval"]["other"]
+        panel = info["panel"]
+        panel_rows = info["real_rows"]
+        cli_scale = (ALL_TRAIN_ROWS / panel_rows) if panel_rows > 0 else (FULL_CLIENTS / panel)
+        srv_scale = FULL_CLIENTS / panel
+
+        b_cli = sp["bootstrap"]["client"] * cli_scale
+        b_srv = sp["bootstrap"]["server"] * srv_scale
+        r1_cli = (sp["r1.train"]["client"] + sp["r1.round_other"]["client"]) * cli_scale
+        r1_srv = sp["r1.round_other"]["server"] * srv_scale
+        r2_cli = (sp["r2.train"]["client"] + sp["r2.round_other"]["client"]) * cli_scale
+        r2_srv = sp["r2.round_other"]["server"] * srv_scale
+        ev_r2 = sp["r2.eval"]["other"] * cli_scale
 
         if meth == "canperfl":
             # CANPerFL = 50 rounds FedAvg + 10 rounds local FT (r1 + 9*r2)
             fed = parsed.get((scen, "fedavg"))
             if fed:
                 fsp = fed["split"]
+                f_cli_scale = (ALL_TRAIN_ROWS / fed["real_rows"]) if fed["real_rows"] > 0 else (FULL_CLIENTS / fed["panel"])
+                f_srv_scale = FULL_CLIENTS / fed["panel"]
                 fed_cli = (
                     fsp["bootstrap"]["client"]
                     + (fsp["r1.train"]["client"] + fsp["r1.round_other"]["client"])
                     + 49 * (fsp["r2.train"]["client"] + fsp["r2.round_other"]["client"])
-                )
+                ) * f_cli_scale
                 fed_srv = (
                     fsp["bootstrap"]["server"]
                     + fsp["r1.round_other"]["server"]
                     + 49 * fsp["r2.round_other"]["server"]
-                )
+                ) * f_srv_scale
             else:
                 fed_cli = fed_srv = 0.0
             tot_cli = fed_cli + b_cli + r1_cli + 9 * r2_cli
@@ -250,19 +261,23 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
         out_rows.append({
             "scenario": scen,
             "method": meth,
-            "panel_clients": info["panel"],
-            "panel_train_rows": info["real_rows"],
+            "full_clients": FULL_CLIENTS,
+            "all_train_rows": ALL_TRAIN_ROWS,
+            "panel_clients": panel,
+            "panel_train_rows": panel_rows,
+            "client_scale": round(cli_scale, 6),
+            "server_scale": round(srv_scale, 6),
             "rounds": rounds_note,
-            "bootstrap_client_gflops": round(b_cli / G, 6),
+            "bootstrap_client_tflops": round(b_cli / T, 6),
             "bootstrap_server_gflops": round(b_srv / G, 6),
-            "r1_client_gflops": round(r1_cli / G, 6),
+            "r1_client_tflops": round(r1_cli / T, 6),
             "r1_server_gflops": round(r1_srv / G, 6),
-            "r2_client_gflops": round(r2_cli / G, 6),
+            "r2_client_tflops": round(r2_cli / T, 6),
             "r2_server_gflops": round(r2_srv / G, 6),
             "r50_client_tflops": round(tot_cli / T, 6),
             "r50_server_gflops": round(tot_srv / G, 6),
             "r50_total_tflops": round(tot_all / T, 6),
-            "eval_r2_gflops": round(ev_r2 / G, 6),
+            "eval_r2_tflops": round(ev_r2 / T, 6),
             "source": info["path"],
         })
 
