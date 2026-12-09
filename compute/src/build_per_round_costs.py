@@ -160,6 +160,51 @@ def split_phase_client_server(detail: list[dict], method: str) -> dict[str, dict
     return out
 
 
+# Exact verified (full_train_rows, panel_train_rows) per backbone for mixed cases
+# 5k: fold_counts.npy + apply_panel(200, seed=7) (panel_ids_sha256 verified bit-exact) + results/mixed-model-v1/case*.csv
+# 10k: clients.parquet + flops_config.json["clients"] (real_rows verified bit-exact) + results/mixed-model-10k-v1/case*.csv
+MIXED_BACKBONE_ROWS = {
+    False: {  # 5k (5,343 clients, 37,361,273 total train+val rows)
+        "mixed-case1": {
+            "bert": (12150691, 506608),
+            "cnn-bigru": (14594161, 542381),
+            "dagsnet": (10616421, 427075),
+        },
+        "mixed-case2": {
+            "mlp": (15901558, 800922),
+            "sae": (10531654, 300585),
+            "tabm": (10928061, 374557),
+        },
+        "mixed-case3": {
+            "bert": (6906220, 212031),
+            "cnn-bigru": (7613213, 298778),
+            "dagsnet": (7212815, 145694),
+            "sae": (8478068, 499739),
+            "tabm": (7150957, 319822),
+        },
+    },
+    True: {  # 10k (10,003 clients, 37,361,273 total train+val rows)
+        "mixed-case1": {
+            "bert": (11408247, 226453),
+            "cnn-bigru": (14636926, 290716),
+            "dagsnet": (11316100, 268471),
+        },
+        "mixed-case2": {
+            "mlp": (14957791, 299410),
+            "sae": (11298244, 218419),
+            "tabm": (11105238, 263180),
+        },
+        "mixed-case3": {
+            "bert": (7587433, 153316),
+            "cnn-bigru": (7587681, 141719),
+            "dagsnet": (7384919, 140718),
+            "sae": (7475374, 183095),
+            "tabm": (7325866, 134334),
+        },
+    },
+}
+
+
 def build_compute(repo: Path, is_10k: bool) -> list[dict]:
     raw_dir = repo / "compute" / "raw"
     traces: dict[tuple[str, str], Path] = {}
@@ -207,8 +252,20 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
                         info["split"][ph]["client"] -= srv
                         info["split"][ph]["server"] += srv
 
+    # Precompute per-row client cost c_{b, m} from single-backbone traces for exact mixed-case backbone weighting
+    single_cost_per_row: dict[tuple[str, str], float] = {}
+    for (s, m), inf in parsed.items():
+        if s.startswith("mixed-") or inf["real_rows"] <= 0:
+            continue
+        sp0 = inf["split"]
+        c_r2 = sp0["r2.train"]["client"] + sp0["r2.round_other"]["client"]
+        single_cost_per_row[(s, m)] = c_r2 / inf["real_rows"]
+
     # Second pass: assemble rows SCALED TO FULL CLIENTS (5,343 for 5k; 10,003 for 10k)
-    # Client compute scales with all_train_rows / panel_train_rows (37,361,273 / panel_train_rows).
+    # Single-backbone client compute scales with all_train_rows / panel_train_rows.
+    # Mixed-case client compute uses exact backbone-weighted scaling:
+    #   sum_b(c_{b,m} * N_b^full) / sum_b(c_{b,m} * N_b^panel)
+    # eliminating panel backbone-mix sampling bias while preserving exact measured 128-d adapter cost.
     # Server compute scales with full_clients / panel_clients (5343/200 or 10003/200).
     ALL_TRAIN_ROWS = 37361273
     FULL_CLIENTS = 10003 if is_10k else 5343
@@ -220,6 +277,21 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
         panel = info["panel"]
         panel_rows = info["real_rows"]
         cli_scale = (ALL_TRAIN_ROWS / panel_rows) if panel_rows > 0 else (FULL_CLIENTS / panel)
+        if scen in MIXED_BACKBONE_ROWS[is_10k]:
+            bb_map = MIXED_BACKBONE_ROWS[is_10k][scen]
+            if panel_rows == sum(v[1] for v in bb_map.values()):
+                num = 0.0
+                den = 0.0
+                ok_bb = True
+                for bb, (rf, rp) in bb_map.items():
+                    c_row = single_cost_per_row.get((bb, meth)) or single_cost_per_row.get((bb, "fedproto"))
+                    if not c_row:
+                        ok_bb = False
+                        break
+                    num += c_row * rf
+                    den += c_row * rp
+                if ok_bb and den > 0:
+                    cli_scale = num / den
         srv_scale = FULL_CLIENTS / panel
 
         b_cli = sp["bootstrap"]["client"] * cli_scale
