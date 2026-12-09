@@ -1,5 +1,10 @@
 # LESSONS — bài học kỹ thuật (dữ liệu, model, train, đánh giá, code)
 
+- 09/12 full-client FLOP scaling & server attribution (`compute/src/build_per_round_costs.py`, `compute/src/measure_server_fullscale.py`):
+  1. `FedTGP._server` và `V2X-HtFL._server` chia `bs = ceil(N_p / 20)` cho 100 server epoch → mạng `TGP`/`GlobalProto` luôn chạy cố định 2.000 bước/round (**$O(1)$**, không tăng theo $K$), chỉ `cdist`/`Pn @ gp.T` tăng $O(N_p)$. Nhân tuyến tính panel 200 lên full client phóng đại server FLOPs 5,5–16×; phải đo trực tiếp full `N_p` (5k `69.993`, 10k `106.975`) với `with counter.autograd():` (thiếu `counter.autograd()` bỏ sót toàn bộ backward trên thread CUDA, luôn kiểm chéo bằng `panel_check`).
+  2. Mixed-case panel 200 phân tầng theo kích thước xe nhưng không phân tầng theo backbone ⇒ `5k mixed-case3` chỉ có 44,5% dòng rơi vào 3 backbone nặng (thực tế 58,2%), gây bias −24% khi nhân 1 hệ số chung. Phải dùng hệ số trọng số backbone $\sum_b c_{b,m} N_b^{\text{full}} / \sum_b c_{b,m} N_b^{\text{panel}}$ (giảm sai số dư xuống <1–2% và giữ nguyên chi phí adapter 128-d đo thực tế).
+  3. Trong trace `round_other`, `TinyProto`/`FedTGP`/`V2X-HtFL` (`client.prototype_forward`) và `PerFed-SKD` (client selection forward chưa gắn nhãn `client.*`) chứa lượng lớn FLOP của **client**, còn 10k single-backbone và `AFPHA` thiếu tag `server.*` khiến op aggregation rơi vào `unattributed` (`Server GFLOPs = 0`). Phải phân rạch client/server ở mức op trong `detail`, không gộp nguyên `round_other` là server.
+
 - 05/12 eval CPU trên i5-12500H, DAGSNet V2X s43 R50, 4 model × 8.195 dòng test thật: G=1, B=1.024, 2 luồng đạt
   14,5k cặp/s (2,7× so G=2, B=4.096, 2 luồng), CM trùng trên panel. MLP fixture đạt 4,87M cặp/s với
   G=4, B=2.048, 4 luồng (1,7×), CM trùng. Đo shard full-test ở CPU đích trước khi chốt cấu hình. Tổng L1 của chênh CM

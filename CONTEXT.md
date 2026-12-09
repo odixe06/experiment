@@ -26,8 +26,12 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT
   - Compute: **chỉ FLOP** (đếm op), bỏ GPU-time vì khác phần cứng; job không vừa GPU local thì đếm trên Kaggle.
 - Task < 1 h chạy local (RTX 3050 4 GB, env conda `nckh`); task dài chạy Kaggle (account ở `~/.kaggle/accounts`, quota live).
 
-## Trạng thái — 08/12/2026 (+07)
+## Trạng thái — 09/12/2026 (+07)
 
+- **09/12 đồng nhất 5k/10k + compute/comm per-round full-client:**
+  - Push toàn bộ file profiler gốc g1 vào `compute/raw/` + `experiment_manifest.json` (5k: 141 `*.count.json`; 10k: 106 `*.count.json` + 17 mixed `flops.json`). Đồng nhất cấu trúc 2 repo (xóa `CLAUDE.md` ở 10k, dời file cũ trong `10k/results/` sang `artifacts/10k-results/` và `archive/results-legacy/`, thêm `10k/results/scenarios.json` và `10k/compute/README.md`).
+  - Dựng bảng per-round full-client: `compute/results/per-round-compute.csv` (scale client theo dòng/trọng số backbone cho mixed, đo trực tiếp full-scale server `FedTGP`/`V2X-HtFL` tại `N_p = 69.993` / `106.975` bằng `compute/src/measure_server_fullscale.py`, sửa triệt để lỗi `Server GFLOPs = 0` và `Unattributed`), `results/per-round-communication-{summary,seeds}.csv`.
+  - Google Drive (`1AHt-h76DmJIgqMSqgzP2pvSXqT2FZ0jR`): cập nhật đè `5k/10k - 03. Compute` sang full-client; thêm 4 file 9-sheet đồng nhất `5k/10k - 04. Per-round Compute` & `05. Per-round Communication`.
 - **10k — HOÀN TẤT 100%** (repo `experiment_10k_clients`): 297/297 baseline + 27/27 MobiHet DT, checkpoint 333/333, FLOP g1 84/84 + 15/15 + 9/9,
   payload 90/90, hồ sơ run 324/324, Release `results-10k-final`. Reorg đợt 3 xong.
 - **5k:** điểm cuối, biểu đồ 50 round, payload, NB/NC, checkpoint 423/423 VERIFIED, hồ sơ run 423/423 (405 FL + 18 Centralized; 5 file như nhau, `rounds.jsonl` trong Git) — XONG.

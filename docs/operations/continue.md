@@ -1,4 +1,4 @@
-# Bàn giao 5k + 10k — 08/12/2026 (+07): compute 9/9, reorg đợt 3 xong, eval tạm dừng, Release `5k-eval-result`
+# Bàn giao 5k + 10k — 09/12/2026 (+07): đồng nhất cấu trúc 5k/10k, raw compute g1, per-round cost full-client & Drive
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md),
@@ -6,6 +6,21 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 [06/12 18:50](../../archive/docs/continue-20261206-1850-before-stop.md).
 
 **Owner 08/12: kernel compute cuối đã xong → không push thêm kernel nào; chỉ pull kernel CPU đã chạy và chốt số.**
+
+## Đã chốt 09/12
+
+- **Raw profiler g1 trong Git (`compute/raw/`):**
+  - 5k (`8f19db2`): 141 `*.count.json` (6 single × 19 + 3 mixed × 9) + `experiment_manifest.json`.
+  - 10k (`b74a198`): 106 `*.count.json` + 17 `mixed-baselines/*/flops.json` + `experiment_manifest.json`.
+- **Đồng nhất cấu trúc 2 repo (`e013cf3` ở 10k):** xóa `CLAUDE.md` ở 10k; dời `10k/results/artifacts/` → `artifacts/10k-results/`, `results/{communication,mixed-model-v1,10k-*}` → `archive/results-legacy/`; thêm `results/scenarios.json`, `compute/README.md`, commit `ablation/{results.csv,communication.csv}` và `compute/results/10k-mobihet-ablation-compute.csv`. Bỏ qua `eval_client/` ở 10k.
+- **Tái dựng per-round Compute & Communication full-client (`compute/src/build_per_round_costs.py`, 5k `9ef01a0`, 10k `d84ac7b`):**
+  - Sửa lỗi `Server GFLOPs = 0` / `Unattributed` (10k single-backbone + `AFPHA` thiếu tag `server.*`; `PerFed-SKD` client selection forward tách về Client).
+  - Mixed case dùng hệ số scale trọng số backbone ($\sum_b c_{b,m} N_b^{\text{full}} / \sum_b c_{b,m} N_b^{\text{panel}}$, khớp `panel_ids_sha256` & `real_rows` bit-exact) — khử hoàn toàn bias −24% ở `5k mixed-case3` (dư <1%).
+  - **Đo trực tiếp full-scale server FLOPs cho `FedTGP` và `V2X-HtFL`** trên RTX 3050 (`compute/src/measure_server_fullscale.py` → `compute/raw/server-fullscale-measured.json`, `N_p = 69.993` cho 5k và `106.975` cho 10k, đủ `d ∈ {16, 32, 64, 128, 256}`, kiểm chéo `panel_check` khớp 99,5–99,8%), loại bỏ lỗi phóng đại 5,5–16× khi nhân tuyến tính phần $O(1)$ của `TGP`/`GlobalProto`.
+  - Xuất `compute/results/per-round-compute.csv`, `results/per-round-communication-summary.csv`, `results/per-round-communication-seeds.csv` ở cả 2 repo.
+- **Cập nhật Google Drive (`1AHt-h76DmJIgqMSqgzP2pvSXqT2FZ0jR`):**
+  - Patch đè đúng file ID: `5k - 03. Compute` (`16pDOg2dNVHa_We_OC-w9ueIuuIaWnH9UetSjgkyb8Xs`, full 5.343 client) và `10k - 03. Compute` (`1mLkywJ6byDIFnzjT1HMcx8c5KTgWMOxO6T9rOGV3xqk`, full 10.003 client).
+  - Thêm 4 file 9-sheet định dạng đồng nhất: `5k - 04. Per-round Compute` (`1idya0ftiyFsOX19gDV1RMNhITST2mK2rIfQs8ssNkE0`), `5k - 05. Per-round Communication` (`1cUwhzwC0IRv6S5plkPPcHfdMYTchd9bh4Y0TOGs2k_k`), `10k - 04. Per-round Compute` (`1d1CMcLcPVos17IsV8n7zEwCAU4xnNLemZ1KwgW_sIPA`), `10k - 05. Per-round Communication` (`1HvMONp_kgFiq0M8pdpj3tlQ42TOleT2gwmiMDigr0wI`).
 
 ## Đã chốt 08/12
 

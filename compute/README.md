@@ -4,6 +4,11 @@ Owner 19/11/2026 (repo `../mobihet`, [harness gốc](../../mobihet/docs/research
 cho mọi phương pháp. Owner 20/11: **chỉ dùng FLOP** (số op), bỏ GPU-time vì phụ thuộc phần cứng; job không vừa GPU local (4 GB)
 thì đếm trên Kaggle T4 (cùng counter ⇒ cùng số op).
 
+## Bảng per-round full-client & trace gốc (09/12)
+
+- `compute/raw/`: 141 trace profiler gốc g1 (`*.count.json`), `experiment_manifest.json`, và `server-fullscale-measured.json` (đo trực tiếp full-scale `_server(P, y)` của `FedTGP` và `V2X-HtFL` tại `N_p = 69.993` bằng `compute/src/measure_server_fullscale.py`).
+- [compute/results/per-round-compute.csv](results/per-round-compute.csv): bảng per-round (`bootstrap`, `R1`, `R2..R50`, tổng 50R) tách riêng **Client** vs **Server**, scale lên **full 5.343 client (`37.361.273` dòng)** — single-backbone nhân theo số dòng, mixed case dùng hệ số trọng số backbone, server tuyến tính nhân `5343/200`, riêng `FedTGP`/`V2X-HtFL` dùng số đo trực tiếp full-scale. Sinh lại: `python compute/src/build_per_round_costs.py --repo .`.
+
 ## Đọc bảng
 
 - `compute.csv` dùng quy ước g1 (`group_rows` 64) cho **cả 9 kịch bản** (chốt 08/12; CNN-BiGRU NILM-FL cuối cùng từ `levanloc1806/willow-ferry/1`). `compute-detail.csv` lưu FLOP công thức, phần số học ước tính, công việc phần tử, attribution, nguồn và trạng thái kiểm chứng.
