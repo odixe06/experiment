@@ -205,6 +205,19 @@ MIXED_BACKBONE_ROWS = {
 }
 
 
+SCEN_PROTO_DIM = {
+    "sae": "16",
+    "tabm": "32",
+    "mlp": "32",
+    "bert": "64",
+    "cnn-bigru": "128",
+    "mixed-case1": "128",
+    "mixed-case2": "128",
+    "mixed-case3": "128",
+    "dagsnet": "256",
+}
+
+
 def build_compute(repo: Path, is_10k: bool) -> list[dict]:
     raw_dir = repo / "compute" / "raw"
     traces: dict[tuple[str, str], Path] = {}
@@ -267,6 +280,11 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
     #   sum_b(c_{b,m} * N_b^full) / sum_b(c_{b,m} * N_b^panel)
     # eliminating panel backbone-mix sampling bias while preserving exact measured 128-d adapter cost.
     # Server compute scales with full_clients / panel_clients (5343/200 or 10003/200).
+    # Load directly measured full-scale server FLOPs for FedTGP and V2X-HtFL
+    # (TGP/GlobalProto runs fixed 2,000 steps/round = O(1), while cdist/matmul scales O(N_p))
+    srv_meas_path = raw_dir / "server-fullscale-measured.json"
+    srv_meas = json.loads(srv_meas_path.read_text())["measurements"]["10k_full" if is_10k else "5k_full"] if srv_meas_path.exists() else {}
+
     ALL_TRAIN_ROWS = 37361273
     FULL_CLIENTS = 10003 if is_10k else 5343
     G = 1e9
@@ -297,9 +315,16 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
         b_cli = sp["bootstrap"]["client"] * cli_scale
         b_srv = sp["bootstrap"]["server"] * srv_scale
         r1_cli = (sp["r1.train"]["client"] + sp["r1.round_other"]["client"]) * cli_scale
-        r1_srv = sp["r1.round_other"]["server"] * srv_scale
         r2_cli = (sp["r2.train"]["client"] + sp["r2.round_other"]["client"]) * cli_scale
-        r2_srv = sp["r2.round_other"]["server"] * srv_scale
+        if meth in ("fedtgp", "v2x_htfl") and meth in srv_meas and scen in SCEN_PROTO_DIM:
+            dim = SCEN_PROTO_DIM[scen]
+            direct_srv_ops = float(srv_meas[meth][dim]["total_ops_per_round"])
+            r1_srv = direct_srv_ops
+            r2_srv = direct_srv_ops
+            srv_scale = 1.0  # directly measured at full N_p
+        else:
+            r1_srv = sp["r1.round_other"]["server"] * srv_scale
+            r2_srv = sp["r2.round_other"]["server"] * srv_scale
         ev_r2 = sp["r2.eval"]["other"] * cli_scale
 
         if meth == "canperfl":

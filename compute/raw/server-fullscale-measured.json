@@ -1,0 +1,206 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "measurements": {
+    "5k_full": {
+      "n_protos": 69993,
+      "fedtgp": {
+        "16": {
+          "formula_ops": 7265603584,
+          "arithmetic_ops": 1460046544,
+          "total_ops_per_round": 8725650128,
+          "gflops_per_round": 8.725650128
+        },
+        "32": {
+          "formula_ops": 14727847936,
+          "arithmetic_ops": 1688216288,
+          "total_ops_per_round": 16416064224,
+          "gflops_per_round": 16.416064224
+        },
+        "64": {
+          "formula_ops": 30242258944,
+          "arithmetic_ops": 2144555776,
+          "total_ops_per_round": 32386814720,
+          "gflops_per_round": 32.38681472
+        },
+        "128": {
+          "formula_ops": 63630770176,
+          "arithmetic_ops": 3057234752,
+          "total_ops_per_round": 66688004928,
+          "gflops_per_round": 66.688004928
+        },
+        "256": {
+          "formula_ops": 139846549504,
+          "arithmetic_ops": 4882592704,
+          "total_ops_per_round": 144729142208,
+          "gflops_per_round": 144.729142208
+        }
+      },
+      "v2x_htfl": {
+        "16": {
+          "formula_ops": 7576956928,
+          "arithmetic_ops": 916628306,
+          "total_ops_per_round": 8493585234,
+          "gflops_per_round": 8.493585234
+        },
+        "32": {
+          "formula_ops": 15743836160,
+          "arithmetic_ops": 937173170,
+          "total_ops_per_round": 16681009330,
+          "gflops_per_round": 16.68100933
+        },
+        "64": {
+          "formula_ops": 33847361536,
+          "arithmetic_ops": 978262898,
+          "total_ops_per_round": 34825624434,
+          "gflops_per_round": 34.825624434
+        },
+        "128": {
+          "formula_ops": 77133479936,
+          "arithmetic_ops": 1060442354,
+          "total_ops_per_round": 78193922290,
+          "gflops_per_round": 78.19392229
+        },
+        "256": {
+          "formula_ops": 192021987328,
+          "arithmetic_ops": 1224801266,
+          "total_ops_per_round": 193246788594,
+          "gflops_per_round": 193.246788594
+        }
+      }
+    },
+    "10k_full": {
+      "n_protos": 106975,
+      "fedtgp": {
+        "16": {
+          "formula_ops": 11052560384,
+          "arithmetic_ops": 2229863856,
+          "total_ops_per_round": 13282424240,
+          "gflops_per_round": 13.28242424
+        },
+        "32": {
+          "formula_ops": 22301761536,
+          "arithmetic_ops": 2576967712,
+          "total_ops_per_round": 24878729248,
+          "gflops_per_round": 24.878729248
+        },
+        "64": {
+          "formula_ops": 45390086144,
+          "arithmetic_ops": 3271175424,
+          "total_ops_per_round": 48661261568,
+          "gflops_per_round": 48.661261568
+        },
+        "128": {
+          "formula_ops": 93926424576,
+          "arithmetic_ops": 4659590848,
+          "total_ops_per_round": 98586015424,
+          "gflops_per_round": 98.586015424
+        },
+        "256": {
+          "formula_ops": 200437858304,
+          "arithmetic_ops": 7436421696,
+          "total_ops_per_round": 207874280000,
+          "gflops_per_round": 207.87428
+        }
+      },
+      "v2x_htfl": {
+        "16": {
+          "formula_ops": 11363913728,
+          "arithmetic_ops": 1393622142,
+          "total_ops_per_round": 12757535870,
+          "gflops_per_round": 12.75753587
+        },
+        "32": {
+          "formula_ops": 23317749760,
+          "arithmetic_ops": 1417717278,
+          "total_ops_per_round": 24735467038,
+          "gflops_per_round": 24.735467038
+        },
+        "64": {
+          "formula_ops": 48995188736,
+          "arithmetic_ops": 1465907550,
+          "total_ops_per_round": 50461096286,
+          "gflops_per_round": 50.461096286
+        },
+        "128": {
+          "formula_ops": 107429134336,
+          "arithmetic_ops": 1562288094,
+          "total_ops_per_round": 108991422430,
+          "gflops_per_round": 108.99142243
+        },
+        "256": {
+          "formula_ops": 252613296128,
+          "arithmetic_ops": 1755049182,
+          "total_ops_per_round": 254368345310,
+          "gflops_per_round": 254.36834531
+        }
+      }
+    },
+    "panel_check": {
+      "n_protos": 2670,
+      "fedtgp": {
+        "16": {
+          "formula_ops": 371728384,
+          "arithmetic_ops": 58650976,
+          "total_ops_per_round": 430379360,
+          "gflops_per_round": 0.43037936
+        },
+        "32": {
+          "formula_ops": 940097536,
+          "arithmetic_ops": 70309952,
+          "total_ops_per_round": 1010407488,
+          "gflops_per_round": 1.010407488
+        },
+        "64": {
+          "formula_ops": 2666758144,
+          "arithmetic_ops": 93627904,
+          "total_ops_per_round": 2760386048,
+          "gflops_per_round": 2.760386048
+        },
+        "128": {
+          "formula_ops": 8479768576,
+          "arithmetic_ops": 140263808,
+          "total_ops_per_round": 8620032384,
+          "gflops_per_round": 8.620032384
+        },
+        "256": {
+          "formula_ops": 29544546304,
+          "arithmetic_ops": 233535616,
+          "total_ops_per_round": 29778081920,
+          "gflops_per_round": 29.77808192
+        }
+      },
+      "v2x_htfl": {
+        "16": {
+          "formula_ops": 683081728,
+          "arithmetic_ops": 48296252,
+          "total_ops_per_round": 731377980,
+          "gflops_per_round": 0.73137798
+        },
+        "32": {
+          "formula_ops": 1956085760,
+          "arithmetic_ops": 62378108,
+          "total_ops_per_round": 2018463868,
+          "gflops_per_round": 2.018463868
+        },
+        "64": {
+          "formula_ops": 6271860736,
+          "arithmetic_ops": 90541820,
+          "total_ops_per_round": 6362402556,
+          "gflops_per_round": 6.362402556
+        },
+        "128": {
+          "formula_ops": 21982478336,
+          "arithmetic_ops": 146869244,
+          "total_ops_per_round": 22129347580,
+          "gflops_per_round": 22.12934758
+        },
+        "256": {
+          "formula_ops": 81719984128,
+          "arithmetic_ops": 259524092,
+          "total_ops_per_round": 81979508220,
+          "gflops_per_round": 81.97950822
+        }
+      }
+    }
+  }
+}
