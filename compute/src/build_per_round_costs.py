@@ -60,16 +60,15 @@ def parse_count_filename(fn: str) -> tuple[str | None, str | None]:
     return scen, meth
 
 
-def parse_mixed_flops_dirname(dn: str) -> tuple[str | None, str | None]:
-    # mix128-10k-case1-fedproto-s42-g1-flops (skip g1a4 retry unless primary missing)
-    if "g1a4" in dn:
-        return None, None
-    m = re.match(r"^mix128-10k-(case[123])-(.+)-s42-g1-flops$", dn)
+def parse_mixed_flops_dirname(dn: str) -> tuple[str | None, str | None, bool]:
+    # mix128-10k-case1-fedproto-s42-g1-flops or mix128-10k-case1-v2x-htfl-s42-g1a4-flops
+    m = re.match(r"^mix128-10k-(case[123])-(.+)-s42-(g1a4|g1)-flops$", dn)
     if not m:
-        return None, None
+        return None, None, False
     scen = f"mixed-{m.group(1)}"
     meth = METHOD_ALIASES.get(m.group(2), m.group(2))
-    return scen, meth
+    is_a4 = m.group(3) == "g1a4"
+    return scen, meth, is_a4
 
 
 def split_phase_client_server(detail: list[dict], method: str) -> dict[str, dict[str, float]]:
@@ -229,10 +228,17 @@ def build_compute(repo: Path, is_10k: bool) -> list[dict]:
 
     mixed_dir = raw_dir / "mixed-baselines"
     if mixed_dir.is_dir():
+        mixed_candidates: dict[tuple[str, str], list[tuple[bool, Path]]] = defaultdict(list)
         for p in sorted(mixed_dir.glob("*/flops.json")):
-            scen, meth = parse_mixed_flops_dirname(p.parent.name)
+            scen, meth, is_a4 = parse_mixed_flops_dirname(p.parent.name)
             if scen and meth:
-                traces[(scen, meth)] = p
+                d = json.loads(p.read_text())
+                if d.get("status") == "done":
+                    mixed_candidates[(scen, meth)].append((is_a4, p))
+        for key, cands in mixed_candidates.items():
+            # Prefer official g1a4 when available and done
+            cands.sort(key=lambda x: (1 if x[0] else 0))
+            traces[key] = cands[-1][1]
 
     # First pass: compute raw phase splits
     parsed: dict[tuple[str, str], dict] = {}
