@@ -18,29 +18,25 @@ Không link GitHub Release/Zenodo trong repo hay bài báo (owner 12/12).
 - Token `~/.config/zenodo/token` (scope `deposit:write`, id 557677 "mobihet-checkpoint-mirror"). Không in token.
 - Script `~/project/MobiHet-release-stage/zenodo-mirror.py` (`plan` / `run --workers N` / `status`), state ở `zenodo/`
   (`plan.json` 22 record, `records.json`, `receipts/<asset>.json`). Asset có receipt = đã kiểm size+md5 trên Zenodo → bỏ qua khi chạy lại.
-- Tiến độ lúc dừng: MIRRORED_AT_STOP. Record part 1 = deposit 25119508.
-- Cấu hình nhanh nhất (Ethernet 1 Gbps, trần upload ~274 Mbit/s): `MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 --workers 28` → ~238 Mbit/s, ~8 h/794 GiB.
-- Chạy tiếp:
-  ```bash
-  cd ~/project/MobiHet-release-stage
-  ~/.codex/skills/codex-long-jobs/scripts/codex-long-jobs start --name mobihet-zenodo-mirror-803g-r2 \
-    --delivery event-only --no-desktop-notify --viewer none --success-pattern ZENODO_MIRROR_VERIFIED -- \
-    env MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py run --workers 28
-  /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py status
-  ```
-  Đích: `ZENODO_MIRROR_VERIFIED 1502`. NVMe phải còn >8 GiB (disk guard), temp ở `zenodo-tmp/`.
-- Cách dừng an toàn đã dùng: `mv ~/.config/gh/hosts.yml{,.drain-paused}` → download mới lỗi ngay, upload dở chạy nốt → trả lại file.
-  Nếu `gh auth status` báo chưa login: `mv ~/.config/gh/hosts.yml.drain-paused ~/.config/gh/hosts.yml`.
+- Record part 1 = deposit 25119508. Cấu hình nhanh nhất (Ethernet 1 Gbps, trần ~274 Mbit/s): `MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 --workers 28`.
 
-**Sau 1502 asset (794 GiB), còn lại:**
-1. Dựng 220 run chưa có trên GitHub Release (`check-release-coverage.py`: 5k dagsnet 31, 5k mixed-case1/2/3 24×3, 10k dagsnet 22,
-   10k mixed-case1 22, 5k bert 15, 5k cnn-bigru/mlp/sae/tabm 12×4, 10k mixed-case3 8, 10k cnn-bigru 2) + 5 asset `starter`.
-   Job GitHub cũ liệt kê ở `paused-for-zenodo-switch-dec12.json` (staging `nvme-split-stage/` 146 GB + ORICO giữ lại cho bước này).
-   Mixed baselines chạy tuần tự bằng `mixed-baselines-chain-dec12.sh` (≤2 job mixed song song, 15 GB RAM). Bỏ qua G0.
-2. `zenodo-mirror.py plan` (nối asset mới) → `run`.
-3. Xong hết: hỏi owner trước khi xóa `nvme-split-stage/`, `5k-personal-restored/`, ORICO `MobiHet-release-stage/*`.
+**Luồng tự động đang chạy (owner 12/12 22:00: dựng nốt run đã tải state, push hết lên Zenodo, xóa staging):**
+1. 11 job dựng (`paused-for-zenodo-switch-dec12.json`, chạy lại bằng job cùng tên) + guard `inprogress-guard.py`
+   (job `mobihet-inprogress-guard`, log `inprogress-guard.log`): mỗi job chỉ được làm run đang dở; nhắc run mới → bị hủy (`CANCELLED_NEW_RUN`).
+2. `finish-dec12.sh` (job `mobihet-finish-dec12`, log `finish-dec12.log`): chờ `GUARD_DONE` → coverage → xóa `nvme-split-stage/*` + staging ORICO
+   → `zenodo-mirror.py plan` (nối asset mới) → `run`. Đích `ZENODO_MIRROR_VERIFIED <n>`.
+- Lệnh mirror tay: `cd ~/project/MobiHet-release-stage && env MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py run --workers 28`; xem `... zenodo-mirror.py status`.
+- Máy tắt giữa chừng: chạy lại `finish-dec12.sh` (bỏ dòng chờ pid 20790) hoặc thẳng lệnh `run`; receipt giữ chỗ đã xong.
+- Run chưa từng tải state (≈200, xem `check-release-coverage.py`) **không** dựng trong đợt này.
 
-Ghi chú: release body GitHub ghi "828 official runs" (đúng 774), index JSON cũ — owner chọn kệ (release draft, đã dừng).
+**Dọn 12/12:** đã xóa local `mobihet` (Git + Release `runs-20261204`, `archive-ssd-20261205`, draft `local-only-20261212` 50.393 file;
+khôi phục theo `docs/operations/release-restore.md` repo mobihet), `MobiHet-Public-stage.*`, `MobiHet-code.zip`.
+`mobihet-features` + `MobiHet-configs.Z1ADrZ` đã xóa rồi **phải khôi phục** (pipeline đọc `data/v4-scaled*` và `runtime/`) —
+xóa lại sau khi mirror xong (data có ở DVC OneDrive `NCKH/veremi_build/mobihet-features/dvc-storage`, configs = MobiHet-Public `89dd648`).
+Chưa đụng ORICO `experiment-data/` (63 GB, staging cũ của experiment/10k) — chờ owner.
+Swap: owner tự gỡ `/swapfile-mobihet-24g` (sudo) để về 8 GB.
+
+Ghi chú: release body GitHub ghi "828 official runs" (đúng 774), index JSON cũ — owner chọn kệ.
 
 ## Đã chốt 09/12
 
