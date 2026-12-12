@@ -11,6 +11,8 @@ phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT
 
 ## Quyết định owner
 
+- 12/12: Loại checkpoint ablation G0 khỏi artifact hội nghị trên `MobiHet-Public`. Phạm vi checkpoint suy luận chính thức còn 774 run. Giữ ledger gốc để truy vết kết quả nội bộ.
+
 - 29/10: protocol chung ([protocol](docs/research/protocol.md)): 50 round, mọi client mỗi round, 1 epoch local trên fold train + val,
   batch 64, AdamW cosine 1e-3 → 1e-5; headline r50; model toàn cục chấm toàn test, model riêng chấm test của chính xe. Đủ 10 metric.
 - 20/11 (gộp repo, phiên này):

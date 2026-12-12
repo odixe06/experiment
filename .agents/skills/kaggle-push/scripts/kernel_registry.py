@@ -159,8 +159,11 @@ def _latest_versions(rows):
 def query(owner, exacts):
     """Status for exact refs of one owner, run under that owner's saved credentials. Returns {exact: STATUS}."""
     script = Path(__file__).resolve()
-    p = subprocess.run([sys.executable, str(KAGGLE_AS), owner, "--", sys.executable, str(script), "_query", *exacts],
-                       capture_output=True, text=True, timeout=60 + 3 * len(exacts))
+    try:
+        p = subprocess.run([sys.executable, str(KAGGLE_AS), owner, "--", sys.executable, str(script), "_query", *exacts],
+                           capture_output=True, text=True, timeout=60 + 3 * len(exacts))
+    except subprocess.TimeoutExpired:
+        return {e: "QUERY_ERROR" for e in exacts}
     try:
         return json.loads(p.stdout.strip().splitlines()[-1])
     except (IndexError, ValueError):

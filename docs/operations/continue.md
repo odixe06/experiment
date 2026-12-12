@@ -1,4 +1,4 @@
-# Bàn giao 5k + 10k — 09/12/2026 (+07): đồng nhất cấu trúc 5k/10k, raw compute g1, per-round cost full-client & Drive
+# Bàn giao 5k + 10k — 12/12/2026 (+07): checkpoint MobiHet-Public → Zenodo đang dở; trước đó 09/12 đồng nhất 5k/10k, raw compute g1, per-round cost
 
 Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clients (10.003 subclient); ../mobihet giữ ledger DT 5k.
 Đọc [CONTEXT](../../CONTEXT.md), [LESSONS](../../LESSONS.md), [bài học vận hành](lessons.md), [protocol](../research/protocol.md),
@@ -6,6 +6,41 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 [06/12 18:50](../../archive/docs/continue-20261206-1850-before-stop.md).
 
 **Owner 08/12: kernel compute cuối đã xong → không push thêm kernel nào; chỉ pull kernel CPU đã chạy và chốt số.**
+
+## ĐANG DỞ 12/12 — checkpoint `MobiHet-Public` → Zenodo (tạm dừng để tắt máy)
+
+Repo anonymous https://anonymous.4open.science/r/MobiHet-Public-F8D3/ (nguồn `huuquyen2606/MobiHet-Public`) **đã xong**:
+commit `aed1943` (Anonymous `<anonymous@example.invalid>`, không trailer) bỏ comment nội bộ; anonymous.4open.science
+khớp 320/320 file HEAD, 0 leak (tên Kaggle, email, odixe/huuquyen, `/home/`, tiếng Việt). README giữ nguyên.
+Không link GitHub Release/Zenodo trong repo hay bài báo (owner 12/12).
+
+**Zenodo (owner 12/12):** chỉ đẩy checkpoint lên Zenodo, **giữ draft, creator "Anonymous"**, không nhắc trong bài.
+- Token `~/.config/zenodo/token` (scope `deposit:write`, id 557677 "mobihet-checkpoint-mirror"). Không in token.
+- Script `~/project/MobiHet-release-stage/zenodo-mirror.py` (`plan` / `run --workers N` / `status`), state ở `zenodo/`
+  (`plan.json` 22 record, `records.json`, `receipts/<asset>.json`). Asset có receipt = đã kiểm size+md5 trên Zenodo → bỏ qua khi chạy lại.
+- Tiến độ lúc dừng: MIRRORED_AT_STOP. Record part 1 = deposit 25119508.
+- Cấu hình nhanh nhất (Ethernet 1 Gbps, trần upload ~274 Mbit/s): `MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 --workers 28` → ~238 Mbit/s, ~8 h/794 GiB.
+- Chạy tiếp:
+  ```bash
+  cd ~/project/MobiHet-release-stage
+  ~/.codex/skills/codex-long-jobs/scripts/codex-long-jobs start --name mobihet-zenodo-mirror-803g-r2 \
+    --delivery event-only --no-desktop-notify --viewer none --success-pattern ZENODO_MIRROR_VERIFIED -- \
+    env MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py run --workers 28
+  /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py status
+  ```
+  Đích: `ZENODO_MIRROR_VERIFIED 1502`. NVMe phải còn >8 GiB (disk guard), temp ở `zenodo-tmp/`.
+- Cách dừng an toàn đã dùng: `mv ~/.config/gh/hosts.yml{,.drain-paused}` → download mới lỗi ngay, upload dở chạy nốt → trả lại file.
+  Nếu `gh auth status` báo chưa login: `mv ~/.config/gh/hosts.yml.drain-paused ~/.config/gh/hosts.yml`.
+
+**Sau 1502 asset (794 GiB), còn lại:**
+1. Dựng 220 run chưa có trên GitHub Release (`check-release-coverage.py`: 5k dagsnet 31, 5k mixed-case1/2/3 24×3, 10k dagsnet 22,
+   10k mixed-case1 22, 5k bert 15, 5k cnn-bigru/mlp/sae/tabm 12×4, 10k mixed-case3 8, 10k cnn-bigru 2) + 5 asset `starter`.
+   Job GitHub cũ liệt kê ở `paused-for-zenodo-switch-dec12.json` (staging `nvme-split-stage/` 146 GB + ORICO giữ lại cho bước này).
+   Mixed baselines chạy tuần tự bằng `mixed-baselines-chain-dec12.sh` (≤2 job mixed song song, 15 GB RAM). Bỏ qua G0.
+2. `zenodo-mirror.py plan` (nối asset mới) → `run`.
+3. Xong hết: hỏi owner trước khi xóa `nvme-split-stage/`, `5k-personal-restored/`, ORICO `MobiHet-release-stage/*`.
+
+Ghi chú: release body GitHub ghi "828 official runs" (đúng 774), index JSON cũ — owner chọn kệ (release draft, đã dừng).
 
 ## Đã chốt 09/12
 
