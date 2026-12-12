@@ -16,6 +16,19 @@ kích thước + SHA-256 (asset đổi tên 04/12 vẫn khớp theo byte); ô ch
   state cuối phiên lên Release khi báo `NEEDS_CONTINUATION` (receipt `runs/rerun-dec04/receipts/<cell>-rNNN.json`) trước khi push nối.
   DAGSNet APFed s42 `dinhan25/willow-forge/1` bị SIGKILL lúc ghi state R50 nên không có state; lịch sử `models/` đã lưu.
 
+## Dọn ORICO `experiment-data/` — 13/12/2026
+
+Đã xóa toàn bộ `/run/media/odixe/ORICO/experiment-data/` (8.961 file, ~65 GB; staging cũ experiment + 10k) sau khi đối chiếu SHA-256:
+- 551 file (state/checkpoint lớn) khớp digest asset Release hoặc SHA trong manifest Release của `odixe06/experiment`,
+  `dangvanhoang1711/experiment_10k_clients`, `odixe06/mobihet`.
+- 6 bundle relay Kaggle (`relay-bert-dt-s4{1,3}-*/dataset/relay.tar`, `dt-continuation-20261203/relay-*/resume.bin`) = gói lại
+  file trong `tree/` hoặc state parent đã có backup → bỏ.
+- 8.405 file còn lại (round json, `cms_r*.npz`, log, config, provenance; 3,5 GB) gói vào **draft** release
+  `orico-experiment-data-20261213` của `odixe06/experiment` (repo public → giữ draft): `orico-experiment-data-20261213.tar.zst.part000..001`,
+  `.sha256` (SHA từng file, đường dẫn tương đối gốc `experiment-data/`), `parts.sha256`. Digest part khớp GitHub; `tar -t` đủ 8.405.
+  Khôi phục: `cat orico-experiment-data-20261213.tar.zst.part* | zstd -dc | tar -x -C <đích>`.
+- Biên nhận local (gitignore): `runs/orico-experiment-data-cleanup-20261213/{all-files.sha256,match.txt}`.
+
 ## GitHub Releases 5k — snapshot 29/11/2026
 
 - Owner chọn [GitHub Releases công khai của experiment](https://github.com/odixe06/experiment/releases)

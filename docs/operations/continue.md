@@ -7,7 +7,7 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 
 **Owner 08/12: kernel compute cuối đã xong → không push thêm kernel nào; chỉ pull kernel CPU đã chạy và chốt số.**
 
-## ĐANG DỞ 12–13/12 — checkpoint `MobiHet-Public`: build xong, Zenodo mirror TẠM DỪNG
+## ĐANG DỞ 13/12 — checkpoint `MobiHet-Public`: build xong, Zenodo mirror chạy dở (nối lại bằng receipt)
 
 Repo anonymous https://anonymous.4open.science/r/MobiHet-Public-F8D3/ (nguồn `huuquyen2606/MobiHet-Public`) **đã xong**:
 commit `aed1943` (Anonymous `<anonymous@example.invalid>`, không trailer) bỏ comment nội bộ; anonymous.4open.science
@@ -21,19 +21,30 @@ Dựng checkpoint suy luận → upload draft release 477955102 / 478641572, ver
 - Lọc run: env `MOBIHET_ONLY="method:seed,..."` (4 script export/audit, bản gốc `.bak` ở scratchpad đã mất — diff bằng git nếu cần). Guard `inprogress-guard.py` bỏ.
 - Job codex-long-jobs cũ hiện `status=running` nhưng không còn process — record cũ, kệ.
 
-**Zenodo — TẠM DỪNG, chỉ chạy lại khi owner yêu cầu (owner 12/12).** Draft, creator "Anonymous", không nhắc trong bài.
-- Đã mirror 206/1502 asset (194,5/794 GiB), 22 record (part 1 = deposit 25119508).
+**Zenodo — đang chạy theo đợt, dừng có kiểm soát trước khi tắt máy (owner 13/12: tiếp tục đưa lên).** Draft, creator "Anonymous", không nhắc trong bài.
+- Trạng thái cuối phiên 13/12: 264/1621 asset đã mirror (259,1/919 GiB; phiên 13/12 thêm 58). Job `mobihet-zenodo-mirror-dec13` đã cancel 04:30 bằng drain; 5 file cũ trong `zenodo-tmp/` (03:13–03:20, có thể dở) — lần chạy sau tự kiểm SHA, sai thì tải lại.
+- Plan 26 record / 1621 asset (919 GiB; thêm 119 asset build 12–13/12). 13/12 sửa: quota Zenodo là **50e9 byte/record** (không phải 50 GiB) →
+  `MAX_BYTES = 46 GiB`, 17 asset tràn record 1–22 dời sang record 23–26. Tải GitHub có retry chờ (rate limit / mạng).
 - Token `~/.config/zenodo/token` (scope `deposit:write`). Không in token.
-- Script `~/project/MobiHet-release-stage/zenodo-mirror.py` (`plan` / `run --workers N` / `status`), state `zenodo/` (receipt = đã kiểm → bỏ qua).
-- Lệnh: `cd ~/project/MobiHet-release-stage && /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py plan` (nối asset mới) rồi
-  `env MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 /home/odixe/Tools/miniconda3/envs/nckh/bin/python zenodo-mirror.py run --workers 28`.
+- Script `~/project/MobiHet-release-stage/zenodo-mirror.py` (`plan` / `run --workers N` / `status`), state `zenodo/` (receipt = đã kiểm → bỏ qua;
+  file tải xong còn trong `zenodo-tmp/` được dùng lại).
+- Chạy tiếp: `cd ~/project/MobiHet-release-stage && ~/.codex/skills/codex-long-jobs/scripts/codex-long-jobs start --name mobihet-zenodo-mirror-<ngày> --log zenodo-mirror.<ngày>.log --success-pattern ZENODO_MIRROR_VERIFIED --delivery event-only -- env MIRROR_DOWNLOADS=6 MIRROR_UPLOADS=20 /home/odixe/Tools/miniconda3/envs/nckh/bin/python -u zenodo-mirror.py run --workers 28`.
+  Dừng trước tắt máy: `drain-dec13.sh` (đổi giờ) — tạm cất `~/.config/gh/hosts.yml` để không tải mới, chờ upload xong, cancel, trả hosts.yml.
+- Đừng dùng `gh` tải hàng loạt khi mirror chạy (chung quota REST 5.000/giờ).
+- Ethernet `enp47s0` DOWN sau reboot 13/12 → đang chạy Wi-Fi (~190 Mbit/s up). Cắm lại dây để nhanh hơn.
+
+**Run chưa xong:** `10k-mixed-case3-tinyproto-s42` dựng dở (12/12, guard hủy): trên draft 478641572 chỉ có `...-rank0-dagsnet-part02.pt`;
+2 asset `starter` hỏng đã xóa 13/12. Cần tải lại state + dựng lại nếu owner muốn (ngoài phạm vi "chỉ run đã tải state").
+
+**Job list (13/12):** 162 record `codex-long-jobs` chết sau reboot vẫn `running` → đã chốt (13 succeeded theo marker log, 35 cancelled, 114 failed,
+`failure_reasons=orphaned-processes-dead-reconciled-20261213`). Script: `~/.codex/long-jobs/reap-stale-jobs.py [--apply]` (chạy lại sau mỗi reboot).
 
 **Dọn 12–13/12:** đã xóa local `mobihet` (Release `runs-20261204`, `archive-ssd-20261205`, draft `local-only-20261212`;
 khôi phục theo `docs/operations/release-restore.md` repo mobihet), `MobiHet-Public-stage.*`, `MobiHet-code.zip`,
 `nvme-split-stage/*`, staging ORICO `MobiHet-release-stage/*` (trừ `zenodo-tmp`), `mobihet-features`, `MobiHet-configs.Z1ADrZ`.
 Dựng tiếp cần khôi phục: `git clone odixe06/mobihet-features` + `rclone copy onedrive:NCKH/veremi_build/mobihet-features/dvc-storage .dvc/cache --transfers 32`
 + `dvc checkout data/v4-scaled.dvc data/v4-scaled-10k.dvc`; `MobiHet-configs.Z1ADrZ/runtime` = clone MobiHet-Public `89dd648`.
-Chưa đụng ORICO `experiment-data/` (~62 GB, staging cũ experiment/10k, đã kiểm kê, chưa đối chiếu backup) — chờ owner.
+ORICO `experiment-data/` đã xóa 13/12 sau đối chiếu SHA-256; file chưa có backup gói vào draft release `orico-experiment-data-20261213` (xem [backup](backup.md#dọn-orico-experiment-data--13122026)).
 Swap: về `/swapfile` 8 GB (owner gỡ 24G 12/12).
 
 Ghi chú: release body GitHub ghi "828 official runs" (đúng 774), index JSON cũ — owner chọn kệ.

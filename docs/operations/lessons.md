@@ -141,6 +141,13 @@ Bài học ở đây là quy tắc rút ra khi chạy thí nghiệm và hạ t�
 - Đích OneDrive hiện là rclone mount. Kiểm mount trước push để tránh ghi nhầm thư mục local bên dưới;
   kiểm cloud bằng rclone độc lập với VFS cache. [Remote và bằng chứng (repo mobihet-features)](https://github.com/odixe06/mobihet-features/blob/main/docs/operations/backup.md).
 
+- 13/12: quota REST GitHub (5.000 call/giờ) dùng chung mọi tiến trình `gh` của user. Tải hàng loạt manifest bằng `gh release download`
+  đã đốt hết quota và làm job Zenodo mirror (tải asset draft qua `gh api`) lỗi 403. Khi job dài đang dùng `gh api`, tải asset release
+  public qua `https://github.com/<repo>/releases/download/<tag>/<name>` (không tính quota REST) và mọi bước tải phải retry chờ reset.
+- 13/12: Zenodo giới hạn **50e9 byte** (≈46,57 GiB) mỗi record, không phải 50 GiB; PUT vượt → `400 BAD REQUEST`. Chia record ≤ 46 GiB.
+- 13/12: sau reboot, record `codex-long-jobs` của job chết vẫn ghi `status=running`. Đối soát bằng
+  `identity_alive` của supervisor/worker/child rồi chốt trạng thái (script mẫu: marker trong log → succeeded, có cancel → cancelled, còn lại failed).
+
 ## Kaggle, notebook và đường pipeline
 
 - 05/12 eval CPU production 5k. Bộ lọc cell init bỏ `assert torch.cuda.device_count` nhưng sót `assert all(torch.cuda.get_device_capability(...))`.
