@@ -1,5 +1,11 @@
 # Git / checkpoint backup
 
+## Ngừng dùng DVC — 24/12/2026
+
+Đã gỡ 200 pointer `.dvc` và cấu hình DVC khỏi Git. Dữ liệu nằm ở Release `dvc-backup-20261129` (đủ object của cả 200 pointer, **không xóa release này**).
+Khôi phục: tải `dvc-pointers-20261224.tar` trong release đó (hoặc lấy pointer từ commit `55a4cf8`), giải nén, rồi chạy `scripts/restore_release_backup.py --pointer <file.dvc>`.
+Các mục nhắc DVC bên dưới là lịch sử, lệnh `dvc pull` không còn dùng được.
+
 ## Danh sách checkpoint chính thức — 06/12/2026 13:30 (+07)
 
 [checkpoint-inventory.csv](checkpoint-inventory.csv): mỗi ô chính thức một dòng (kịch bản, phương pháp, seed, round, ref, Release,
