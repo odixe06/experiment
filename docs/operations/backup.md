@@ -1,5 +1,10 @@
 # Git / checkpoint backup
 
+## Dọn OneDrive — 30/12/2026
+
+OneDrive không còn dữ liệu của repo này. File cuối, Git bundle `bert/fl_veremi_bert.bundle`, đã xóa sau khi kiểm mọi head (`49b2d88`) đều nằm trong nhánh trên GitHub.
+Nguồn khôi phục: Git trên GitHub, checkpoint/kết quả trên GitHub Release. Các mục nhắc bundle/OneDrive bên dưới là lịch sử.
+
 ## Ngừng dùng DVC — 24/12/2026
 
 Đã gỡ 200 pointer `.dvc` và cấu hình DVC khỏi Git. Dữ liệu nằm ở Release `dvc-backup-20261129` (đủ object của cả 200 pointer, **không xóa release này**).

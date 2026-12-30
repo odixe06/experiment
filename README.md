@@ -7,7 +7,7 @@ Trước 20/11/2026 là hai repo `fl_dagsnet_veremi_v2` (DAGSNet, 4 backbone, mi
 
 - [Chỉ mục dự án](INDEX.md) · [Kết quả theo kịch bản](results/README.md) · [Bắt đầu phiên](CONTEXT.md).
 - Phương pháp chính là [MobiHet (phiên bản DT)](docs/research/mobihet.md). [Nghiên cứu trước phiên bản DT](archive/docs/mobihet-pre-dt/README.md).
-- Dataset: Kaggle [`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/odixe0502/veremi-nextgen-v4-scaled-per-vehicle) — [mô tả](knowledge/dataset.md).
+- Dataset: Kaggle [`trietbackup/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/trietbackup/veremi-nextgen-v4-scaled-per-vehicle) — [mô tả](knowledge/dataset.md).
 - Env: conda `nckh` ([environment.yml](environment.yml)).
 
 ```

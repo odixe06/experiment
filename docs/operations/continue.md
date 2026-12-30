@@ -7,6 +7,58 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
 
 **Owner 08/12: kernel compute cuối đã xong → không push thêm kernel nào; chỉ pull kernel CPU đã chạy và chốt số.**
 
+## 24/12/2026 — mất account Kaggle và pull bù eval CPU
+
+- 16 account mất truy cập từ giữa tháng 12 tới 23/12. Kết quả chính thức không bị ảnh hưởng. Danh sách đầy đủ và ref kernel: `runs/continue-full-accounts-20261230.md` (local, không vào Git).
+- Trong 38 kernel CPU DAGSNet chưa kéo (mục *Eval CPU 5k client*): **19 kernel đã pull và audit đủ 4/4 shard ngày 24/12**, **19 kernel mất output** theo account.
+  Collector cũ hỏng vì `../mobihet` không còn; dùng `runs/client-full-eval-dec05-cpu/collect-once-20261224.py` (chạy một lượt, không push).
+- Eval này vẫn TẠM DỪNG theo owner 08/12. Nếu mở lại, chạy lại các khoảng client dưới đây trên account khác (đều là `dagsnet`).
+  Receipt đã đánh dấu `terminal: ACCOUNT_LOST` để `audit_plan` không giữ chỗ các khoảng này nữa (bản gốc: `receipts-before-account-lost-20261224.tgz` cùng thư mục run).
+- Dataset 5k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-per-vehicle` (cùng byte, cùng slug). Notebook mới phải đổi `DATASET` trong builder sang owner này; manifest/kết quả cũ giữ nguyên ref lịch sử. Không còn bản local: đặt `V4_ROOT` sau khi khôi phục, xem [mobihet-features](../../../mobihet-features/docs/operations/backup.md).
+
+| Kernel mất | Arm | Seed | Client |
+|---|---|---|---|
+| `agate-bough/1` | g0 | 42 | 2464–2496 |
+| `amethyst-bough/1` | tinyproto | 42 | 1112–1144 |
+| `balsa-bough/1` | fedproto | 42 | 2064–2096 |
+| `bayou-bend/1` | g0 | 42 | 2208–2240 |
+| `beryl-bough/1` | apfed | 42 | 1152–1184 |
+| `bison-bough/1` | tinyproto | 42 | 1144–1176 |
+| `bramble-bough/1` | nilm | 42 | 1120–1152 |
+| `brook-bough/1` | perfedskd | 42 | 256–288 |
+| `chalk-bough/1` | apfed | 42 | 1184–1216 |
+| `cinder-bough/1` | tinyproto | 42 | 1176–1208 |
+| `citron-bough/1` | nilm | 42 | 1152–1184 |
+| `clover-bluff/1` | fedproto | 42 | 2000–2032 |
+| `clover-bough/1` | fedtgp | 42 | 288–320 |
+| `conch-bluff/1` | g0 | 42 | 2432–2464 |
+| `corbel-bough/1` | nb | 42 | 2120–2152 |
+| `cress-bluff/1` | tinyproto | 42 | 1080–1112 |
+| `cress-bough/1` | g0 | 42 | 2560–2592 |
+| `cygnus-bluff/1` | fedtgp | 42 | 192–224 |
+| `dahlia-bluff/1` | perfedskd | 42 | 192–224 |
+
+## 21/12 — nối sau reboot
+
+- Reboot 04:37 +07 dừng ba tiến trình ngày 20/12 dù state vẫn báo running. Đã đối chiếu GitHub **635/768** checkpoint và Zenodo **646/1.898** asset có receipt (513,2 GiB). ORICO đã mount lại.
+- Ba job `mobihet-github-recover-dec21`, `mobihet-zenodo-recover-dec21` và `mobihet-final-768-dec21` nối staging, receipt và phạm vi 768 checkpoint đã chốt. Log ở `~/.codex/long-jobs/mobihet-dec21/`.
+
+## 20/12 — tiếp tục dựng checkpoint và mirror
+
+- Audit GitHub lúc khởi động: 621/774 run đã dựng và khớp byte/SHA-256, gồm 274 run 5k và 347 run 10k. Tiến trình cũ đã mất, dù state còn ghi running. Job mới `mobihet-github-recover-dec20` tái dùng staging và receipt của các batch.
+- Job `mobihet-zenodo-recover-dec20` cập nhật plan thành 32 record, 1.898 asset và 1.142,7 GiB. Lúc nối có 621 asset, 501,8 GiB có receipt. Job `mobihet-final-768-dec20` đợi hai job rồi thêm các asset dựng mới và kiểm độ phủ 768 checkpoint trong phạm vi phát hành. Job đối soát cũ đã dừng khi còn chờ. Hai job dựng và mirror tiếp tục. Log ở `~/.codex/long-jobs/mobihet-dec20/`.
+- Giữ các đích ở draft theo luồng ẩn danh hiện hành. Sáu run CanPerFL 5k BERT/DAGSNet còn thiếu bank cá nhân trong snapshot R10 đã kiểm. Đã rà 1.396 asset trên 9 GitHub Release của `odixe06/experiment` và các chỉ mục archive. Backup DVC chỉ có `models/r010.pt` cho sáu run. Đối chiếu MD5 và mở lại sáu snapshot xác nhận chỉ có `bank_b`, shape DAGSNet (2672, 3264) và BERT (2672, 0). Chưa tìm thấy full state chính thức trong Releases của repo này. Owner chốt bỏ đúng sáu run này khỏi phạm vi upload và đối soát. Ledger gốc vẫn ghi 774 run.
+
+## 14/12 — dựng tiếp checkpoint suy luận và mirror Zenodo
+
+- **Tạm dừng 12:03 theo yêu cầu owner để tắt máy.** Đã hủy các job build, audit, mirror và hàng đợi mirror. Không còn job MobiHet ngày 14/12 đang chạy. Giữ staging và receipt. Mốc dừng: 599/774 run có receipt dựng, Zenodo 414/1632 asset (438,4/924,2 GiB), 27 record. Khi được yêu cầu chạy tiếp, đọc lệnh cũ trong `~/.codex/long-jobs/jobs/mobihet-*-dec14/state.json`, kiểm asset GitHub và staging, rồi nối theo receipt với tên job mới.
+- Owner mở rộng phạm vi tới toàn bộ 201 run chính thức còn thiếu checkpoint suy luận (158 run 5k, 43 run 10k, ngoài g0). Mốc đầu ngày 573/774 run đã dựng và xác minh.
+- Job `mobihet-zenodo-mirror-dec14` tiếp tục plan 26 record từ receipt; 384/1621 asset (407,0/919 GiB) lúc kiểm tra 10:18. Job `mobihet-zenodo-recovery-queue-dec14` đợi lượt đang ghi Zenodo kết thúc, sau đó thêm asset theo receipt dựng và tiếp tục mirror theo đợt. Zenodo giữ draft Anonymous.
+- Staging `~/project/MobiHet-release-stage`. Job `mobihet-restore-dec14` khôi phục runtime `89dd648` và feature DVC. Job `mobihet-prefetch-tinyproto-dec14` tải/kiểm hai rank chính thức cho `10k-mixed-case3-tinyproto-s42`; build mixed ưu tiên run này và nối draft 478641572.
+- Job `mobihet-build-*-dec14` chia luồng theo nhóm 10k mixed, 10k DAGSNet, 5k archive, split bank và DVC. Draft mới 481053588 cho 10k mixed và 5k single, 481058780 cho 5k mixed. Log theo job trong staging; kiểm coverage bằng `check-release-coverage.py`.
+- 5k mixed DVC dùng `checkpoint-source.json` đối chiếu ref, round, SHA-256 từng file. Đã xác minh lineage 45/45 run; thư mục archive có thể mang tên run cha. OneDrive thiếu object thì lấy từ GitHub DVC Release. `missing-5k-dec14.json` lưu inventory.
+- Đã mở snapshot r010 của 6 run CanPerFL 5k BERT/DAGSNet (s41–s43). Cả 6 chỉ chứa `bank_b`; cần tìm state chính thức có `bank_p` để dựng đủ mô hình. 195 run còn lại đã có job. Job `mobihet-audit-recovery-dec14` kiểm đủ 774 run và in từng run còn thiếu sau khi các luồng build kết thúc.
+
 ## ĐANG DỞ 13/12 — checkpoint `MobiHet-Public`: build xong, Zenodo mirror chạy dở (nối lại bằng receipt)
 
 Repo anonymous https://anonymous.4open.science/r/MobiHet-Public-F8D3/ (nguồn `huuquyen2606/MobiHet-Public`) **đã xong**:

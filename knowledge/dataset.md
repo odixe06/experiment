@@ -1,7 +1,7 @@
 # Dataset v4 — VeReMi NextGen, client = xe nhận
 
 Nguồn dựng: repo `odixe06/mobihet-features` (`src/v2/`), README gốc `../mobihet-features/data/v4-scaled/README.md`.
-Kaggle public: **`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`** (bản chuẩn hóa, dùng để train). Bản raw đã chia: `odixe0502/veremi-nextgen-v3-split-per-vehicle`.
+Kaggle public: **`trietbackup/veremi-nextgen-v4-scaled-per-vehicle`** (bản chuẩn hóa, dùng để train). Bản raw đã chia (v3) không còn trên Kaggle; dựng lại theo `mobihet-features/docs/operations/backup.md`.
 Local: `/home/odixe/project/mobihet-features/data/v4-scaled/` (không chép vào repo này).
 
 ## Cấu trúc

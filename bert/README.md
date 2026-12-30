@@ -10,7 +10,7 @@ Repo chạy lại 14 phương pháp FL của [`fl_dagsnet_veremi_v2`](https://gi
 FedAvg, FedProx, AFPHA, FD-IDS, APFed, LwFedNIDS, V2X-HtFL, CANPerFL, TinyProto, pFedES, NILM-FL, FedTGP, PerFed-SKD và FedProto.
 Owner15/11 bổ sung **MobiHet/T3**, cùng HP/code phương pháp DAGSNet, chỉ đổi model/engine. Protocol: [docs/research/protocol.md](../docs/bert/research/protocol.md).
 
-- Dataset: Kaggle [`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/odixe0502/veremi-nextgen-v4-scaled-per-vehicle), [mô tả](../knowledge/bert/dataset.md).
+- Dataset: Kaggle [`trietbackup/veremi-nextgen-v4-scaled-per-vehicle`](https://www.kaggle.com/datasets/trietbackup/veremi-nextgen-v4-scaled-per-vehicle), [mô tả](../knowledge/bert/dataset.md).
 - Model: [FeatureBERT](../knowledge/bert/bert.md).
 - Điểm bắt đầu: [CONTEXT.md](../docs/bert/context.md). Env: conda `nckh` ([environment.yml](environment.yml)).
 

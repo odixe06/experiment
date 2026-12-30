@@ -6,7 +6,7 @@ Bản đồ tài liệu: [docs/README.md](docs/README.md). Trạng thái từng 
 ## Bài toán
 
 IDS V2X 16 lớp, 77 feature/bản tin, học cộng tác: **mỗi xe nhận là một client** (5.343 client, dataset v4
-`odixe0502/veremi-nextgen-v4-scaled-per-vehicle`). Repo gom **mọi lần chạy baseline** theo kịch bản; phương pháp đề xuất MobiHet
+`trietbackup/veremi-nextgen-v4-scaled-per-vehicle`). Repo gom **mọi lần chạy baseline** theo kịch bản; phương pháp đề xuất MobiHet
 phát triển ở `../mobihet`. Bản hiện hành là [MobiHet (phiên bản DT)](docs/research/mobihet.md).
 
 ## Quyết định owner

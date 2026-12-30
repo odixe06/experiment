@@ -27,5 +27,5 @@ python scripts/run_local_guarded.py python <script> <args>   # watchdog dừng k
 - Local không chứa nổi dataset đầy đủ: 46,7M dòng × 77 cột fp16 = 7,2 GB RAM, GPU 4 GiB. Local dùng tập con (vài trăm client)
   hoặc stream theo file. Kaggle: cả train (5,75 GB fp16) lẫn test (1,44 GB) nằm thường trú trên mỗi T4 (15 GB).
 - sm_86 local không chứng minh hành vi compile/AMP trên T4 sm_75; T4 không có BF16 ⇒ AMP fp16 + GradScaler.
-- Env `nckh` dùng chung: không cài/gỡ package, không ghi đè `mobihet-compat.pth` (của repo `mobihet`).
+- Env `nckh` dùng chung, từ 30/12/2026 thêm `sea-of-clouds-research` và `troimay` (owner cho phép; đã thêm lightgbm 4.7.0, omfiles 1.2.0, h5py 3.16.0, không đổi gói cũ). Không tự cài/gỡ package khác, không ghi đè `mobihet-compat.pth` (của repo `mobihet`).
 - Dựng lại env trên máy mới: `conda env create -f environment.yml` (không chạy trên máy đã có `nckh`).
