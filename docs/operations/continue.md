@@ -14,7 +14,7 @@ Hai repo: ~/project/experiment (5.343 client) và ~/project/experiment_10k_clien
   Collector cũ hỏng vì `../mobihet` không còn; dùng `runs/client-full-eval-dec05-cpu/collect-once-20261224.py` (chạy một lượt, không push).
 - Eval này vẫn TẠM DỪNG theo owner 08/12. Nếu mở lại, chạy lại các khoảng client dưới đây trên account khác (đều là `dagsnet`).
   Receipt đã đánh dấu `terminal: ACCOUNT_LOST` để `audit_plan` không giữ chỗ các khoảng này nữa (bản gốc: `receipts-before-account-lost-20261224.tgz` cùng thư mục run).
-- Dataset 5k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-per-vehicle` (cùng byte, cùng slug). Notebook mới phải đổi `DATASET` trong builder sang owner này; manifest/kết quả cũ giữ nguyên ref lịch sử. Không còn bản local: đặt `V4_ROOT` sau khi khôi phục, xem [mobihet-features](../../../mobihet-features/docs/operations/backup.md).
+- Dataset 5k cũ trên Kaggle trả 404. Bản upload lại 30/12: `trietbackup/veremi-nextgen-v4-scaled-per-vehicle` (cùng byte, cùng slug). Builder đã đổi sang owner này (30/12). Giữ ref cũ `odixe0502/…` ở `core/model_assignment.py`, `results/`, cache eval client: đó là danh tính đã khóa (manifest so từng byte), không phải nguồn mount. Bản local: ORICO `/run/media/odixe/ORICO/mobihet-features-data/{v4-scaled,v4-scaled-10k}`, truy cập qua symlink trong `mobihet-features/data/` (phải mount ORICO), xem [mobihet-features](../../../mobihet-features/docs/operations/backup.md).
 
 | Kernel mất | Arm | Seed | Client |
 |---|---|---|---|

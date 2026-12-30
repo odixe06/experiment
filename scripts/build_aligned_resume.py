@@ -8,7 +8,7 @@ from pathlib import Path
 import nbformat
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "trietbackup/veremi-nextgen-v4-scaled-per-vehicle"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
 

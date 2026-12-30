@@ -5,7 +5,7 @@ This supersedes the earlier 25%/25%/remaining allocation in heterogeneous-backbo
 
 ## Frozen assignment
 
-Dataset: `odixe0502/veremi-nextgen-v4-scaled-per-vehicle`, natural receiver-vehicle
+Dataset: `trietbackup/veremi-nextgen-v4-scaled-per-vehicle`, natural receiver-vehicle
 clients 0..5342. No repartition, row shuffle across clients, scaling change or split change.
 The existing train+val / test boundary remains intact.
 

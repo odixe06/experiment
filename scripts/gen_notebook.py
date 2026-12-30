@@ -22,7 +22,7 @@ import nbformat
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RUNTIME = json.load(open(os.path.join(ROOT, "knowledge", "runtime.json")))
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "trietbackup/veremi-nextgen-v4-scaled-per-vehicle"
 REPO = "https://github.com/odixe06/experiment.git"  # renamed from fl_dagsnet_veremi_v2 (20/11/2026; old URL redirects)
 WANDB_PROJECT = "fl-dagsnet-veremi-v2"
 

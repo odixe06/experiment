@@ -7,7 +7,7 @@ import nbformat
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASETS = ("odixe0502/veremi-nextgen-v4-scaled-per-vehicle", "trietbackup/veremi-nextgen-v4-scaled-per-vehicle")  # same bytes; first owner lost 12/2026
 METHODS = {"fedavg", "fedprox", "afpha", "fd-ids", "apfed", "lwfednids", "canperfl", "tinyproto",
            "pfedes", "nilm", "fedtgp", "perfedskd", "fedproto", "v2x-htfl"}
 
@@ -36,7 +36,7 @@ def main():
         assert meta["code_file"] == nb_path.name
         assert meta["is_private"] and meta["enable_gpu"] and not meta["enable_internet"]
         assert meta["machine_shape"] == "NvidiaTeslaT4"
-        assert meta["dataset_sources"] == [DATASET]
+        assert meta["dataset_sources"] in ([DATASETS[0]], [DATASETS[1]])
         seed = int(folder.name.rsplit("s", 1)[1])
         assert seed in (41, 42, 43)
         method = folder.name[len("sae-fl-"):].rsplit("-s", 1)[0]

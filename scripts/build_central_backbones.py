@@ -135,7 +135,7 @@ print("50 EPOCHS AUDITED" if complete else "PARTIAL; resume from latest committe
     nbformat.validate(nb)
     nbformat.write(nb,path)
     runtime = json.loads((ROOT/"knowledge/runtime.json").read_text())
-    dataset_sources = ["odixe0502/veremi-nextgen-v4-scaled-per-vehicle"]
+    dataset_sources = ["trietbackup/veremi-nextgen-v4-scaled-per-vehicle"]
     if a.parent_dataset:
         dataset_sources.append(a.parent_dataset)
     meta = dict(id=f"{a.owner}/{a.slug}",title=a.slug,code_file=path.name,language="python",kernel_type="notebook",

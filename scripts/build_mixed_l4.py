@@ -25,7 +25,7 @@ from kaggle_npy_cache import cache_input
 
 ROOT = Path(__file__).resolve().parents[1]
 GEN_ARMS = ("C0", "D", "DT")                                             # methods/mobihet_gen.HP arms built for mixed cases
-DATASET = "odixe0502/veremi-nextgen-v4-scaled-per-vehicle"
+DATASET = "trietbackup/veremi-nextgen-v4-scaled-per-vehicle"
 IMAGE = "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461"
 
 

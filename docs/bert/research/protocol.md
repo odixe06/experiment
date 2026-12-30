@@ -9,7 +9,7 @@ Mọi thứ dưới đây dùng chung một bộ code (`core/`), không sửa ri
 
 | | |
 |---|---|
-| Dataset | v4 `odixe0502/veremi-nextgen-v4-scaled-per-vehicle` ([knowledge/dataset](../../../knowledge/bert/dataset.md)); 77 đầu vào theo [input_order.json](../../../bert/knowledge/input_order.json); không chuẩn hóa lại |
+| Dataset | v4 `trietbackup/veremi-nextgen-v4-scaled-per-vehicle` ([knowledge/dataset](../../../knowledge/bert/dataset.md)); 77 đầu vào theo [input_order.json](../../../bert/knowledge/input_order.json); không chuẩn hóa lại |
 | Client | **5.343 xe nhận**, partition tự nhiên của dataset (không Dirichlet) |
 | Train local | **toàn bộ** dữ liệu train của client = fold `train` + `val` (37.361.273 dòng). Không có tập chọn mô hình; headline = round cuối |
 | Test | 9.347.679 dòng (20 % cuối timeline của từng xe) |
